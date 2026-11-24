@@ -94,43 +94,7 @@ Equipment: include only a bike or seated stepper.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 6. Weight Shifting With UE Assistance
-
-- Exercise ID: `weight-shifting-with-ue-assistance`
-- Protocol phases: 3
-- Category: knee
-- Start: Stand with the feet in the stance named by the title.
-- Finish: Shift the weight or take a march step and finish balanced without the trunk leaning.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Weight Shifting With UE Assistance.
-Start: Stand with the feet in the stance named by the title.
-Finish: Shift the weight or take a march step and finish balanced without the trunk leaning.
-Equipment: include only a foam pad only if the title names foam.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 7. Get Up From Floor Progression
-
-- Exercise ID: `get-up-from-floor-progression`
-- Protocol phases: 2
-- Category: knee
-- Start: Start half-kneeling after rising from the floor.
-- Finish: Finish standing tall with the feet under the hips.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Get Up From Floor Progression.
-Start: Start half-kneeling after rising from the floor.
-Finish: Finish standing tall with the feet under the hips.
-Equipment: body weight only. No extra gym equipment.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 8. Nu-step And Bike
+## 6. Nu-step And Bike
 
 - Exercise ID: `nu-step-and-bike`
 - Protocol phases: 2
@@ -148,7 +112,7 @@ Equipment: include only a bike or seated stepper.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 9. Retro Walking
+## 7. Retro Walking
 
 - Exercise ID: `retro-walking`
 - Protocol phases: 2
@@ -166,7 +130,7 @@ Equipment: include only crutches or a boot only if the title names them.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 10. 3 Way Balance Reaches
+## 8. 3 Way Balance Reaches
 
 - Exercise ID: `3-way-balance-reaches`
 - Protocol phases: 1
@@ -184,7 +148,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 11. 3-way Balance Reach
+## 9. 3-way Balance Reach
 
 - Exercise ID: `3-way-balance-reach`
 - Protocol phases: 1
@@ -202,7 +166,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 12. 4 Corner Balance Reach
+## 10. 4 Corner Balance Reach
 
 - Exercise ID: `4-corner-balance-reach`
 - Protocol phases: 1
@@ -220,7 +184,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 13. Bike *** No Recumbent Bike
+## 11. Bike *** No Recumbent Bike
 
 - Exercise ID: `bike-no-recumbent-bike`
 - Protocol phases: 1
@@ -238,25 +202,7 @@ Equipment: include only a bike or seated stepper.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 14. Feet Together
-
-- Exercise ID: `feet-together`
-- Protocol phases: 1
-- Category: knee
-- Start: Stand with the feet in the stance named by the title.
-- Finish: Shift the weight or take a march step and finish balanced without the trunk leaning.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Feet Together.
-Start: Stand with the feet in the stance named by the title.
-Finish: Shift the weight or take a march step and finish balanced without the trunk leaning.
-Equipment: include only a foam pad only if the title names foam.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 15. Feet Together On Foam
+## 12. Feet Together On Foam
 
 - Exercise ID: `feet-together-on-foam`
 - Protocol phases: 1
@@ -274,25 +220,7 @@ Equipment: include only a foam pad only if the title names foam.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 16. Gait Progression
-
-- Exercise ID: `gait-progression`
-- Protocol phases: 1
-- Category: shoulder
-- Start: Stand tall at the start of a step, heel ready to strike.
-- Finish: Finish mid-stride with the opposite heel down and the trunk upright.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Gait Progression.
-Start: Stand tall at the start of a step, heel ready to strike.
-Finish: Finish mid-stride with the opposite heel down and the trunk upright.
-Equipment: include only crutches or a boot only if the title names them.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 17. Gait Training W/ AD
+## 13. Gait Training W/ AD
 
 - Exercise ID: `gait-training-w-ad`
 - Protocol phases: 1
@@ -310,7 +238,7 @@ Equipment: include only crutches or a boot only if the title names them.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 18. Gait Training With RW
+## 14. Gait Training With RW
 
 - Exercise ID: `gait-training-with-rw`
 - Protocol phases: 1
@@ -328,7 +256,7 @@ Equipment: include only crutches or a boot only if the title names them.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 19. Hip Hikes
+## 15. Hip Hikes
 
 - Exercise ID: `hip-hikes`
 - Protocol phases: 1
@@ -346,7 +274,7 @@ Equipment: include only one step.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 20. Incline Treadmill Walking
+## 16. Incline Treadmill Walking
 
 - Exercise ID: `incline-treadmill-walking`
 - Protocol phases: 1

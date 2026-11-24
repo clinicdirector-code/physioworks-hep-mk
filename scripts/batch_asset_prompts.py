@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "exercises.json"
 REGISTRY_PATH = ROOT / "protocols.json"
+REMOVALS_PATH = Path(__file__).resolve().parent / "catalog_removals.json"
 OUT_DIR = ROOT / "docs" / "asset_batches"
 BATCH_SIZE = 20
 
@@ -22,12 +23,8 @@ STYLE = (
 # First match wins. High-frequency names that would otherwise land in the wrong family
 # are pinned here.
 PINNED = {
-    "lsd-progression": "closed",
-    "loaded-lsd": "closed",
-    "shuttle-press-variations": "isolation",
     "dl-extension": "isolation",
     "sl-extension": "isolation",
-    "sl-machine": "isolation",
     "sl-holds": "isolation",
     "shuttle-press": "isolation",
     "sl-shuttle-press": "isolation",
@@ -36,21 +33,15 @@ PINNED = {
     "eccentric-shuttle-press": "isolation",
     "wall-slides": "isolation",
     "wall-sits": "closed",
-    "wall-sit-progression": "closed",
-    "double-leg-wall-sit-progression-on": "closed",
     "nu-step": "gait",
     "nu-step-and-bike": "gait",
     "bike-no-recumbent-bike": "gait",
-    "hamstring-and-slantboard": "isolation",
     "standing-hamstring-curl": "isolation",
     "hamstring-curls": "isolation",
-    "hamstring-curls-progression": "isolation",
     "hamstring-ball-curls": "isolation",
     "prone-hamstring-curls": "isolation",
-    "hurdle-progression": "plyo",
     "cable-decels": "plyo",
     "ladder-decels": "plyo",
-    "split-squat-progression": "closed",
     "kb-swings": "closed",
     "rotational-deadlifts": "closed",
     "db-rdls": "closed",
@@ -60,7 +51,6 @@ PINNED = {
     "anti-rotation-and-balance-training": "spine",
     "pallof-press": "spine",
     "cable-column-rotation": "spine",
-    "cervical-prom-stretching": "spine",
     "quadruped-rock-backs": "spine",
     "cat-camel": "spine",
     "modified-curl-up-mcgill": "spine",
@@ -72,31 +62,10 @@ PINNED = {
     "tall-kneeling-halos": "shoulder",
     "kb-pass-through": "shoulder",
     "ball-squeezes": "shoulder",
-    "elevated-ice": "program",
-    "add-weight": "program",
-    "increase-distance": "program",
-    "add-more-load-to-functional-movements": "program",
-    "4-exercises-performed-in-succession": "program",
-    "compound-exercise-at": "program",
-    "incorporate-more-compound-movements": "program",
-    "focus-on-problem-areas": "program",
-    "gross-movements": "program",
-    "intro-to-functional-movements": "program",
-    "tissue-work-to": "program",
-    "light-isotonics": "program",
-    "more-aggressive-prom": "program",
-    "aggressive-prom-stretching-to-achieve": "shoulder",
-    "abduction-beginning-at-2-weeks": "shoulder",
     "arm-hangs-outside-of-the-sling": "shoulder",
-    "cross-train-rather-than-just-running": "program",
-    "out-of-boot": "gait",
-    "initiate-wb-with-crutches-in-the-boot": "gait",
     "progress-to-sled": "closed",
-    "double-leg": "closed",
     "flexion-on-step": "isolation",
-    "active-knee": "isolation",
     "exxentric-squat": "closed",
-    "exxentric-machine": "shoulder",
 }
 
 RULES = [
@@ -410,8 +379,14 @@ def print_top(ranked, counts, limit=15):
 def main():
     catalog = load_json(CATALOG_PATH)
     protocols = load_json(REGISTRY_PATH)
+    removed_ids = set(load_json(REMOVALS_PATH)) if REMOVALS_PATH.exists() else set()
+    catalog_ids = {entry["id"] for entry in catalog if entry["id"] not in removed_ids}
     counts = phase_counts(protocols)
-    pending = [entry for entry in catalog if entry.get("image_status") == "pending_asset"]
+    pending = [
+        entry
+        for entry in catalog
+        if entry["id"] in catalog_ids and entry.get("image_status") == "pending_asset"
+    ]
     pending.sort(key=lambda entry: (-counts[entry["id"]], entry["name"].lower(), entry["id"]))
 
     groups = {theme: [] for theme, *_rest in THEMES}
@@ -440,7 +415,7 @@ def main():
     if missing:
         for exercise_id in missing:
             print(f"  missing {exercise_id}")
-    return 1 if missing or duplicate or len(pending) != 266 else 0
+    return 1 if missing or duplicate else 0
 
 
 if __name__ == "__main__":

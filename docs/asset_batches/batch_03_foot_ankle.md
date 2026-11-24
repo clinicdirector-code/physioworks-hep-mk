@@ -184,25 +184,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 11. Ankle Weight
-
-- Exercise ID: `ankle-weight`
-- Protocol phases: 1
-- Category: ankle
-- Start: Sit with a small cuff around the ankle and the foot relaxed.
-- Finish: Lift the forefoot toward the shin, then lower.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Ankle Weight.
-Start: Sit with a small cuff around the ankle and the foot relaxed.
-Finish: Lift the forefoot toward the shin, then lower.
-Equipment: include only one ankle cuff.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 12. Closed Chained Dorsiflexion Ankle Circles
+## 11. Closed Chained Dorsiflexion Ankle Circles
 
 - Exercise ID: `closed-chained-dorsiflexion-ankle-circles`
 - Protocol phases: 1
@@ -220,7 +202,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 13. Exaggerated Ankle Circles
+## 12. Exaggerated Ankle Circles
 
 - Exercise ID: `exaggerated-ankle-circles`
 - Protocol phases: 1
@@ -238,7 +220,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 14. Foot Intrinsic Strengthening Exercises Short Foot
+## 13. Foot Intrinsic Strengthening Exercises Short Foot
 
 - Exercise ID: `foot-intrinsic-strengthening-exercises-short-foot`
 - Protocol phases: 1
@@ -256,7 +238,7 @@ Equipment: include only a towel only for the scrunch.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 15. Gentle Ankle Circles
+## 14. Gentle Ankle Circles
 
 - Exercise ID: `gentle-ankle-circles`
 - Protocol phases: 1
@@ -274,7 +256,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 16. Heel Walks/Toe Walks
+## 15. Heel Walks/Toe Walks
 
 - Exercise ID: `heel-walks-toe-walks`
 - Protocol phases: 1
@@ -292,7 +274,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 17. Inv Isometric
+## 16. Inv Isometric
 
 - Exercise ID: `inv-isometric`
 - Protocol phases: 1
@@ -310,7 +292,7 @@ Equipment: include only a towel only for the scrunch.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 18. Short Foot
+## 17. Short Foot
 
 - Exercise ID: `short-foot`
 - Protocol phases: 1
@@ -328,7 +310,7 @@ Equipment: include only a towel only for the scrunch.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 19. Toe Walks
+## 18. Toe Walks
 
 - Exercise ID: `toe-walks`
 - Protocol phases: 1
@@ -346,7 +328,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 20. Toe/heel Walking
+## 19. Toe/heel Walking
 
 - Exercise ID: `toe-heel-walking`
 - Protocol phases: 1

@@ -40,25 +40,7 @@ Equipment: include only a doorway.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 3. Weighted Ball Taps On The Wall
-
-- Exercise ID: `weighted-ball-taps-on-the-wall`
-- Protocol phases: 2
-- Category: shoulder
-- Start: Stand tall holding a light ball at the chest.
-- Finish: Drop, catch, or tap the ball at shoulder height and finish in a tall stance.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Weighted Ball Taps On The Wall.
-Start: Stand tall holding a light ball at the chest.
-Finish: Drop, catch, or tap the ball at shoulder height and finish in a tall stance.
-Equipment: include only one light ball.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 4. 1/2 Kneeling Halos
+## 3. 1/2 Kneeling Halos
 
 - Exercise ID: `1-2-kneeling-halos`
 - Protocol phases: 1
@@ -76,25 +58,7 @@ Equipment: include only one light kettlebell.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 5. Abduction Beginning At 2 Weeks
-
-- Exercise ID: `abduction-beginning-at-2-weeks`
-- Protocol phases: 1
-- Category: shoulder
-- Start: Stand tall with the arm at the side.
-- Finish: Lift the arm out to the side a short way, thumb up, then lower.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Abduction Beginning At 2 Weeks.
-Start: Stand tall with the arm at the side.
-Finish: Lift the arm out to the side a short way, thumb up, then lower.
-Equipment: body weight only. No extra gym equipment.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 6. Band Internal Rotation at 0°
+## 4. Band Internal Rotation at 0°
 
 - Exercise ID: `band-internal-rotation-at-0`
 - Protocol phases: 1
@@ -112,25 +76,7 @@ Equipment: include only a light band.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 7. Band Resisted Biceps Curls And Triceps
-
-- Exercise ID: `band-resisted-biceps-curls-and-triceps`
-- Protocol phases: 1
-- Category: shoulder
-- Start: Lie on the back with the leg supported above the heart.
-- Finish: Rest with the limb elevated. No ice-bag label.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Band Resisted Biceps Curls And Triceps.
-Start: Lie on the back with the leg supported above the heart.
-Finish: Rest with the limb elevated. No ice-bag label.
-Equipment: include only a pillow or wedge.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 8. End Range Y/T/I/W
+## 5. End Range Y/T/I/W
 
 - Exercise ID: `end-range-y-t-i-w`
 - Protocol phases: 1
@@ -148,7 +94,7 @@ Equipment: include only a suspension strap only if the title names TRX.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 9. KB Pass Through
+## 6. KB Pass Through
 
 - Exercise ID: `kb-pass-through`
 - Protocol phases: 1
@@ -166,7 +112,7 @@ Equipment: include only one light kettlebell.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 10. Push Ups
+## 7. Push Ups
 
 - Exercise ID: `push-ups`
 - Protocol phases: 1
@@ -184,7 +130,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 11. Rhythmic Stabilization Drills
+## 8. Rhythmic Stabilization Drills
 
 - Exercise ID: `rhythmic-stabilization-drills`
 - Protocol phases: 1
@@ -202,7 +148,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 12. Scapular Plane Internal Rotation
+## 9. Scapular Plane Internal Rotation
 
 - Exercise ID: `scapular-plane-internal-rotation`
 - Protocol phases: 1
@@ -220,7 +166,7 @@ Equipment: include only a light band.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 13. Shoulder Isometrics In Neutral
+## 10. Shoulder Isometrics In Neutral
 
 - Exercise ID: `shoulder-isometrics-in-neutral`
 - Protocol phases: 1
@@ -238,25 +184,7 @@ Equipment: include only a doorway.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 14. Standing Flexion Progression
-
-- Exercise ID: `standing-flexion-progression`
-- Protocol phases: 1
-- Category: shoulder
-- Start: Stand tall with the arm at the side, thumb up.
-- Finish: Raise the arm in the scapular plane to about shoulder height, then lower.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Standing Flexion Progression.
-Start: Stand tall with the arm at the side, thumb up.
-Finish: Raise the arm in the scapular plane to about shoulder height, then lower.
-Equipment: body weight only. No extra gym equipment.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 15. Standing Scaption (Full Can)
+## 11. Standing Scaption (Full Can)
 
 - Exercise ID: `standing-scaption-full-can`
 - Protocol phases: 1
@@ -274,7 +202,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 16. Tall Kneeling Halos
+## 12. Tall Kneeling Halos
 
 - Exercise ID: `tall-kneeling-halos`
 - Protocol phases: 1

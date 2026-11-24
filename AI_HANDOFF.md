@@ -1,21 +1,35 @@
 # AI handoff clipboard — PhysioWorks HEP Engine
-- **Last Updated:** 2026-11-04 16:15 PST
-- **Unified Path:** `/Users/karllange/Development/physioworks-hep`
-- **Active Branch:** `main`
-- **Working Tree:** Clean
+- **Last Updated:** 2026-11-24 PST
+- **Unified Path:** `/Users/karllange/Projects/physioworks-hep`
+- **Active Branch:** `cursor/rcr-conflicts-and-catalog-review` (ready for Karl's review & merge into `main`; `main` publishes GitHub Pages and requires Karl's 1-tap approval since `scripts/`, `index.html`, and `patient.html` changed)
+- **Working Tree:** Modified on `cursor/rcr-conflicts-and-catalog-review` (uncommitted stale-ID cleanup, EMR UI polish, and handoff update on top of `c6a3433`)
 
 Shared state for every agent in `AGENTS.md`. Newest entry first in each section. Never paste PHI, secrets, or personal information; if any shows up, record only its location.
 
 ## Recent Git Commits (Last 3)
-1. `f541d7b` | 2026-11-02 | Karl Lange — `Note the posterior standing hip rotations illustration is on main.`
-2. `9bcaa18` | 2026-11-02 | Karl Lange — `Merge posterior standing hip rotations illustration from feat/reasoning-engine.`
-3. `452d915` | 2026-11-02 | Karl Lange — `Tag five hip exercises as hip instead of knee.`
+1. `c6a3433` | 2026-11-24 | Karl Lange — `fix(protocols,catalog): resolve RCR precaution conflicts and clean 6 review IDs`
+2. `e9f1bd2` | 2026-11-04 | Karl Lange — `docs: update AI_HANDOFF.md with latest 3 commits and status via Gemini Spark`
+3. `f541d7b` | 2026-11-02 | Karl Lange — `Note the posterior standing hip rotations illustration is on main.`
 
 ## Current Project Status
-- **Production Branch (`main`):** Live on GitHub Pages with a validated **290-exercise illustrated database** (`exercises.json`, 0 missing illustrations in `missing-illustrations-queue.json`), clinical safety & contraindication engine (`hep-safety.js`, 14/14 tests passing in `tests/run.js`), smart Dictate Plan / Paste library matcher with cue extraction and Swap Match picker in `index.html`, and updated hip/knee category tags and posterior standing hip rotations illustration (`assets/standing-hip-rotations-on-stool.webp`).
-- **Pending Review Items:** Clinician review on 4 protocol precaution conflicts in `protocols.json` and 6 retained catalog rows, plus catalog expansion toward 400+ exercises.
+- **Production Branch (`main`):** Live on GitHub Pages.
+- **Feature Branch (`cursor/rcr-conflicts-and-catalog-review`):** Validated **289-exercise illustrated database** (`exercises.json`, **0 missing illustrations**, **0 blocked** protocol conflicts across 89 phases), clinical safety & contraindication engine (`hep-safety.js`, **14/14** tests passing in `tests/run.js`), cleaned `docs/asset_gaps.md` / `scripts/batch_asset_prompts.py` / `docs/asset_batches/`, and EMR-grade clinical UI polish in `index.html` and `patient.html`. Waits for Karl's 1-tap approval/merge to `main` (touches `scripts/`, `index.html`, `patient.html`).
 
 ## Completed Today
+
+### 2026-11-24
+
+- **Resolved all 4 RCR protocol precaution conflicts (`protocols.json`, committed in `c6a3433`):** Removed conflicting exercises (`shld-402` and `scapular-plane-shoulder-elevation-90` from `rotator-cuff-repair-phase-1` ["No AROM"]; `scapular-rowing-off-of-table` from `rotator-cuff-repair-phase-2` ["No extension"]; `rotator-cuff-series` from `rotator-cuff-repair-phase-3` ["No active IR"]). `node scripts/check_protocol_conflicts.js` now reports **0 blocked, 43 caution item(s) across 89 protocol phases**.
+- **Triaged all 6 retained review IDs (`scripts/classify_catalog.js`, `scripts/catalog_removals.json`, `exercises.json`, `protocols.json`, committed in `c6a3433`):**
+  - Merged `1-2-kneeling-hip` -> `hip-104` (*Half-Kneeling Hip Flexor Stretch*) in `MERGED` and updated `hip-labral-repair-phase-2` automatically (`289` active exercises kept).
+  - Kept `sl-holds` and `flexion-on-step` (valid illustrated exercises) and cleared `needsReview`.
+  - Added `more-aggressive-prom`, `aggressive-prom-stretching-to-achieve`, and `initiate-wb-with-crutches-in-the-boot` to `scripts/catalog_removals.json` (and removed stale override from `classify_catalog.js`).
+- **Cleaned stale exercise IDs across asset docs and prompt generator:**
+  - `docs/asset_gaps.md`: Removed 25 stale/removed IDs; updated to reflect 289 active exercises and **0 missing illustrations**.
+  - `scripts/batch_asset_prompts.py`: Removed 32 stale IDs from `PINNED`, filtered pending generation strictly against `exercises.json` / `catalog_removals.json`, and removed the obsolete hardcoded `266` exit check.
+  - `docs/asset_batches/`: Deleted `batch_18_programming_notes.md` (14/14 removed notes) and pruned/renumbered stale IDs across 17 batch files (0 remaining stale IDs).
+- **Read-only `assets/` audit:** Found **503** total files in `assets/` (**289** referenced by `exercises.json` / HTML; **214** unreferenced totaling **6.55 MB**, including legacy numbered `.jpg`/`.webp` variants and 8 removed/merged exercise `.webp` files). No files deleted pending Karl's decision.
+- **EMR-grade clinical UI polish (`index.html`, `patient.html`):** Replaced sky-blue header gradients, SVG speed-lines, rainbow wordmark, and playful emojis with clean neutral `#F8FAFC` surfaces, crisp white/navy (`#1E3A5F`) clinical hierarchy, subtle slate borders, and preserved worker momentum mechanics (added live `Today's Progress` completion bar + `Session Complete` badge in `patient.html`). Zero PHI on share links/handouts preserved.
 
 ### 2026-11-02
 
@@ -38,17 +52,16 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Pending Tasks
 
-- Scapular Retraction and Depression (`cerv-304`) stays category `cervical` because it is used in cervical protocols. Quadruped Hip Extension Over Bench Holds, Quadruped Hip Extension On Bench, Hip Hike Holds, Hip Hike Reps, and Hip Hikes are category `hip` (were `knee`).
-- Catalog is at 344 exercises after the Phase 1 cleanup (was 368); goal is 400+.
-- Automated contraindication filters: built in the Phase 1 PR; live once Karl merges it.
-- Asset gaps are tracked in `docs/asset_gaps.md`. `docs/asset_gaps.md`, `docs/asset_batches` and `scripts/batch_asset_prompts.py` still list some removed ids; clean up in a later PR.
-
-### Phase 1 follow-ups for clinician review (from `node scripts/check_protocol_conflicts.js`)
-
-- 4 exercises in `protocols.json` conflict with their own phase precautions and are now skipped when that preset is loaded: RCR phase 1 Band External Rotation at 0° and Scapular Plane Shoulder Elevation < 90° ("No AROM"); RCR phase 2 Scapular Rowing Off Of Table ("No extension"); RCR phase 3 Rotator Cuff Series ("No active IR"). Karl or Michael decide: fix the precaution text or the exercise list.
-- 6 catalog rows were kept for review rather than removed: 1-2-kneeling-hip, more-aggressive-prom, aggressive-prom-stretching-to-achieve, initiate-wb-with-crutches-in-the-boot, sl-holds, flexion-on-step.
+- **Karl's 1-tap review & merge (`cursor/rcr-conflicts-and-catalog-review` -> `main`):** Required per `AGENTS.md` because `scripts/`, `index.html`, and `patient.html` changed (`main` publishes GitHub Pages).
+- **Unreferenced `assets/` cleanup decision:** 214 unreferenced files (6.55 MB) identified in `assets/` — awaiting Karl's approval to archive or remove.
+- **Catalog expansion:** 289 active illustrated exercises; goal is 400+ (thin regions: thoracic, hand, balance, elbow/wrist, cervical).
 - The printed paper handout shows the therapist notes as typed; only the share link and QR are scrubbed.
 - The access code still works only on the device that created it (localStorage).
+
+## Next Immediate Micro-Step
+
+- `[Mac/PC Deep Build]` Commit the remaining `cursor/rcr-conflicts-and-catalog-review` changes (stale-ID cleanup, EMR UI polish, `AI_HANDOFF.md`), visually inspect `index.html` and `patient.html` in the browser, and open/approve PR into `main` (GitHub Pages).
+- `[Phone-Friendly]` Decide whether to archive or delete the 214 unreferenced files (6.55 MB) in `assets/` (mostly legacy numbered `.jpg`/`.webp` duplicates and 8 removed-ID `.webp` files).
 
 ### Audit roadmap — 2026-11-01 (read-only audit, no code changed)
 

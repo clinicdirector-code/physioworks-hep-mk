@@ -2651,7 +2651,7 @@
       "hip-102",
       "core-102",
       "prone-quad-stretch",
-      "1-2-kneeling-hip",
+      "hip-104",
       "lumbar-204",
       "lumbar-203",
       "quadruped-rock-backs",
@@ -2685,7 +2685,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "1-2-kneeling-hip": {
+      "hip-104": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -5252,20 +5252,12 @@
     "phase": "Maximum Protection No AROM",
     "region": "Shoulder",
     "exercise_ids": [
-      "shld-402",
-      "scapular-plane-shoulder-elevation-90",
       "arm-hangs-outside-of-the-sling",
       "standing-pendulum",
       "cerv-304",
       "ball-squeezes"
     ],
     "exercise_doses": {
-      "scapular-plane-shoulder-elevation-90": {
-        "sets": 2,
-        "reps": 10,
-        "hold_sec": 2,
-        "frequency": "Daily (7x/wk)"
-      },
       "arm-hangs-outside-of-the-sling": {
         "sets": 2,
         "reps": 10,
@@ -5283,13 +5275,6 @@
         "reps": 10,
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
-      },
-      "shld-402": {
-        "sets": 2,
-        "reps": 10,
-        "hold_sec": 2,
-        "frequency": "Daily (7x/wk)",
-        "instruction": "< 20"
       },
       "cerv-304": {
         "sets": 2,
@@ -5312,7 +5297,6 @@
       "shld-402",
       "shoulder-doorway-isometrics-25-50",
       "cross-symmetry-walk-outs",
-      "scapular-rowing-off-of-table",
       "cerv-304",
       "arom-of-the-elbow",
       "standing-pendulum"
@@ -5325,12 +5309,6 @@
         "frequency": "Daily (7x/wk)"
       },
       "cross-symmetry-walk-outs": {
-        "sets": 2,
-        "reps": 10,
-        "hold_sec": 2,
-        "frequency": "Daily (7x/wk)"
-      },
-      "scapular-rowing-off-of-table": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -5374,7 +5352,6 @@
     "region": "Shoulder",
     "exercise_ids": [
       "shld-402",
-      "rotator-cuff-series",
       "i-y-ts-w-slider-on-the-wall",
       "ube-light-resistance-with-b-ue",
       "band-resisted-ext",
@@ -5382,12 +5359,6 @@
       "prone-row"
     ],
     "exercise_doses": {
-      "rotator-cuff-series": {
-        "sets": 2,
-        "reps": 10,
-        "hold_sec": 2,
-        "frequency": "Daily (7x/wk)"
-      },
       "i-y-ts-w-slider-on-the-wall": {
         "sets": 2,
         "reps": 10,

@@ -70,183 +70,174 @@
     .dictate-live { animation: dictatePulse 1.3s ease-out infinite; }
 
     :root {
-      --ice-top: #E8EFF2;
-      --ice-bottom: #F4F8FA;
-      --fjord: #1D354E;
-      --fjord-deep: #132334;
-      --ink: #1A2C3F;
-      --signal: #D22D3B;
-      --signal-hover: #B82330;
-      --card-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(222, 231, 236, 0.75) 100%);
-      --card-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 4px 18px -2px rgba(29, 53, 78, 0.07);
-      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      --surface-bg: #F8FAFC;
+      --surface-card: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --fjord: #0F172A;
+      --fjord-deep: #1E3A5F;
+      --navy-accent: #1E3A5F;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --signal: #B91C1C;
+      --signal-hover: #991B1B;
     }
     @media screen {
       body {
-        background-color: #F0F4F6;
-        background-image: linear-gradient(180deg, var(--ice-top) 0%, var(--ice-bottom) 100%);
-        background-attachment: fixed;
+        background-color: var(--surface-bg);
         color: var(--ink);
+        -webkit-font-smoothing: antialiased;
       }
       .clinic-header {
         position: relative;
-        overflow: hidden;
-        background: linear-gradient(90deg, #EBF8FD 0%, #D2F0FA 25%, #92D7F3 55%, #2B5784 85%, #11224A 100%);
-        border-bottom: 3px solid #B61328;
-        box-shadow: 0 8px 24px rgba(17, 34, 74, 0.12);
-      }
-      .speed-lines {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 280px;
-        height: 100%;
-        pointer-events: none;
+        background: #FFFFFF;
+        border-top: 3px solid var(--navy-accent);
+        border-bottom: 1px solid var(--border-strong);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
       }
       .brand-mark {
         display: inline-block;
         font-weight: 800;
-        letter-spacing: -0.03em;
-        font-size: 1.35rem;
-        line-height: 1.1;
-        background: linear-gradient(100deg, #11224A 0%, #1D354E 45%, #D22D3B 90%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        color: transparent;
+        letter-spacing: -0.025em;
+        font-size: 1.2rem;
+        line-height: 1.15;
+        color: var(--navy-accent);
       }
       .brand-sub {
-        color: #5E7182;
+        color: var(--ink-muted);
         font-size: 11px;
         font-weight: 600;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
       }
       .header-tool {
-        background: rgba(255, 255, 255, 0.94);
-        border: 1px solid rgba(17, 34, 74, 0.12);
-        border-radius: 10px;
-        color: #11224A;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        color: var(--ink);
       }
-      .header-tool span { color: #5E7182; }
+      .header-tool span { color: var(--ink-muted); }
       .alpine-panel {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 14px;
+        background: var(--surface-card);
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
       }
       .panel-label {
         font-size: 10px;
         font-weight: 700;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.07em;
         text-transform: uppercase;
-        color: #5E7182;
+        color: var(--ink-muted);
       }
       .dose-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
       .dose-chips span {
         font-size: 10px;
         font-weight: 600;
-        color: #11224A;
-        background: #F6F8FA;
-        border: 1px solid #E2E8F0;
-        border-radius: 6px;
+        color: var(--navy-accent);
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
+        border-radius: 4px;
         padding: 2px 6px;
       }
       .btn-alpine {
         background: #FFFFFF;
-        color: #11224A;
-        border: 1px solid #D22D3B;
-        border-radius: 8px;
-        font-weight: 700;
-        box-shadow: 0 2px 8px rgba(17, 34, 74, 0.08);
+        color: var(--navy-accent);
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        font-weight: 600;
       }
-      .btn-alpine:hover { background: #F6F8FA; }
+      .btn-alpine:hover { background: var(--surface-subtle); border-color: var(--navy-accent); }
       main h2, main h3 { color: var(--fjord); }
-      main .text-slate-400,
-      main .text-slate-500,
-      main .text-slate-600,
+      main .text-slate-400 { color: #64748B; }
+      main .text-slate-500 { color: #475569; }
+      main .text-slate-600 { color: #334155; }
       main .text-slate-700,
       main .text-slate-800 { color: var(--ink); }
       #catalogList > div,
       #activeProgramList > div.bg-white {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
         box-shadow: none;
-        backdrop-filter: none;
       }
       #catalogList > div:hover,
-      #activeProgramList > div.bg-white:hover { border-color: #CAD3D6; }
+      #activeProgramList > div.bg-white:hover { border-color: var(--navy-accent); }
       .diagram-frame {
-        background: #fff;
-        border: 1px solid rgba(29, 53, 78, 0.16);
-        border-radius: 8px;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+        background: #FFFFFF;
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
       }
       .frost-chip,
       .badge-selected {
-        background: rgba(202, 211, 214, 0.35);
-        color: var(--fjord);
-        border: 1px solid rgba(255, 255, 255, 0.7);
-        border-radius: 9999px;
+        background: var(--surface-subtle);
+        color: var(--navy-accent);
+        border: 1px solid var(--border-strong);
+        border-radius: 4px;
       }
       .clinic-header .badge-selected {
-        background: rgba(240, 244, 246, 0.94);
-        color: var(--fjord);
-        border: 1px solid rgba(255, 255, 255, 0.7);
+        background: var(--surface-subtle);
+        color: var(--navy-accent);
+        border: 1px solid var(--border-strong);
       }
       .filter-pill,
       .side-toggle {
         background: #FFFFFF;
-        color: #11224A;
-        border: 1px solid #D8E0E5;
-        border-radius: 8px;
+        color: #334155;
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+      }
+      .filter-pill:hover,
+      .side-toggle:hover {
+        border-color: var(--navy-accent);
+        color: var(--navy-accent);
       }
       .filter-pill.active,
       .side-toggle.active {
-        background: #11224A;
+        background: var(--navy-accent);
         color: #FFFFFF;
-        border-color: #11224A;
+        border-color: var(--navy-accent);
       }
       .btn-signal,
       .btn-metal {
-        color: #fff;
-        font-weight: 700;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        box-shadow: var(--specular);
+        color: #FFFFFF;
+        font-weight: 600;
+        border-radius: 6px;
+        border: 1px solid transparent;
       }
       .btn-signal { background: var(--signal); }
       .btn-signal:hover { background: var(--signal-hover); }
-      .btn-metal { background: linear-gradient(180deg, #243E5A 0%, var(--fjord) 100%); }
-      .btn-metal:hover { background: var(--fjord-deep); }
+      .btn-metal { background: var(--navy-accent); }
+      .btn-metal:hover { background: #152C49; }
       #protocolPresetSelect,
       #clinicSelect {
         background: #FFFFFF;
-        color: #11224A;
-        border: 1px solid #D8E0E5;
-        border-radius: 8px;
+        color: var(--ink);
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
         font-weight: 600;
       }
       #protocolPresetSelect optgroup {
         font-weight: 700;
         letter-spacing: 0.04em;
-        color: var(--fjord);
-        background: #E8EFF2;
+        color: var(--navy-accent);
+        background: var(--surface-subtle);
       }
-      #protocolPresetSelect option { color: var(--ink); background: #fff; }
+      #protocolPresetSelect option { color: var(--ink); background: #FFFFFF; }
       #patientNotesInput,
       .notes-box {
-        background: rgba(235, 240, 243, 0.8);
+        background: var(--surface-subtle);
         color: var(--ink);
-        border: 1px solid rgba(255, 255, 255, 0.7);
-        border-left: 2px solid var(--signal);
-        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        border-left: 3px solid var(--navy-accent);
+        border-radius: 6px;
       }
       #activeProgramList input,
       #activeProgramList select {
         color: var(--ink);
-        background: rgba(255, 255, 255, 0.86);
-        border-color: #CAD3D6;
+        background: #FFFFFF;
+        border-color: var(--border-strong);
       }
     }
   </style>
@@ -255,28 +246,23 @@
 
   <!-- ================= HEADER (NO-PRINT) ================= -->
   <header class="clinic-header no-print sticky top-0 z-30">
-    <svg class="speed-lines" viewBox="0 0 280 72" aria-hidden="true">
-      <path d="M-8 16 C 48 6, 96 30, 168 12" fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.6"/>
-      <path d="M-8 30 C 58 20, 118 44, 198 24" fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.3"/>
-      <path d="M-8 46 C 70 36, 130 56, 220 38" fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.1"/>
-    </svg>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <span class="brand-mark">Physio Works !</span>
-        <p class="brand-sub">HEP Builder</p>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-14 py-2 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-baseline gap-2.5">
+        <span class="brand-mark">PhysioWorks</span>
+        <p class="brand-sub">Clinical HEP Builder</p>
       </div>
       <div class="header-tool flex items-center p-1 space-x-1.5">
-        <span class="text-xs font-bold px-2 uppercase tracking-wider">Code:</span>
+        <span class="text-[11px] font-semibold px-2 uppercase tracking-wider">Code</span>
         <input type="text" id="lookupCodeInput" placeholder="PW-XXXX"
-               class="w-24 px-2 py-1 text-xs font-mono font-bold uppercase bg-white border border-[#D8E0E5] rounded text-[#11224A] focus:outline-none focus:ring-1 focus:ring-[#11224A] text-center">
+               class="w-24 px-2 py-1 text-xs font-mono font-semibold uppercase bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#1E3A5F] text-center">
         <button onclick="loadProgramByCode()" class="btn-alpine px-2.5 py-1 text-xs transition">Load</button>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
         <div class="header-tool hidden sm:flex items-center p-1">
-          <span class="text-xs font-semibold px-2 uppercase tracking-wider">Active:</span>
-          <span id="headerCodeBadge" class="px-2.5 py-1 rounded text-sm font-mono font-bold text-[#11224A]">PW-NEW</span>
+          <span class="text-[11px] font-semibold px-2 uppercase tracking-wider">Active</span>
+          <span id="headerCodeBadge" class="px-2 py-0.5 rounded text-xs font-mono font-bold text-[#1E3A5F] bg-white border border-slate-200">PW-NEW</span>
         </div>
-        <button onclick="resetProgram()" class="header-tool text-xs font-semibold text-[#11224A] px-3 py-1.5">New</button>
+        <button onclick="resetProgram()" class="btn-alpine text-xs px-3 py-1.5 transition">New</button>
       </div>
     </div>
   </header>
@@ -316,26 +302,25 @@
         <div class="flex flex-wrap items-center gap-2">
           <div class="relative flex-1 min-w-[220px]">
             <input type="text" id="searchInput" oninput="filterCatalog()" placeholder="Search name, body area, or shorthand (neck, ankle, core)..." 
-                   class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
-            <span class="absolute left-3 top-2.5 text-slate-400">🔍</span>
+                   class="w-full pl-8 pr-4 py-2 bg-white border border-slate-300 rounded-md text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E3A5F] focus:border-[#1E3A5F] transition">
+            <svg class="w-4 h-4 absolute left-2.5 top-2.5 text-slate-400 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
           </div>
-          <div class="shrink-0 inline-flex rounded-lg shadow-sm">
+          <div class="shrink-0 inline-flex rounded-md">
             <button type="button" id="dictatePlanBtn" onclick="toggleDictatePlan()" aria-pressed="false" title="Voice dictation is off until you confirm: Chrome sends the audio to Google. Say no patient names or DOBs."
-                    class="relative whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-l-lg transition">
-              <span id="dictateLiveDot" class="hidden absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white"></span>
-              <span id="dictatePlanIcon" aria-hidden="true">🎙️</span>
+                    class="relative whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 bg-[#1E3A5F] hover:bg-[#152C49] text-white font-semibold text-xs rounded-l-md transition">
+              <span id="dictateLiveDot" class="hidden absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-600 ring-2 ring-white"></span>
+              <span id="dictatePlanIcon" class="text-[11px] uppercase tracking-wider opacity-80" aria-hidden="true">Mic</span>
               <span id="dictatePlanLabel">Dictate Plan</span>
             </button>
             <button type="button" onclick="openDictatePasteModal()" title="Paste an eval plan"
-                    class="whitespace-nowrap px-2.5 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-r-lg border-l border-blue-500 transition">
+                    class="whitespace-nowrap px-2.5 py-2 bg-[#1E3A5F] hover:bg-[#152C49] text-white font-semibold text-xs rounded-r-md border-l border-slate-500/50 transition">
               Paste
             </button>
           </div>
-          <button type="button" onclick="openCustomExerciseModal()" class="shrink-0 whitespace-nowrap px-3 py-2 bg-white border border-slate-300 hover:border-blue-600 hover:text-blue-700 text-slate-700 font-semibold text-xs rounded-lg transition">
+          <button type="button" onclick="openCustomExerciseModal()" class="shrink-0 whitespace-nowrap px-3 py-2 bg-white border border-slate-300 hover:border-[#1E3A5F] hover:text-[#1E3A5F] text-slate-700 font-semibold text-xs rounded-md transition">
             + Custom
           </button>
-          <button type="button" onclick="openProtocolIngestModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg shadow-sm transition">
-            <span aria-hidden="true">📄</span>
+          <button type="button" onclick="openProtocolIngestModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs rounded-md transition">
             <span>Ingest MD Protocol</span>
           </button>
         </div>
