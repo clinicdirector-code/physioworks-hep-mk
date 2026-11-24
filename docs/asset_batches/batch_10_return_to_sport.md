@@ -4,25 +4,7 @@ Hops, cuts, ladder drills, and change-of-direction work.
 
 Ranked by how many protocol phases include the exercise. Each prompt is ready to paste into Grok.
 
-## 1. Weighted Hops
-
-- Exercise ID: `weighted-hops`
-- Protocol phases: 7
-- Category: knee
-- Start: Stand tall on both feet with the knees soft and the arms ready.
-- Finish: Dip a little, then leave the floor and land softly with the knees bent over the toes.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Weighted Hops.
-Start: Stand tall on both feet with the knees soft and the arms ready.
-Finish: Dip a little, then leave the floor and land softly with the knees bent over the toes.
-Equipment: include only a low box only if the title names a box or depth jump.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 2. Star Drill
+## 1. Star Drill
 
 - Exercise ID: `star-drill`
 - Protocol phases: 3
@@ -40,7 +22,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 3. Multiplanar Hops
+## 2. Multiplanar Hops
 
 - Exercise ID: `multiplanar-hops`
 - Protocol phases: 2
@@ -58,25 +40,7 @@ Equipment: include only a low box only if the title names a box or depth jump.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 4. Plyo Variations
-
-- Exercise ID: `plyo-variations`
-- Protocol phases: 2
-- Category: shoulder
-- Start: Stand tall on both feet with the knees soft and the arms ready.
-- Finish: Dip a little, then leave the floor and land softly with the knees bent over the toes.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Plyo Variations.
-Start: Stand tall on both feet with the knees soft and the arms ready.
-Finish: Dip a little, then leave the floor and land softly with the knees bent over the toes.
-Equipment: include only a low box only if the title names a box or depth jump.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 5. Cable Decels
+## 3. Cable Decels
 
 - Exercise ID: `cable-decels`
 - Protocol phases: 1
@@ -94,43 +58,7 @@ Equipment: include only a cable handle.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 6. Hurdle Hop Variations
-
-- Exercise ID: `hurdle-hop-variations`
-- Protocol phases: 1
-- Category: ankle
-- Start: Stand tall on both feet with the knees soft and the arms ready.
-- Finish: Dip a little, then leave the floor and land softly with the knees bent over the toes.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Hurdle Hop Variations.
-Start: Stand tall on both feet with the knees soft and the arms ready.
-Finish: Dip a little, then leave the floor and land softly with the knees bent over the toes.
-Equipment: include only a low box only if the title names a box or depth jump.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 7. Hurdle Progression
-
-- Exercise ID: `hurdle-progression`
-- Protocol phases: 1
-- Category: shoulder
-- Start: Stand beside a low hurdle with the stance knee soft.
-- Finish: Hop or step laterally over the hurdle and stick the landing on the far foot.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Hurdle Progression.
-Start: Stand beside a low hurdle with the stance knee soft.
-Finish: Hop or step laterally over the hurdle and stick the landing on the far foot.
-Equipment: include only one low hurdle.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 8. Ladder Decels
+## 4. Ladder Decels
 
 - Exercise ID: `ladder-decels`
 - Protocol phases: 1
@@ -148,7 +76,7 @@ Equipment: include only cones or one agility ladder.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 9. Low Hurdle Gait Training
+## 5. Low Hurdle Gait Training
 
 - Exercise ID: `low-hurdle-gait-training`
 - Protocol phases: 1
@@ -166,7 +94,7 @@ Equipment: include only one low hurdle.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 10. Mini Jumps
+## 6. Mini Jumps
 
 - Exercise ID: `mini-jumps`
 - Protocol phases: 1
@@ -184,7 +112,7 @@ Equipment: include only a low box only if the title names a box or depth jump.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 11. Sprinting Drills
+## 7. Sprinting Drills
 
 - Exercise ID: `sprinting-drills`
 - Protocol phases: 1
@@ -202,7 +130,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 12. Star Drill On Unstable Surface
+## 8. Star Drill On Unstable Surface
 
 - Exercise ID: `star-drill-on-unstable-surface`
 - Protocol phases: 1
@@ -220,7 +148,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 13. Star Drill On Wedge
+## 9. Star Drill On Wedge
 
 - Exercise ID: `star-drill-on-wedge`
 - Protocol phases: 1

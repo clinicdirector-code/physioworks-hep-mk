@@ -22,25 +22,7 @@ Equipment: include only a light band.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 2. 1/2 Kneeling Hip
-
-- Exercise ID: `1-2-kneeling-hip`
-- Protocol phases: 1
-- Category: hip
-- Start: Kneel or sit in the setup the title names, with the pelvis neutral.
-- Finish: Shift forward or rotate into the stretch and hold the end range.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: 1/2 Kneeling Hip.
-Start: Kneel or sit in the setup the title names, with the pelvis neutral.
-Finish: Shift forward or rotate into the stretch and hold the end range.
-Equipment: body weight only. No extra gym equipment.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 3. AAROM With Physioball
+## 2. AAROM With Physioball
 
 - Exercise ID: `aarom-with-physioball`
 - Protocol phases: 1
@@ -58,7 +40,7 @@ Equipment: include only a physioball.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 4. Band Resisted Seated Internal Rotation/External Rotation
+## 3. Band Resisted Seated Internal Rotation/External Rotation
 
 - Exercise ID: `band-resisted-seated-internal-rotation-external-rotation`
 - Protocol phases: 1
@@ -76,7 +58,7 @@ Equipment: include only a light band.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 5. Circumduction At 30 Flexion
+## 4. Circumduction At 30 Flexion
 
 - Exercise ID: `circumduction-at-30-flexion`
 - Protocol phases: 1
@@ -94,7 +76,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 6. Contract Relax For Internal Rotation/External Rotation
+## 5. Contract Relax For Internal Rotation/External Rotation
 
 - Exercise ID: `contract-relax-for-internal-rotation-external-rotation`
 - Protocol phases: 1
@@ -112,7 +94,7 @@ Equipment: include only a light band.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 7. Gentle Hip Circles
+## 6. Gentle Hip Circles
 
 - Exercise ID: `gentle-hip-circles`
 - Protocol phases: 1
@@ -130,7 +112,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 8. Hip 90/90
+## 7. Hip 90/90
 
 - Exercise ID: `hip-90-90`
 - Protocol phases: 1
@@ -148,7 +130,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 9. Hooklying ABD/ADD Holds
+## 8. Hooklying ABD/ADD Holds
 
 - Exercise ID: `hooklying-abd-add-holds`
 - Protocol phases: 1
@@ -166,7 +148,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 10. Prone Lying
+## 9. Prone Lying
 
 - Exercise ID: `prone-lying`
 - Protocol phases: 1
@@ -184,7 +166,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 11. Prone Resisted Internal Rotation/External Rotation
+## 10. Prone Resisted Internal Rotation/External Rotation
 
 - Exercise ID: `prone-resisted-internal-rotation-external-rotation`
 - Protocol phases: 1
@@ -202,7 +184,7 @@ Equipment: include only a light band.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 12. Rotations On Stool
+## 11. Rotations On Stool
 
 - Exercise ID: `rotations-on-stool`
 - Protocol phases: 1
@@ -220,7 +202,7 @@ Equipment: include only a stool only if the title names one.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 13. Runner’s Stretch
+## 12. Runner’s Stretch
 
 - Exercise ID: `runner-s-stretch`
 - Protocol phases: 1
@@ -238,7 +220,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 14. Standing Hip Rotations On Stool
+## 13. Standing Hip Rotations On Stool
 
 - Exercise ID: `standing-hip-rotations-on-stool`
 - Protocol phases: 1
@@ -256,7 +238,7 @@ Equipment: include only a stool only if the title names one.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 15. Supine Internal Rotation
+## 14. Supine Internal Rotation
 
 - Exercise ID: `supine-internal-rotation`
 - Protocol phases: 1
@@ -274,7 +256,7 @@ Equipment: include only a light band.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 16. World’s Greatest Stretch
+## 15. World’s Greatest Stretch
 
 - Exercise ID: `world-s-greatest-stretch`
 - Protocol phases: 1

@@ -130,43 +130,7 @@ Equipment: include only one kettlebell or dumbbell.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 8. Double Leg
-
-- Exercise ID: `double-leg`
-- Protocol phases: 1
-- Category: knee
-- Start: Stand on both feet with the hips back slightly.
-- Finish: Sit into a small two-leg squat, then return to standing.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Double Leg.
-Start: Stand on both feet with the hips back slightly.
-Finish: Sit into a small two-leg squat, then return to standing.
-Equipment: body weight only. No extra gym equipment.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 9. Double Leg Wall Sit Progression On
-
-- Exercise ID: `double-leg-wall-sit-progression-on`
-- Protocol phases: 1
-- Category: ankle
-- Start: Stand with the feet about shoulder width and the arms reaching forward.
-- Finish: Sit the hips down and back as if toward a chair, keeping the heels down, then drive up to stand.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Double Leg Wall Sit Progression On.
-Start: Stand with the feet about shoulder width and the arms reaching forward.
-Finish: Sit the hips down and back as if toward a chair, keeping the heels down, then drive up to stand.
-Equipment: body weight only. No extra gym equipment.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 10. Exxentric Squat
+## 8. Exxentric Squat
 
 - Exercise ID: `exxentric-squat`
 - Protocol phases: 1
@@ -184,7 +148,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 11. Farmer Carries
+## 9. Farmer Carries
 
 - Exercise ID: `farmer-carries`
 - Protocol phases: 1
@@ -202,7 +166,7 @@ Equipment: include only one dumbbell.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 12. Lateral Step Downs
+## 10. Lateral Step Downs
 
 - Exercise ID: `lateral-step-downs`
 - Protocol phases: 1
@@ -220,7 +184,7 @@ Equipment: include only one aerobic step.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 13. Sled Pulls
+## 11. Sled Pulls
 
 - Exercise ID: `sled-pulls`
 - Protocol phases: 1
@@ -238,7 +202,7 @@ Equipment: include only a low sled.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 14. Sled Push/pull
+## 12. Sled Push/pull
 
 - Exercise ID: `sled-push-pull`
 - Protocol phases: 1
@@ -256,25 +220,7 @@ Equipment: include only a low sled.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 15. Split Squat Progression
-
-- Exercise ID: `split-squat-progression`
-- Protocol phases: 1
-- Category: shoulder
-- Start: Stand in a staggered stance, front heel down and back knee slightly bent.
-- Finish: Lower straight down until the back knee nears the floor, then press through the front heel to stand.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Split Squat Progression.
-Start: Stand in a staggered stance, front heel down and back knee slightly bent.
-Finish: Lower straight down until the back knee nears the floor, then press through the front heel to stand.
-Equipment: include only a low bench only if the back foot is elevated.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 16. Sumo Squat
+## 13. Sumo Squat
 
 - Exercise ID: `sumo-squat`
 - Protocol phases: 1
@@ -292,7 +238,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 17. TRX Cossack Squat
+## 14. TRX Cossack Squat
 
 - Exercise ID: `trx-cossack-squat`
 - Protocol phases: 1
@@ -310,7 +256,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 18. Wall Sits
+## 15. Wall Sits
 
 - Exercise ID: `wall-sits`
 - Protocol phases: 1

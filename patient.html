@@ -11,112 +11,116 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #F0F4F6;
-      background-image: linear-gradient(180deg, #E8EFF2 0%, #F4F8FA 100%);
-      background-attachment: fixed;
-      color: #1A2C3F;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
     }
     .clinic-header {
       position: relative;
-      overflow: hidden;
-      background: linear-gradient(90deg, #EBF8FD 0%, #D2F0FA 25%, #92D7F3 55%, #2B5784 85%, #11224A 100%);
-      border-bottom: 3px solid #B61328;
-      box-shadow: 0 8px 24px rgba(17, 34, 74, 0.12);
-    }
-    .speed-lines {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 240px;
-      height: 100%;
-      pointer-events: none;
+      background: #FFFFFF;
+      border-top: 3px solid #1E3A5F;
+      border-bottom: 1px solid #CBD5E1;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .brand-mark {
       display: inline-block;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      font-size: 1.2rem;
-      line-height: 1.1;
-      background: linear-gradient(100deg, #11224A 0%, #1D354E 45%, #D22D3B 90%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
+      letter-spacing: -0.025em;
+      font-size: 1.15rem;
+      line-height: 1.15;
+      color: #1E3A5F;
     }
-    .brand-sub { color: #5E7182; font-size: 11px; font-weight: 600; }
+    .brand-sub { color: #475569; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
     .header-tool {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(17, 34, 74, 0.12);
-      border-radius: 10px;
-      color: #5E7182;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      color: #475569;
     }
     .surface-card {
       background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 14px;
-      box-shadow: none;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .surface-card.is-complete {
+      border-color: #0F766E;
+      background: #F8FAFC;
     }
     .notes-box {
-      background: rgba(235, 240, 243, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      border-left: 2px solid #D22D3B;
-      color: #1A2C3F;
-      border-radius: 8px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-left: 3px solid #1E3A5F;
+      color: #0F172A;
+      border-radius: 6px;
     }
     .frost-chip, .badge-selected {
-      background: rgba(202, 211, 214, 0.35);
-      color: #1D354E;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      border-radius: 9999px;
+      background: #F1F5F9;
+      color: #1E3A5F;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
     }
     .clinic-header .badge-selected {
-      background: rgba(240, 244, 246, 0.94);
-      color: #1D354E;
+      background: #F1F5F9;
+      color: #1E3A5F;
     }
     .btn-signal {
-      background: #D22D3B;
-      color: #fff;
-      font-weight: 700;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      background: #1E3A5F;
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid #1E3A5F;
     }
-    .btn-signal:hover { background: #B82330; }
+    .btn-signal:hover { background: #152C49; }
     .diagram-frame {
-      background: #fff;
-      border: 1px solid rgba(29, 53, 78, 0.16);
-      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
     }
     .dose-panel {
-      background: rgba(235, 240, 243, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+    }
+    .progress-track {
+      height: 6px;
+      background: #E2E8F0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1E3A5F;
+      transition: width 180ms ease, background-color 180ms ease;
+    }
+    .progress-fill.is-complete {
+      background: #0F766E;
     }
     .done-check {
       appearance: none;
       width: 1.15rem;
       height: 1.15rem;
       border-radius: 4px;
-      border: 1px solid #CAD3D6;
-      background: linear-gradient(180deg, #ffffff, #E2E8EB);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      border: 1.5px solid #94A3B8;
+      background: #FFFFFF;
       display: grid;
       place-content: center;
+      cursor: pointer;
     }
     .done-check:checked {
-      background: #1D354E;
-      border-color: #1D354E;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      background: #0F766E;
+      border-color: #0F766E;
     }
     .done-check:checked::after {
       content: "";
       width: 0.32rem;
       height: 0.55rem;
-      border: solid #CAD3D6;
+      border: solid #FFFFFF;
       border-width: 0 2px 2px 0;
       transform: rotate(45deg) translate(-1px, -1px);
     }
-    .done-check:focus-visible { outline: 2px solid #1D354E; outline-offset: 2px; }
+    .done-check:focus-visible { outline: 2px solid #1E3A5F; outline-offset: 2px; }
     @media print {
       body, .clinic-header, .surface-card, .notes-box, .dose-panel, .frost-chip, .header-tool {
         background: #fff !important;
@@ -125,35 +129,24 @@
         backdrop-filter: none !important;
         color: #000 !important;
       }
-      .clinic-header { border-bottom: 1px solid #000 !important; }
-      .brand-mark {
-        background: none !important;
-        -webkit-text-fill-color: #000 !important;
-        color: #000 !important;
-      }
-      .brand-sub { color: #000 !important; }
-      .speed-lines { display: none !important; }
+      .clinic-header { border-top: none !important; border-bottom: 1px solid #000 !important; }
+      .brand-mark, .brand-sub { color: #000 !important; }
     }
   </style>
 </head>
-<body class="text-[#1A2C3F] min-h-screen pb-12">
+<body class="text-[#0F172A] min-h-screen pb-12">
 
   <!-- Mobile-Friendly Header -->
   <header class="clinic-header sticky top-0 z-30">
-    <svg class="speed-lines" viewBox="0 0 280 72" aria-hidden="true">
-      <path d="M-8 16 C 48 6, 96 30, 168 12" fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.6"/>
-      <path d="M-8 30 C 58 20, 118 44, 198 24" fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.3"/>
-      <path d="M-8 46 C 70 36, 130 56, 220 38" fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.1"/>
-    </svg>
     <div class="relative max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div>
-        <span class="brand-mark">Physio Works !</span>
-        <p class="brand-sub">HEP Builder</p>
-        <p class="text-[11px] font-medium text-[#5E7182]" id="headerLocation">Physical Therapy</p>
+        <span class="brand-mark">PhysioWorks</span>
+        <p class="brand-sub">Home Exercise Program</p>
+        <p class="text-[11px] font-medium text-slate-600" id="headerLocation">Physical Therapy</p>
       </div>
       <div class="header-tool text-right px-2.5 py-1">
-        <span class="text-[10px] uppercase font-bold block tracking-wider">Access Code</span>
-        <span id="displayAccessCode" class="text-xs font-mono font-bold text-[#11224A]">PW-VIEW</span>
+        <span class="text-[10px] uppercase font-semibold block tracking-wider">Access Code</span>
+        <span id="displayAccessCode" class="text-xs font-mono font-bold text-[#1E3A5F]">PW-VIEW</span>
       </div>
     </div>
   </header>
@@ -163,12 +156,12 @@
 
     <!-- Manual Code Lookup Box -->
     <div id="codeEntryCard" class="surface-card p-5 text-center space-y-3">
-      <h2 class="text-sm font-bold text-[#1D354E]">Enter Your Access Code</h2>
-      <p class="text-xs text-[#1A2C3F]">Find the 6-character code printed at the top of your exercise handout.</p>
+      <h2 class="text-sm font-bold text-[#0F172A]">Enter Your Access Code</h2>
+      <p class="text-xs text-slate-600">Find the 6-character code printed at the top of your exercise handout.</p>
       <div class="flex max-w-xs mx-auto space-x-2">
         <input type="text" id="manualCodeInput" placeholder="PW-XXXX" 
-               class="flex-1 px-3 py-2 text-center text-sm font-mono font-bold uppercase bg-white border border-[#B8C5CB] rounded-lg text-[#1A2C3F] focus:outline-none focus:ring-2 focus:ring-[#1D354E]">
-        <button onclick="submitManualCode()" class="btn-signal px-4 py-2 text-xs rounded-lg transition shadow-sm">
+               class="flex-1 px-3 py-2 text-center text-sm font-mono font-bold uppercase bg-white border border-slate-300 rounded-md text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
+        <button onclick="submitManualCode()" class="btn-signal px-4 py-2 text-xs rounded-md transition">
           View
         </button>
       </div>
@@ -176,22 +169,33 @@
 
     <!-- Active Program Display Card -->
     <div id="programHeaderCard" class="hidden surface-card p-5 space-y-3">
-      <div class="border-b border-[#E2E8EB] pb-3">
-        <span class="badge-selected text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">Prescription Routine</span>
-        <h2 id="programTitle" class="text-lg font-black text-[#1D354E] mt-1">Rehabilitation Program</h2>
+      <div class="border-b border-slate-200 pb-3 flex items-start justify-between gap-3">
+        <div>
+          <span class="badge-selected text-[10px] font-bold uppercase tracking-wider px-2 py-0.5">Prescription Routine</span>
+          <h2 id="programTitle" class="text-lg font-bold text-[#0F172A] mt-1">Rehabilitation Program</h2>
+        </div>
+        <span id="sessionStatusBadge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 whitespace-nowrap">Session Complete</span>
       </div>
-      <div class="notes-box rounded-xl p-3.5 space-y-1">
-        <span class="text-xs font-bold text-[#1D354E] flex items-center space-x-1">
-          <span>💬</span>
-          <span>Therapist Instructions</span>
+      <div id="sessionProgressWrap" class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-slate-600 uppercase tracking-wider text-[10px]">Today's Progress</span>
+          <span id="sessionProgressText" class="font-mono font-semibold text-[#1E3A5F]">0 / 0 completed</span>
+        </div>
+        <div class="progress-track">
+          <div id="sessionProgressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="notes-box p-3.5 space-y-1">
+        <span class="text-[11px] font-bold text-[#1E3A5F] uppercase tracking-wider block">
+          Therapist Instructions
         </span>
-        <p id="therapistNotes" class="text-xs text-[#1A2C3F] leading-relaxed font-medium">Perform within pain-free tolerance.</p>
+        <p id="therapistNotes" class="text-xs text-slate-800 leading-relaxed font-medium">Perform within pain-free tolerance.</p>
       </div>
     </div>
 
     <!-- Clinical Directives Banner -->
-    <div id="clinicalDirectivesBanner" class="notes-box hidden rounded-2xl p-4 space-y-2">
-      <h2 class="text-sm font-black text-[#1D354E] uppercase tracking-wide">Clinical Precautions & Care Instructions</h2>
+    <div id="clinicalDirectivesBanner" class="notes-box hidden p-4 space-y-2" style="border-left-color: #B91C1C;">
+      <h2 class="text-xs font-bold text-[#991B1B] uppercase tracking-wider">Clinical Precautions &amp; Care Instructions</h2>
       <ul id="clinicalDirectivesList" class="space-y-2"></ul>
     </div>
 
@@ -571,20 +575,36 @@
       const container = document.getElementById("exerciseCardsList");
       container.innerHTML = "";
 
+      function updateSessionProgress() {
+        const checks = Array.from(container.querySelectorAll(".done-check"));
+        const total = checks.length;
+        const done = checks.filter(c => c.checked).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const textEl = document.getElementById("sessionProgressText");
+        const fillEl = document.getElementById("sessionProgressFill");
+        const badgeEl = document.getElementById("sessionStatusBadge");
+        if (textEl) textEl.textContent = `${done} / ${total} completed`;
+        if (fillEl) {
+          fillEl.style.width = `${pct}%`;
+          fillEl.classList.toggle("is-complete", total > 0 && done === total);
+        }
+        if (badgeEl) badgeEl.classList.toggle("hidden", !(total > 0 && done === total));
+      }
+
       program.exercises.forEach((ex, idx) => {
         const frames = ownedDrawingFrames(ex);
         const figureCount = frames.length || 1;
         const card = document.createElement("div");
         card.className = "surface-card p-4 space-y-3";
         card.innerHTML = `
-          <div class="flex items-center justify-between border-b border-[#E2E8EB] pb-2">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
             <div class="flex items-center space-x-2">
               <span class="frost-chip w-6 h-6 font-bold text-xs flex items-center justify-center">${idx + 1}</span>
-              <h3 class="text-sm font-bold text-[#1D354E]">[${escapeHtml(ex.side)}] ${escapeHtml(ex.name)}</h3>
+              <h3 class="text-sm font-bold text-[#0F172A]">[${escapeHtml(ex.side)}] ${escapeHtml(ex.name)}</h3>
             </div>
-            <label class="flex items-center space-x-1.5 cursor-pointer">
+            <label class="flex items-center space-x-1.5 cursor-pointer select-none">
               <input type="checkbox" class="done-check" aria-label="Mark ${escapeHtml(ex.name)} done">
-              <span class="text-xs text-[#1A2C3F] font-medium">Done</span>
+              <span class="text-xs text-slate-700 font-semibold">Done</span>
             </label>
           </div>
 
@@ -594,32 +614,40 @@
 
           <div class="dose-panel p-2.5 flex justify-around text-center">
             <div>
-              <span class="text-[10px] font-bold text-[#1D354E] uppercase block">Sets</span>
-              <span class="text-xs font-black text-[#1A2C3F]">${ex.sets}</span>
+              <span class="text-[10px] font-bold text-[#1E3A5F] uppercase block">Sets</span>
+              <span class="text-xs font-bold text-[#0F172A]">${ex.sets}</span>
             </div>
-            <div class="border-l border-[#B8C5CB] pl-3">
-              <span class="text-[10px] font-bold text-[#1D354E] uppercase block">Reps</span>
-              <span class="text-xs font-black text-[#1A2C3F]">${ex.reps}</span>
+            <div class="border-l border-slate-300 pl-3">
+              <span class="text-[10px] font-bold text-[#1E3A5F] uppercase block">Reps</span>
+              <span class="text-xs font-bold text-[#0F172A]">${ex.reps}</span>
             </div>
-            <div class="border-l border-[#B8C5CB] pl-3">
-              <span class="text-[10px] font-bold text-[#1D354E] uppercase block">Hold</span>
-              <span class="text-xs font-black text-[#1A2C3F]">${escapeHtml(formatHold(ex.hold))}</span>
+            <div class="border-l border-slate-300 pl-3">
+              <span class="text-[10px] font-bold text-[#1E3A5F] uppercase block">Hold</span>
+              <span class="text-xs font-bold text-[#0F172A]">${escapeHtml(formatHold(ex.hold))}</span>
             </div>
-            <div class="border-l border-[#B8C5CB] pl-3">
-              <span class="text-[10px] font-bold text-[#1D354E] uppercase block">Frequency</span>
-              <span class="text-xs font-black text-[#1A2C3F]">${ex.freq}</span>
+            <div class="border-l border-slate-300 pl-3">
+              <span class="text-[10px] font-bold text-[#1E3A5F] uppercase block">Frequency</span>
+              <span class="text-xs font-bold text-[#0F172A]">${ex.freq}</span>
             </div>
           </div>
 
           <div class="pt-1">
-            <span class="text-xs font-bold text-[#1D354E] block mb-1">Key Form Cues:</span>
-            <ul class="text-xs text-[#1A2C3F] space-y-1 list-disc list-inside">
+            <span class="text-[11px] font-bold text-[#1E3A5F] uppercase tracking-wider block mb-1">Key Form Cues</span>
+            <ul class="text-xs text-slate-800 space-y-1 list-disc list-inside">
               ${(ex.cues || []).map(c => `<li>${escapeHtml(c)}</li>`).join('')}
             </ul>
           </div>
         `;
+        const checkbox = card.querySelector(".done-check");
+        if (checkbox) {
+          checkbox.addEventListener("change", () => {
+            card.classList.toggle("is-complete", checkbox.checked);
+            updateSessionProgress();
+          });
+        }
         container.appendChild(card);
       });
+      updateSessionProgress();
     }
   </script>
 </body>

@@ -22,25 +22,7 @@ Equipment: include only a band.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 2. Cervical PROM Stretching
-
-- Exercise ID: `cervical-prom-stretching`
-- Protocol phases: 4
-- Category: cervical
-- Start: Sit tall with the head stacked over the shoulders.
-- Finish: Gently tilt or turn the head, then return to center.
-
-```
-PT line illustration, clean navy blue vector linework (#1A365D) on a pure solid white background (#FFFFFF). Minimal anatomical shading, clear motion arrows if depicting movement, no background scenery, no gym equipment clutter unless specified, no text labels, square 1:1 aspect ratio, high contrast optimized for black-and-white laser printing.
-
-Movement: Cervical PROM Stretching.
-Start: Sit tall with the head stacked over the shoulders.
-Finish: Gently tilt or turn the head, then return to center.
-Equipment: body weight only. No extra gym equipment.
-Two frames may share the square if both positions stay readable. No words in the image.
-```
-
-## 3. Pallof Press
+## 2. Pallof Press
 
 - Exercise ID: `pallof-press`
 - Protocol phases: 2
@@ -58,7 +40,7 @@ Equipment: include only light dumbbells.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 4. Cable Column Rotation
+## 3. Cable Column Rotation
 
 - Exercise ID: `cable-column-rotation`
 - Protocol phases: 1
@@ -76,7 +58,7 @@ Equipment: include only a band.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 5. Cat-Camel
+## 4. Cat-Camel
 
 - Exercise ID: `cat-camel`
 - Protocol phases: 1
@@ -94,7 +76,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 6. Modified Curl-Up (McGill)
+## 5. Modified Curl-Up (McGill)
 
 - Exercise ID: `modified-curl-up-mcgill`
 - Protocol phases: 1
@@ -112,7 +94,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 7. Quadruped Rock Backs
+## 6. Quadruped Rock Backs
 
 - Exercise ID: `quadruped-rock-backs`
 - Protocol phases: 1
@@ -130,7 +112,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 8. Rolling Patterns
+## 7. Rolling Patterns
 
 - Exercise ID: `rolling-patterns`
 - Protocol phases: 1
@@ -148,7 +130,7 @@ Equipment: body weight only. No extra gym equipment.
 Two frames may share the square if both positions stay readable. No words in the image.
 ```
 
-## 9. Seated Lumbar Flexion
+## 8. Seated Lumbar Flexion
 
 - Exercise ID: `seated-lumbar-flexion`
 - Protocol phases: 1
