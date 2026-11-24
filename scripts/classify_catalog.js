@@ -32,7 +32,7 @@ const OVERRIDES = {
   "dl-machine-extension": { joints: ["knee"], motions: ["knee_extension"] },
   "dl-machine-extension-holds-at-0-degrees": { joints: ["knee"], motions: ["knee_extension"], isometric: true },
   "heavy-sl-machine-extension": { joints: ["knee"], motions: ["knee_extension"], weightBearing: false, chain: "open" },
-  "sl-holds": { joints: ["knee"], motions: ["knee_extension"], isometric: true, needsReview: true },
+  "sl-holds": { joints: ["knee"], motions: ["knee_extension"], isometric: true },
   "standing-hamstring-curl": { joints: ["knee"], motions: ["knee_flexion"] },
   "nu-step": { movementType: "AROM", joints: ["hip", "knee", "ankle"], weightBearing: false, chain: "closed" },
   "nu-step-and-bike": { movementType: "AROM", weightBearing: false, chain: "closed" },
@@ -45,20 +45,19 @@ const OVERRIDES = {
   "scapular-plane-shoulder-elevation-90": { movementType: "AROM", motions: ["shoulder_flexion", "shoulder_abduction"] },
   "standing-unweighted-flex": { movementType: "AROM" },
   "ball-squeezes": { joints: ["hand"], needsReview: true },
-  "1-2-kneeling-hip": { needsReview: true },
-  "initiate-wb-with-crutches-in-the-boot": { joints: ["ankle"], weightBearing: true, chain: "closed", needsReview: true },
   "bike-no-recumbent-bike": { movementType: "AROM", name: "Stationary Bike (Upright; No Recumbent Bike)" },
   "feet-together-on-foam": { joints: ["ankle", "knee"], weightBearing: true, chain: "closed" },
   "get-up-from-floor-progression": { joints: ["hip", "knee"], weightBearing: true, chain: "closed" },
   "standing-hamstring-activation": { joints: ["knee"], motions: ["knee_flexion"] },
-  "flexion-on-step": { movementType: "AAROM", needsReview: true },
+  "flexion-on-step": { movementType: "AAROM", joints: ["knee"], motions: ["knee_flexion"], weightBearing: true, chain: "closed" },
   "cross-symmetry-walk-outs": { joints: ["shoulder"], weightBearing: false }
 };
 
 // Near-duplicates: removed id -> kept id.
 const MERGED = {
   "lat-pull-down": "lat-pulldown",
-  "dip-bar-assisted-slant-board-squat": "dip-bar-assisted-slantboard-squat"
+  "dip-bar-assisted-slant-board-squat": "dip-bar-assisted-slantboard-squat",
+  "1-2-kneeling-hip": "hip-104"
 };
 
 function build(catalog, registry) {

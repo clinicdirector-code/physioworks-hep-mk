@@ -6949,7 +6949,7 @@
     "weightBearing": true,
     "impact": false,
     "chain": "closed",
-    "needsReview": true
+    "needsReview": false
   },
   {
     "id": "circumduction-at-30-flexion",
@@ -7241,41 +7241,6 @@
     "impact": false,
     "chain": "open",
     "needsReview": false
-  },
-  {
-    "id": "1-2-kneeling-hip",
-    "name": "1/2 Kneeling Hip",
-    "category": "hip",
-    "type": "strength",
-    "starter": false,
-    "default_dosing": {
-      "sets": 2,
-      "reps": 10,
-      "hold_sec": 2,
-      "frequency": "Daily (7x/wk)"
-    },
-    "cues": [
-      "Set up for 1/2 Kneeling Hip in a comfortable position",
-      "Move slowly and stay within the range allowed for this phase",
-      "Stop if pain increases and return to the start position"
-    ],
-    "photos": [
-      "assets/1-2-kneeling-hip.webp",
-      "assets/1-2-kneeling-hip.webp"
-    ],
-    "video_url": "",
-    "image_status": "active",
-    "image_url": "assets/1-2-kneeling-hip.webp",
-    "movementType": "Resisted",
-    "joints": [
-      "hip"
-    ],
-    "motions": [],
-    "isometric": false,
-    "weightBearing": false,
-    "impact": false,
-    "chain": "open",
-    "needsReview": true
   },
   {
     "id": "quadruped-rock-backs",
@@ -8472,20 +8437,16 @@
     "image_url": "assets/flexion-on-step.webp",
     "movementType": "AAROM",
     "joints": [
-      "hip",
-      "knee",
-      "ankle"
+      "knee"
     ],
     "motions": [
-      "hip_flexion",
-      "knee_extension",
       "knee_flexion"
     ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
     "chain": "closed",
-    "needsReview": true
+    "needsReview": false
   },
   {
     "id": "scapular-plane-shoulder-elevation-90",
