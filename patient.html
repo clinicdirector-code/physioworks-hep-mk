@@ -220,7 +220,7 @@
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
           <span class="pw-eyebrow text-blue-700" style="color: var(--pw-blue)">Your Program</span>
-          <h2 id="programTitle" class="font-display text-[23px] leading-tight font-bold tracking-[-0.02em] text-pw-ink mt-1.5">Rehabilitation Program</h2>
+          <h1 id="programTitle" class="font-display text-[23px] leading-tight font-bold tracking-[-0.02em] text-pw-ink mt-1.5">Rehabilitation Program</h1>
         </div>
         <span id="sessionStatusBadge" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 whitespace-nowrap">Session Complete</span>
       </div>
@@ -264,6 +264,8 @@
 
   <script src="./hep-safety.js"></script>
   <script src="./clinics.js"></script>
+  <script src="./assets/drawing-fit.js"></script>
+  <script src="./scripts/figure-fit.js"></script>
   <script>
     function codeFromLocation() {
       const queryCode = new URLSearchParams(window.location.search).get("code");
@@ -441,6 +443,7 @@
       if (img.dataset.regionFallback === "1") {
         img.dataset.regionFallback = "";
         img.onerror = null;
+        if (typeof pwResetFigureFit === "function") pwResetFigureFit(img);
         img.src = clinicalPlaceholderSrc({
           id: img.dataset.exId || "",
           name: img.dataset.exName || "",
@@ -469,9 +472,9 @@
     function ownedDrawingFrames(ex) {
       const photos = (ex.photos || []).filter(Boolean).map(String);
       const captured = photos.filter(src => src.startsWith("data:") || src.startsWith("blob:"));
-      if (captured.length) return captured.slice(0, 2);
+      if (captured.length) return [...new Set(captured)].slice(0, 2);
       const webps = photos.filter(src => /^assets\/.+\.webp(\?|$)/i.test(src));
-      if (webps.length) return webps.slice(0, 2);
+      if (webps.length) return [...new Set(webps)].slice(0, 2);
       if (/^assets\/.+\.webp(\?|$)/i.test(String(ex.image_url || ""))) return [String(ex.image_url)];
       return [];
     }
@@ -579,16 +582,20 @@
       return "data:image/svg+xml," + encodeURIComponent(svg);
     }
 
-    function exerciseFigureTags(ex, className) {
+    // aspect: frame width / height, used to crop the empty space around a drawing.
+    function exerciseFigureTags(ex, className, aspect = 4 / 3) {
       const subject = figureSubject(ex);
       const owned = ownedDrawingFrames(subject);
       const frames = owned.length ? owned : [clinicalPlaceholderSrc(subject)];
+      const alt = subject.name ? `${subject.name} illustration` : "";
       return frames.map(src => {
         const webp = /^assets\/.+\.webp(\?|$)/i.test(src);
         const fallback = webp
           ? ` data-region-fallback="1" data-ex-id="${escapeHtml(subject.id || subject.baseId || "")}" data-ex-name="${escapeHtml(subject.name || "")}" data-ex-category="${escapeHtml(subject.category || "")}" data-ex-region="${escapeHtml(subject.region || "")}"`
           : "";
-        return `<img src="${escapeHtml(src)}" data-fallbacks=""${fallback} alt="" class="diagram-frame ${className} ${photoFitClass(src)}" onerror="advanceExerciseImage(this)">`;
+        const fit = webp && typeof pwFigureFit === "function" ? pwFigureFit(src, aspect) : { cls: photoFitClass(src), style: "" };
+        const style = fit.style ? ` style="${fit.style}"` : "";
+        return `<img src="${escapeHtml(src)}" data-fallbacks=""${fallback} alt="${escapeHtml(alt)}" decoding="async" class="diagram-frame ${className} ${fit.cls} bg-white"${style} onerror="advanceExerciseImage(this)">`;
       }).join("");
     }
 
@@ -678,7 +685,7 @@
           </div>
 
           <div class="${figureCount === 1 ? "" : "grid grid-cols-2 gap-2"}">
-            ${exerciseFigureTags(ex, "w-full h-36")}
+            ${exerciseFigureTags(ex, "block w-full aspect-[4/3] sm:max-w-[480px] sm:mx-auto", 4 / 3)}
           </div>
 
           <div class="dose-panel">

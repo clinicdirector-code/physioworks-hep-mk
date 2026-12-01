@@ -67,7 +67,7 @@ body {
   .pw-logo { display: block; height: 40px; width: auto; }
   .pw-divider { width: 1px; height: 22px; background: var(--pw-line-strong); }
   .pw-product {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     letter-spacing: -0.005em;
     color: var(--pw-ink-2);
@@ -83,7 +83,7 @@ body {
     color: var(--pw-muted);
   }
   .pw-title {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 650;
     letter-spacing: -0.012em;
     color: var(--pw-ink);
@@ -110,8 +110,8 @@ body {
     display: flex;
     align-items: flex-start;
     gap: 6px;
-    font-size: 11.5px;
-    line-height: 1.45;
+    font-size: 12.5px;
+    line-height: 1.5;
     font-weight: 500;
     color: #8A3B0B;
   }
@@ -132,12 +132,12 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 5px 10px 5px 8px;
+    padding: 6px 12px 6px 9px;
     border-radius: 999px;
     border: 1px solid var(--pw-line-strong);
     background: #FFFFFF;
     color: var(--pw-ink-2);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 550;
     line-height: 1.2;
     transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
@@ -168,10 +168,10 @@ body {
   .pw-tag {
     display: inline-flex;
     align-items: center;
-    padding: 1px 6px;
+    padding: 2px 6px;
     margin-right: 6px;
     border-radius: 4px;
-    font-size: 9.5px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -186,8 +186,8 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border-radius: 8px;
     color: var(--pw-faint);
     transition: background-color 120ms ease, color 120ms ease;
@@ -195,7 +195,16 @@ body {
   .pw-icon-btn:hover { background: var(--pw-subtle); color: var(--pw-ink); }
   .pw-icon-btn:disabled { opacity: 0.3; cursor: not-allowed; background: transparent; }
   .pw-icon-btn.is-danger:hover { background: #FEF2F2; color: #B91C1C; }
-  .pw-icon-btn svg { width: 14px; height: 14px; }
+  .pw-icon-btn svg { width: 16px; height: 16px; }
+
+  .pw-field {
+    background: #FFFFFF;
+    border: 1px solid var(--pw-line-strong);
+    border-radius: 7px;
+    color: var(--pw-ink);
+  }
+  .pw-field:hover { border-color: #B4BCD0; }
+  .pw-field:focus { outline: none; border-color: var(--pw-blue); box-shadow: var(--pw-ring); }
 
   /* Modals */
   [role="dialog"] > form,
@@ -211,7 +220,7 @@ body {
   }
 
   /* Form fields */
-  input[type="text"], input:not([type]), textarea, select {
+  input[type="text"], input[type="search"], input[type="number"], input:not([type]), textarea, select {
     transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
   }
   input::placeholder, textarea::placeholder { color: var(--pw-faint); }
@@ -274,4 +283,17 @@ body {
 /* Library thumbnails: both frames on wider screens, the start frame only on phones. */
 @media screen and (max-width: 639px) {
   .pw-thumbs > img:nth-child(n+2) { display: none; }
+}
+
+/* Program actions stay reachable while the program column scrolls with the page. */
+@media screen and (min-width: 900px) {
+  .pw-action-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    background: rgba(247, 249, 252, 0.94);
+    -webkit-backdrop-filter: saturate(180%) blur(10px);
+    backdrop-filter: saturate(180%) blur(10px);
+    box-shadow: 0 -8px 24px -18px rgba(11, 20, 51, 0.35);
+  }
 }

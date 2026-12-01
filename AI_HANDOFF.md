@@ -19,6 +19,14 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ### 2026-12-01
 
+- **Brand pass, round 3 (`claude/upbeat-planck-k7ogpo`, fork only).**
+  - Every catalog entry lists the same drawing twice (`photos[0] == photos[1]` for all 289), and each drawing already shows start and end positions, so cards showed one image twice at half size. `ownedDrawingFrames()` in both pages now drops duplicates. `exercises.json` is unchanged.
+  - New `scripts/build_drawing_fit.py` writes `assets/drawing-fit.js` (vertical extent of the figure in each of 279 drawings). New `scripts/figure-fit.js` uses it to crop the empty space above and below a figure in 4:3 frames (`object-fit: cover` plus `object-position`), and falls back to `object-contain` when cropping would cut the figure. Rerun the script after adding or replacing drawings.
+  - Builder layout: the library panel stays in view (sticky) while the program column scrolls with the page; the program action buttons are pinned to the bottom of the screen on desktop. Search has its own row. Program setup reordered (title first). Program cards are more compact (side and dose preset on one row; dose fields 2 columns on phones).
+  - Larger type and controls throughout the builder; bigger library thumbnails (128x96).
+  - Printed handout redesigned: logo header, "Home Exercise Program" title, access code beside the QR, a dose table per exercise, one 4:3 drawing per exercise. The old "Scan for mobile video clips" line was replaced because no exercise has a video.
+  - Accessibility: labels on every dose field and preset select, `aria-pressed` on side buttons, page-level headings, image alt text on exercise drawings.
+  - QC: six screenshot passes (1440, 1024, 768, and 390 px; patient view at 390 and 820 px; print). axe-core reports 0 violations on the builder (empty and filled), patient code entry, and patient program. 0 console errors, 0 broken images. `node tests/run.js` 14/14; browser suite 13/13 with the QR library served locally.
 - **Brand pass, round 2 (`claude/upbeat-planck-k7ogpo`, pushed to the fork `clinicdirector-code/physioworks-hep-mk` only; not on `karllange/physioworks-hep`, no PR).**
   - Tailwind Play CDN removed. `tailwind.config.js`, `package.json` (`npm run build:css`), and `styles/tailwind.input.css` compile `styles/tailwind.css` (about 25 KB, committed so GitHub Pages needs no build). Rerun `npm run build:css` after adding Tailwind classes. `brand.css` moved to `styles/brand.css`.
   - Clinical Reasoning panel starts collapsed; the whole header toggles it, and the choice is kept in `localStorage` key `PW_UI_REASONING_OPEN` (UI preference only).
