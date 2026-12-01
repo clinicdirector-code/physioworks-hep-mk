@@ -136,7 +136,7 @@
           <p class="text-xs text-pw-muted mt-0.5">Paste eval notes, scrub PHI, then generate a draft program for your review.</p>
         </div>
       </div>
-      <button type="button" class="pw-icon-btn shrink-0" title="Collapse" aria-label="Collapse clinical reasoning" aria-expanded="true">
+      <button type="button" class="pw-icon-btn shrink-0" title="Expand" aria-label="Expand clinical reasoning" aria-expanded="false">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition:transform 160ms ease"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg>
       </button>
     `;
@@ -202,15 +202,28 @@
     card.appendChild(bodyPanel);
     card.appendChild(footerNotice);
 
+    // Collapsed by default so the library and program sit above the fold.
+    // The open/closed choice is a UI preference only (no clinical text is stored).
+    var OPEN_KEY = "PW_UI_REASONING_OPEN";
     var collapseBtn = header.querySelector("button");
-    collapseBtn.addEventListener("click", function () {
-      var open = collapseBtn.getAttribute("aria-expanded") !== "false";
-      bodyPanel.classList.toggle("hidden", open);
-      footerNotice.classList.toggle("hidden", open);
-      header.classList.toggle("border-b", !open);
-      collapseBtn.setAttribute("aria-expanded", open ? "false" : "true");
-      collapseBtn.title = open ? "Expand" : "Collapse";
-      collapseBtn.querySelector("svg").style.transform = open ? "rotate(-90deg)" : "";
+    header.classList.add("cursor-pointer", "select-none");
+    function setOpen(open) {
+      bodyPanel.classList.toggle("hidden", !open);
+      footerNotice.classList.toggle("hidden", !open);
+      header.classList.toggle("border-b", open);
+      collapseBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      collapseBtn.title = open ? "Collapse" : "Expand";
+      collapseBtn.setAttribute("aria-label", (open ? "Collapse" : "Expand") + " clinical reasoning");
+      collapseBtn.querySelector("svg").style.transform = open ? "rotate(180deg)" : "";
+    }
+    var startOpen = false;
+    try { startOpen = root.localStorage && root.localStorage.getItem(OPEN_KEY) === "1"; } catch (e) { startOpen = false; }
+    setOpen(startOpen);
+    header.addEventListener("click", function () {
+      var open = collapseBtn.getAttribute("aria-expanded") !== "true";
+      setOpen(open);
+      try { if (root.localStorage) root.localStorage.setItem(OPEN_KEY, open ? "1" : "0"); } catch (e) { /* storage unavailable */ }
+      if (open) rawTextarea.focus();
     });
 
     if (target) target.appendChild(card);

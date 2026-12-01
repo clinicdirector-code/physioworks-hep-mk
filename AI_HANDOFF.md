@@ -19,6 +19,13 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ### 2026-12-01
 
+- **Brand pass, round 2 (`claude/upbeat-planck-k7ogpo`, pushed to the fork `clinicdirector-code/physioworks-hep-mk` only; not on `karllange/physioworks-hep`, no PR).**
+  - Tailwind Play CDN removed. `tailwind.config.js`, `package.json` (`npm run build:css`), and `styles/tailwind.input.css` compile `styles/tailwind.css` (about 25 KB, committed so GitHub Pages needs no build). Rerun `npm run build:css` after adding Tailwind classes. `brand.css` moved to `styles/brand.css`.
+  - Clinical Reasoning panel starts collapsed; the whole header toggles it, and the choice is kept in `localStorage` key `PW_UI_REASONING_OPEN` (UI preference only).
+  - Exercise library: skeleton cards while `exercises.json` loads, a live exercise count, a no-results state with Clear search and Add custom exercise, larger thumbnails (one frame on phones).
+  - New `clinics.js` (`PW_CLINICS`, `pwClinicContact`) feeds a clinic footer on `patient.html` and the printed handout. Address, phone, and hours are empty and hidden until Karl fills them in.
+  - Patient view headings use Plus Jakarta Sans (Google Fonts); body text stays Inter.
+  - `tests/browser.js` now waits for more than 250 exercises (was 300; catalog is 289). Results: `node tests/run.js` 14/14; browser suite 12/13 in the sandbox, 13/13 when the QR library is served locally (the sandbox blocks cdnjs).
 - **PhysioWorks brand pass on `claude/upbeat-planck-k7ogpo` (not merged; UI change, waits for Karl's 1-tap).** Separate branch only, per Karl's request. No PR opened.
   - New `brand.css` (shared by `index.html` and `patient.html`): color tokens sampled from the logo (blue `#0527AA`, red `#C80513`, ink `#0B1433`), shadows, radii, directive chips, safety tags, icon buttons, modal and focus styles. Red is accent only; it is not used for buttons because red marks safety blocks and clinical holds.
   - New `assets/brand/`: `physioworks-logo.png` (transparent, from the supplied logo), `physioworks-mark.png` (figure mark only), `favicon-32.png`, `apple-touch-icon.png`.
@@ -65,7 +72,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 ## Pending Tasks
 
 - **Karl's 1-tap review of the brand pass (`claude/upbeat-planck-k7ogpo`):** touches `index.html`, `patient.html`, `scripts/reasoning-ui.js`, and new CSS. Not merged and no PR yet.
-- **`tests/browser.js` catalog threshold:** waits for more than 300 exercises; the catalog has 289, so the suite times out before any test runs.
+- **Clinic contact details:** fill in address, phone, and hours in `clinics.js` (public business info only).
 - **Karl's 1-tap review & merge (`cursor/rcr-conflicts-and-catalog-review` -> `main`):** Required per `AGENTS.md` because `scripts/`, `index.html`, and `patient.html` changed (`main` publishes GitHub Pages).
 - **Unreferenced `assets/` cleanup decision:** 214 unreferenced files (6.55 MB) identified in `assets/` — awaiting Karl's approval to archive or remove.
 - **Catalog expansion:** 289 active illustrated exercises; goal is 400+ (thin regions: thoracic, hand, balance, elbow/wrist, cervical).

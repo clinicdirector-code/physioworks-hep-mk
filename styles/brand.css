@@ -229,3 +229,49 @@ body {
   .pw-print-logo { height: 0.55in; width: auto; }
   .phi-warning::before { display: none; }
 }
+
+/* Loading placeholders and empty states */
+@media screen {
+  .pw-skeleton-card {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    border: 1px solid var(--pw-line);
+    border-radius: var(--pw-radius);
+    background: #FFFFFF;
+  }
+  .pw-skeleton-card > .flex-1 { margin-left: 8px; }
+  .pw-skel {
+    display: inline-block;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #EEF1F7 0%, #F7F9FC 40%, #EEF1F7 80%);
+    background-size: 200% 100%;
+    animation: pw-shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes pw-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  @media (prefers-reduced-motion: reduce) { .pw-skel { animation: none; } }
+  .pw-empty {
+    padding: 36px 20px;
+    text-align: center;
+    border: 1px dashed var(--pw-line-strong);
+    border-radius: var(--pw-radius);
+    background: #FBFCFE;
+  }
+}
+
+@media screen {
+  .pw-footer {
+    padding: 22px 20px;
+    border-top: 1px solid var(--pw-line);
+  }
+}
+
+/* Brand classes set display, so keep Tailwind's hidden/block utilities working on them. */
+.phi-warning.hidden, .directive-chip.hidden, .pw-skel.hidden { display: none; }
+.pw-skel.block { display: block; }
+
+/* Library thumbnails: both frames on wider screens, the start frame only on phones. */
+@media screen and (max-width: 639px) {
+  .pw-thumbs > img:nth-child(n+2) { display: none; }
+}
