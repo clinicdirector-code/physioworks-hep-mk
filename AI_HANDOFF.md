@@ -1,5 +1,5 @@
 # AI handoff clipboard — PhysioWorks HEP Engine
-- **Last Updated:** 2026-11-24 PST
+- **Last Updated:** 2026-12-01 PST
 - **Unified Path:** `/Users/karllange/Projects/physioworks-hep`
 - **Active Branch:** `cursor/rcr-conflicts-and-catalog-review` (ready for Karl's review & merge into `main`; `main` publishes GitHub Pages and requires Karl's 1-tap approval since `scripts/`, `index.html`, and `patient.html` changed)
 - **Working Tree:** Modified on `cursor/rcr-conflicts-and-catalog-review` (uncommitted stale-ID cleanup, EMR UI polish, and handoff update on top of `c6a3433`)
@@ -16,6 +16,18 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 - **Feature Branch (`cursor/rcr-conflicts-and-catalog-review`):** Validated **289-exercise illustrated database** (`exercises.json`, **0 missing illustrations**, **0 blocked** protocol conflicts across 89 phases), clinical safety & contraindication engine (`hep-safety.js`, **14/14** tests passing in `tests/run.js`), cleaned `docs/asset_gaps.md` / `scripts/batch_asset_prompts.py` / `docs/asset_batches/`, and EMR-grade clinical UI polish in `index.html` and `patient.html`. Waits for Karl's 1-tap approval/merge to `main` (touches `scripts/`, `index.html`, `patient.html`).
 
 ## Completed Today
+
+### 2026-12-01
+
+- **PhysioWorks brand pass on `claude/upbeat-planck-k7ogpo` (not merged; UI change, waits for Karl's 1-tap).** Separate branch only, per Karl's request. No PR opened.
+  - New `brand.css` (shared by `index.html` and `patient.html`): color tokens sampled from the logo (blue `#0527AA`, red `#C80513`, ink `#0B1433`), shadows, radii, directive chips, safety tags, icon buttons, modal and focus styles. Red is accent only; it is not used for buttons because red marks safety blocks and clinical holds.
+  - New `assets/brand/`: `physioworks-logo.png` (transparent, from the supplied logo), `physioworks-mark.png` (figure mark only), `favicon-32.png`, `apple-touch-icon.png`.
+  - Both pages: inline `tailwind.config` remaps the Tailwind `blue` scale to the brand blue and adds `pw-*` colors. Guarded with `window.tailwind = window.tailwind || {}` so a blocked CDN does not throw.
+  - `index.html`: logo header with "HEP Builder" label, sentence-case panel titles, pill filters, lighter catalog meta and dose line, one primary footer action (Print Handout), SVG icons replace emoji and glyph buttons, logo on the printed handout, branded empty state.
+  - `scripts/reasoning-ui.js`: Clinical Reasoning panel restyled as a white card; Approve button is brand blue (was red); the collapse button now works; clinical hold banner uses a text tag instead of an emoji.
+  - `patient.html`: logo header, code chip hidden until a program loads, redesigned code entry, larger dose numbers, pill Done toggle, dedicated precautions box. Sets, reps, and frequency are now HTML-escaped (they come from the share link).
+  - Directive strings are unchanged in storage and share links (they still start with the legacy pictograph so `HEPSafety.DIRECTIVE_PRESETS` matching keeps working). A new `displayDirective()` strips the pictograph when chips, the print sheet, the protocol preview, the EMR note, and the patient view show it.
+  - Tests: `node tests/run.js` 14/14. `tests/browser.js` times out on `main` as well because it waits for `catalogData.length > 300` and the catalog has 289. With that threshold lowered in a throwaway copy, 12/13 passed; the QR test failed because the sandbox blocks the qrcodejs CDN.
 
 ### 2026-11-24
 
@@ -52,6 +64,8 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Pending Tasks
 
+- **Karl's 1-tap review of the brand pass (`claude/upbeat-planck-k7ogpo`):** touches `index.html`, `patient.html`, `scripts/reasoning-ui.js`, and new CSS. Not merged and no PR yet.
+- **`tests/browser.js` catalog threshold:** waits for more than 300 exercises; the catalog has 289, so the suite times out before any test runs.
 - **Karl's 1-tap review & merge (`cursor/rcr-conflicts-and-catalog-review` -> `main`):** Required per `AGENTS.md` because `scripts/`, `index.html`, and `patient.html` changed (`main` publishes GitHub Pages).
 - **Unreferenced `assets/` cleanup decision:** 214 unreferenced files (6.55 MB) identified in `assets/` — awaiting Karl's approval to archive or remove.
 - **Catalog expansion:** 289 active illustrated exercises; goal is 400+ (thin regions: thoracic, hand, balance, elbow/wrist, cervical).
@@ -60,6 +74,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Next Immediate Micro-Step
 
+- `[Phone-Friendly]` Open `index.html` and `patient.html` from `claude/upbeat-planck-k7ogpo` on GitHub Pages or locally and decide whether the brand pass goes forward as a PR.
 - `[Mac/PC Deep Build]` Commit the remaining `cursor/rcr-conflicts-and-catalog-review` changes (stale-ID cleanup, EMR UI polish, `AI_HANDOFF.md`), visually inspect `index.html` and `patient.html` in the browser, and open/approve PR into `main` (GitHub Pages).
 - `[Phone-Friendly]` Decide whether to archive or delete the 214 unreferenced files (6.55 MB) in `assets/` (mostly legacy numbered `.jpg`/`.webp` duplicates and 8 removed-ID `.webp` files).
 

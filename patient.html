@@ -3,150 +3,208 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Physio Works! Home Exercise Program</title>
+  <title>PhysioWorks | Your Home Exercise Program</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blue: { 50: "#EEF1FC", 100: "#DCE3FA", 200: "#B9C6F4", 300: "#8A9FEA", 400: "#5672DC", 500: "#2A4BCB", 600: "#0F35BD", 700: "#0527AA", 800: "#041F87", 900: "#03196B", 950: "#020F45" },
+            pw: { blue: "#0527AA", red: "#C80513", ink: "#0B1433", muted: "#5E6886", line: "#E4E8F1", surface: "#F5F7FB" }
+          }
+        }
+      }
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./brand.css">
   <style>
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #F8FAFC;
-      color: #0F172A;
-      -webkit-font-smoothing: antialiased;
+      background-color: var(--pw-surface);
+      background-image: radial-gradient(900px 360px at 50% -140px, rgba(5, 39, 170, 0.06), transparent 70%);
+      background-repeat: no-repeat;
+      color: var(--pw-ink);
     }
-    .clinic-header {
-      position: relative;
-      background: #FFFFFF;
-      border-top: 3px solid #1E3A5F;
-      border-bottom: 1px solid #CBD5E1;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    .btn-signal {
+      background: var(--pw-blue);
+      color: #FFFFFF;
+      font-weight: 600;
+      border: 1px solid transparent;
+      box-shadow: 0 1px 2px rgba(5, 39, 170, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
-    .brand-mark {
-      display: inline-block;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      font-size: 1.15rem;
-      line-height: 1.15;
-      color: #1E3A5F;
-    }
-    .brand-sub { color: #475569; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .btn-signal:hover { background: var(--pw-blue-hover); }
     .header-tool {
-      background: #F1F5F9;
-      border: 1px solid #CBD5E1;
-      border-radius: 6px;
-      color: #475569;
+      background: var(--pw-blue-50);
+      border: 1px solid var(--pw-blue-100);
+      border-radius: 10px;
+      color: var(--pw-muted);
     }
     .surface-card {
       background: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-      transition: border-color 150ms ease, background-color 150ms ease;
+      border: 1px solid var(--pw-line);
+      border-radius: 16px;
+      box-shadow: var(--pw-shadow-sm);
+      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
     }
     .surface-card.is-complete {
-      border-color: #0F766E;
-      background: #F8FAFC;
+      border-color: #99D5CC;
+      background: #F6FBFA;
+      box-shadow: none;
     }
     .notes-box {
-      background: #F1F5F9;
-      border: 1px solid #CBD5E1;
-      border-left: 3px solid #1E3A5F;
-      color: #0F172A;
-      border-radius: 6px;
+      background: var(--pw-subtle);
+      border: 1px solid var(--pw-line);
+      border-left: 3px solid var(--pw-blue);
+      color: var(--pw-ink);
+      border-radius: 10px;
     }
-    .frost-chip, .badge-selected {
-      background: #F1F5F9;
-      color: #1E3A5F;
-      border: 1px solid #CBD5E1;
-      border-radius: 4px;
+    .precaution-box {
+      background: #FFFFFF;
+      border: 1px solid #F3C9CC;
+      border-left: 3px solid #B91C1C;
+      border-radius: 12px;
+      box-shadow: var(--pw-shadow-xs);
     }
-    .clinic-header .badge-selected {
-      background: #F1F5F9;
-      color: #1E3A5F;
+    .precaution-box li::before {
+      content: "";
+      flex: 0 0 6px;
+      width: 6px;
+      height: 6px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: #B91C1C;
     }
-    .btn-signal {
-      background: #1E3A5F;
-      color: #FFFFFF;
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--pw-blue-50);
+      color: var(--pw-blue);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex: 0 0 28px;
+    }
+    .surface-card.is-complete .step-num { background: #0F766E; color: #FFFFFF; }
+    .side-tag {
+      display: inline-block;
+      font-size: 10.5px;
       font-weight: 600;
-      border-radius: 6px;
-      border: 1px solid #1E3A5F;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--pw-muted);
     }
-    .btn-signal:hover { background: #152C49; }
     .diagram-frame {
       background: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      border-radius: 6px;
+      border: 1px solid var(--pw-line);
+      border-radius: 12px;
     }
     .dose-panel {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--pw-surface);
+      border: 1px solid var(--pw-line);
+      border-radius: 12px;
     }
+    .dose-panel > div { padding: 10px 4px; text-align: center; }
+    .dose-panel > div + div { border-left: 1px solid var(--pw-line); }
+    .dose-label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pw-muted); }
+    .dose-value { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--pw-ink); font-variant-numeric: tabular-nums; }
+    .dose-value.is-text { font-size: 13px; line-height: 1.3; margin-top: 4px; }
     .progress-track {
-      height: 6px;
-      background: #E2E8F0;
-      border-radius: 3px;
+      height: 8px;
+      background: var(--pw-blue-50);
+      border-radius: 999px;
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
-      background: #1E3A5F;
-      transition: width 180ms ease, background-color 180ms ease;
+      border-radius: 999px;
+      background: var(--pw-blue);
+      transition: width 220ms ease, background-color 220ms ease;
     }
-    .progress-fill.is-complete {
-      background: #0F766E;
+    .progress-fill.is-complete { background: #0F766E; }
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px 7px 9px;
+      border: 1px solid var(--pw-line-strong);
+      border-radius: 999px;
+      background: #FFFFFF;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 150ms ease, background-color 150ms ease;
     }
+    .done-toggle:hover { border-color: var(--pw-blue); }
+    .surface-card.is-complete .done-toggle { background: #0F766E; border-color: #0F766E; }
+    .surface-card.is-complete .done-toggle span { color: #FFFFFF; }
     .done-check {
       appearance: none;
-      width: 1.15rem;
-      height: 1.15rem;
-      border-radius: 4px;
-      border: 1.5px solid #94A3B8;
+      width: 1.2rem;
+      height: 1.2rem;
+      border-radius: 999px;
+      border: 1.5px solid #A4ACC2;
       background: #FFFFFF;
       display: grid;
       place-content: center;
       cursor: pointer;
+      margin: 0;
     }
-    .done-check:checked {
-      background: #0F766E;
-      border-color: #0F766E;
-    }
+    .done-check:checked { background: #FFFFFF; border-color: #FFFFFF; }
     .done-check:checked::after {
       content: "";
       width: 0.32rem;
-      height: 0.55rem;
-      border: solid #FFFFFF;
+      height: 0.58rem;
+      border: solid #0F766E;
       border-width: 0 2px 2px 0;
       transform: rotate(45deg) translate(-1px, -1px);
     }
-    .done-check:focus-visible { outline: 2px solid #1E3A5F; outline-offset: 2px; }
+    .done-check:focus-visible { outline: 2px solid var(--pw-blue); outline-offset: 2px; }
+    .cue-list li { display: flex; gap: 10px; }
+    .cue-list li::before {
+      content: "";
+      flex: 0 0 5px;
+      width: 5px;
+      height: 5px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--pw-blue);
+    }
     @media print {
-      body, .clinic-header, .surface-card, .notes-box, .dose-panel, .frost-chip, .header-tool {
+      body, .clinic-header, .surface-card, .notes-box, .dose-panel, .header-tool, .precaution-box {
         background: #fff !important;
         background-image: none !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         color: #000 !important;
       }
-      .clinic-header { border-top: none !important; border-bottom: 1px solid #000 !important; }
-      .brand-mark, .brand-sub { color: #000 !important; }
+      .clinic-header { border-bottom: 1px solid #000 !important; position: static !important; }
     }
   </style>
 </head>
-<body class="text-[#0F172A] min-h-screen pb-12">
+<body class="text-pw-ink min-h-screen pb-12">
 
   <!-- Mobile-Friendly Header -->
-  <header class="clinic-header sticky top-0 z-30">
+  <header class="clinic-header pw-header sticky top-0 z-30">
     <div class="relative max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div>
-        <span class="brand-mark">PhysioWorks</span>
-        <p class="brand-sub">Home Exercise Program</p>
-        <p class="text-[11px] font-medium text-slate-600" id="headerLocation">Physical Therapy</p>
+      <div class="min-w-0">
+        <img src="assets/brand/physioworks-logo.png" alt="PhysioWorks" class="pw-logo" style="height:32px" width="92" height="32">
+        <p class="text-[11.5px] font-medium text-pw-muted mt-1.5 truncate" id="headerLocation">Physical Therapy</p>
       </div>
-      <div class="header-tool text-right px-2.5 py-1">
+      <div id="headerCodeChip" class="header-tool hidden text-right px-3 py-1.5 shrink-0">
         <span class="text-[10px] uppercase font-semibold block tracking-wider">Access Code</span>
-        <span id="displayAccessCode" class="text-xs font-mono font-bold text-[#1E3A5F]">PW-VIEW</span>
+        <span id="displayAccessCode" class="text-[13px] font-mono font-bold text-blue-700">PW-VIEW</span>
       </div>
     </div>
   </header>
@@ -155,48 +213,49 @@
   <main class="max-w-2xl mx-auto px-4 py-6 space-y-5">
 
     <!-- Manual Code Lookup Box -->
-    <div id="codeEntryCard" class="surface-card p-5 text-center space-y-3">
-      <h2 class="text-sm font-bold text-[#0F172A]">Enter Your Access Code</h2>
-      <p class="text-xs text-slate-600">Find the 6-character code printed at the top of your exercise handout.</p>
-      <div class="flex max-w-xs mx-auto space-x-2">
-        <input type="text" id="manualCodeInput" placeholder="PW-XXXX" 
-               class="flex-1 px-3 py-2 text-center text-sm font-mono font-bold uppercase bg-white border border-slate-300 rounded-md text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
-        <button onclick="submitManualCode()" class="btn-signal px-4 py-2 text-xs rounded-md transition">
+    <div id="codeEntryCard" class="surface-card px-5 py-8 sm:px-8 text-center">
+      <img src="assets/brand/physioworks-mark.png" alt="" aria-hidden="true" class="w-14 h-14 mx-auto mb-5">
+      <h1 class="text-[22px] font-bold tracking-[-0.02em] text-pw-ink">Your home exercise program</h1>
+      <p class="text-sm text-pw-muted mt-2 max-w-[300px] mx-auto leading-relaxed">Enter the access code printed at the top of your exercise handout.</p>
+      <div class="flex max-w-sm mx-auto gap-2 mt-6">
+        <label for="manualCodeInput" class="sr-only">Access code</label>
+        <input type="text" id="manualCodeInput" placeholder="PW-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"
+               class="flex-1 min-w-0 px-4 py-3 text-center text-base font-mono font-bold tracking-[0.12em] uppercase bg-white border border-[#CFD5E3] rounded-xl text-pw-ink focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700">
+        <button onclick="submitManualCode()" class="btn-signal px-6 py-3 text-sm rounded-xl transition">
           View
         </button>
       </div>
+      <p class="text-xs text-pw-muted mt-6">Questions about an exercise? Ask your physical therapist at your next visit.</p>
     </div>
 
     <!-- Active Program Display Card -->
-    <div id="programHeaderCard" class="hidden surface-card p-5 space-y-3">
-      <div class="border-b border-slate-200 pb-3 flex items-start justify-between gap-3">
-        <div>
-          <span class="badge-selected text-[10px] font-bold uppercase tracking-wider px-2 py-0.5">Prescription Routine</span>
-          <h2 id="programTitle" class="text-lg font-bold text-[#0F172A] mt-1">Rehabilitation Program</h2>
+    <div id="programHeaderCard" class="hidden surface-card p-5 sm:p-6 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <span class="pw-eyebrow text-blue-700" style="color: var(--pw-blue)">Your Program</span>
+          <h2 id="programTitle" class="text-[21px] leading-tight font-bold tracking-[-0.02em] text-pw-ink mt-1.5">Rehabilitation Program</h2>
         </div>
-        <span id="sessionStatusBadge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 whitespace-nowrap">Session Complete</span>
+        <span id="sessionStatusBadge" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 whitespace-nowrap">Session Complete</span>
       </div>
-      <div id="sessionProgressWrap" class="space-y-1.5">
+      <div id="sessionProgressWrap" class="space-y-2">
         <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-slate-600 uppercase tracking-wider text-[10px]">Today's Progress</span>
-          <span id="sessionProgressText" class="font-mono font-semibold text-[#1E3A5F]">0 / 0 completed</span>
+          <span class="pw-eyebrow">Today's Progress</span>
+          <span id="sessionProgressText" class="font-semibold tabular text-pw-ink">0 / 0 completed</span>
         </div>
         <div class="progress-track">
           <div id="sessionProgressFill" class="progress-fill" style="width: 0%"></div>
         </div>
       </div>
-      <div class="notes-box p-3.5 space-y-1">
-        <span class="text-[11px] font-bold text-[#1E3A5F] uppercase tracking-wider block">
-          Therapist Instructions
-        </span>
-        <p id="therapistNotes" class="text-xs text-slate-800 leading-relaxed font-medium">Perform within pain-free tolerance.</p>
+      <div class="notes-box p-4 space-y-1.5">
+        <span class="pw-eyebrow block" style="color: var(--pw-blue)">From Your Therapist</span>
+        <p id="therapistNotes" class="text-sm text-pw-ink leading-relaxed">Perform within pain-free tolerance.</p>
       </div>
     </div>
 
     <!-- Clinical Directives Banner -->
-    <div id="clinicalDirectivesBanner" class="notes-box hidden p-4 space-y-2" style="border-left-color: #B91C1C;">
-      <h2 class="text-xs font-bold text-[#991B1B] uppercase tracking-wider">Clinical Precautions &amp; Care Instructions</h2>
-      <ul id="clinicalDirectivesList" class="space-y-2"></ul>
+    <div id="clinicalDirectivesBanner" class="precaution-box hidden p-4 sm:p-5 space-y-3">
+      <h2 class="pw-eyebrow" style="color:#991B1B">Precautions &amp; Care Instructions</h2>
+      <ul id="clinicalDirectivesList" class="space-y-2.5"></ul>
     </div>
 
     <!-- Exercise Cards Container -->
@@ -549,6 +608,7 @@
       document.getElementById("programHeaderCard").classList.remove("hidden");
 
       document.getElementById("displayAccessCode").textContent = program.code;
+      document.getElementById("headerCodeChip").classList.remove("hidden");
       document.getElementById("headerLocation").textContent = `${program.clinic || 'Silverdale'} Clinic`;
       document.getElementById("programTitle").textContent = program.title || "Home Rehabilitation Routine";
       document.getElementById("therapistNotes").textContent = program.notes || "Perform daily within comfortable tolerance.";
@@ -559,12 +619,11 @@
       directiveList.innerHTML = "";
       if (directives.length > 0) {
         directives.forEach(directive => {
-          const match = String(directive).match(/^(\S+)\s+([\s\S]+)$/);
-          const icon = match ? match[1] : "⚠️";
-          const text = match ? match[2] : String(directive);
+          // Stored directives may start with a legacy pictograph; show the instruction text only.
+          const text = String(directive).replace(/^[^\p{L}\p{N}(\[]+\s*/u, "").trim();
           const item = document.createElement("li");
-          item.className = "flex items-start gap-2 text-sm font-bold text-[#1A2C3F] leading-snug";
-          item.innerHTML = `<span class="text-base leading-none">${escapeHtml(icon)}</span><span>${escapeHtml(text)}</span>`;
+          item.className = "flex items-start gap-2.5 text-[15px] font-medium text-pw-ink leading-snug";
+          item.innerHTML = `<span>${escapeHtml(text)}</span>`;
           directiveList.appendChild(item);
         });
         directiveBanner.classList.remove("hidden");
@@ -595,45 +654,36 @@
         const frames = ownedDrawingFrames(ex);
         const figureCount = frames.length || 1;
         const card = document.createElement("div");
-        card.className = "surface-card p-4 space-y-3";
+        card.className = "surface-card p-4 sm:p-5 space-y-4";
         card.innerHTML = `
-          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-            <div class="flex items-center space-x-2">
-              <span class="frost-chip w-6 h-6 font-bold text-xs flex items-center justify-center">${idx + 1}</span>
-              <h3 class="text-sm font-bold text-[#0F172A]">[${escapeHtml(ex.side)}] ${escapeHtml(ex.name)}</h3>
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="step-num">${idx + 1}</span>
+              <div class="min-w-0 pt-0.5">
+                <span class="side-tag">${escapeHtml(ex.side)}</span>
+                <h3 class="text-base font-semibold tracking-[-0.01em] text-pw-ink leading-snug">${escapeHtml(ex.name)}</h3>
+              </div>
             </div>
-            <label class="flex items-center space-x-1.5 cursor-pointer select-none">
+            <label class="done-toggle shrink-0">
               <input type="checkbox" class="done-check" aria-label="Mark ${escapeHtml(ex.name)} done">
-              <span class="text-xs text-slate-700 font-semibold">Done</span>
+              <span class="text-xs text-pw-ink font-semibold">Done</span>
             </label>
           </div>
 
           <div class="${figureCount === 1 ? "" : "grid grid-cols-2 gap-2"}">
-            ${exerciseFigureTags(ex, "w-full h-32")}
+            ${exerciseFigureTags(ex, "w-full h-36")}
           </div>
 
-          <div class="dose-panel p-2.5 flex justify-around text-center">
-            <div>
-              <span class="text-[10px] font-bold text-[#1E3A5F] uppercase block">Sets</span>
-              <span class="text-xs font-bold text-[#0F172A]">${ex.sets}</span>
-            </div>
-            <div class="border-l border-slate-300 pl-3">
-              <span class="text-[10px] font-bold text-[#1E3A5F] uppercase block">Reps</span>
-              <span class="text-xs font-bold text-[#0F172A]">${ex.reps}</span>
-            </div>
-            <div class="border-l border-slate-300 pl-3">
-              <span class="text-[10px] font-bold text-[#1E3A5F] uppercase block">Hold</span>
-              <span class="text-xs font-bold text-[#0F172A]">${escapeHtml(formatHold(ex.hold))}</span>
-            </div>
-            <div class="border-l border-slate-300 pl-3">
-              <span class="text-[10px] font-bold text-[#1E3A5F] uppercase block">Frequency</span>
-              <span class="text-xs font-bold text-[#0F172A]">${ex.freq}</span>
-            </div>
+          <div class="dose-panel">
+            <div><span class="dose-label">Sets</span><span class="dose-value">${escapeHtml(String(ex.sets ?? ""))}</span></div>
+            <div><span class="dose-label">Reps</span><span class="dose-value">${escapeHtml(String(ex.reps ?? ""))}</span></div>
+            <div><span class="dose-label">Hold</span><span class="dose-value">${escapeHtml(formatHold(ex.hold))}</span></div>
+            <div><span class="dose-label">How often</span><span class="dose-value is-text">${escapeHtml(String(ex.freq || ""))}</span></div>
           </div>
 
-          <div class="pt-1">
-            <span class="text-[11px] font-bold text-[#1E3A5F] uppercase tracking-wider block mb-1">Key Form Cues</span>
-            <ul class="text-xs text-slate-800 space-y-1 list-disc list-inside">
+          <div>
+            <span class="pw-eyebrow block mb-2">How to do it</span>
+            <ul class="cue-list text-sm text-pw-ink-2 space-y-1.5 leading-relaxed" style="color: var(--pw-ink-2)">
               ${(ex.cues || []).map(c => `<li>${escapeHtml(c)}</li>`).join('')}
             </ul>
           </div>

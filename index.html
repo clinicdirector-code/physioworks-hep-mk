@@ -3,9 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Physio Works! HEP Engine</title>
+  <title>PhysioWorks | HEP Builder</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <!-- Tailwind CSS & Inter Font -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blue: { 50: "#EEF1FC", 100: "#DCE3FA", 200: "#B9C6F4", 300: "#8A9FEA", 400: "#5672DC", 500: "#2A4BCB", 600: "#0F35BD", 700: "#0527AA", 800: "#041F87", 900: "#03196B", 950: "#020F45" },
+            pw: { blue: "#0527AA", red: "#C80513", ink: "#0B1433", muted: "#5E6886", line: "#E4E8F1", surface: "#F5F7FB" }
+          }
+        }
+      }
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,13 +30,12 @@
   <!-- Tesseract.js: OCR stays in browser memory. Images are not uploaded. -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="./hep-safety.js"></script>
+  <link rel="stylesheet" href="./brand.css">
 
   <style>
-    body { font-family: 'Inter', sans-serif; }
     
     .safety-block { border-color: #b91c1c !important; background: #fef2f2 !important; }
     .safety-warn { border-color: #b45309 !important; background: #fffbeb !important; }
-    .phi-warning { font-size: 11px; font-weight: 600; color: #9a3412; }
     #printQrCode img, #printQrCode canvas { width: 160px !important; height: 160px !important; image-rendering: pixelated; }
 
     /* Print Engine: Clean, High-Contrast B&W Laser Handout */
@@ -70,158 +85,160 @@
     .dictate-live { animation: dictatePulse 1.3s ease-out infinite; }
 
     :root {
-      --surface-bg: #F8FAFC;
-      --surface-card: #FFFFFF;
-      --surface-subtle: #F1F5F9;
-      --border-subtle: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --fjord: #0F172A;
-      --fjord-deep: #1E3A5F;
-      --navy-accent: #1E3A5F;
-      --ink: #0F172A;
-      --ink-muted: #475569;
-      --signal: #B91C1C;
-      --signal-hover: #991B1B;
+      --surface-bg: var(--pw-surface);
+      --surface-card: var(--pw-card);
+      --surface-subtle: var(--pw-subtle);
+      --border-subtle: var(--pw-line);
+      --border-strong: var(--pw-line-strong);
+      --fjord: var(--pw-ink);
+      --fjord-deep: var(--pw-blue);
+      --navy-accent: var(--pw-blue);
+      --ink: var(--pw-ink);
+      --ink-muted: var(--pw-muted);
+      --signal: var(--pw-blue);
+      --signal-hover: var(--pw-blue-hover);
     }
     @media screen {
       body {
         background-color: var(--surface-bg);
+        background-image: radial-gradient(1200px 400px at 50% -120px, rgba(5, 39, 170, 0.05), transparent 70%);
+        background-repeat: no-repeat;
         color: var(--ink);
-        -webkit-font-smoothing: antialiased;
       }
-      .clinic-header {
-        position: relative;
-        background: #FFFFFF;
-        border-top: 3px solid var(--navy-accent);
-        border-bottom: 1px solid var(--border-strong);
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-      }
-      .brand-mark {
-        display: inline-block;
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        font-size: 1.2rem;
-        line-height: 1.15;
-        color: var(--navy-accent);
-      }
-      .brand-sub {
-        color: var(--ink-muted);
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-      }
+      .clinic-header { position: sticky; }
       .header-tool {
         background: var(--surface-subtle);
-        border: 1px solid var(--border-strong);
-        border-radius: 6px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
         color: var(--ink);
       }
-      .header-tool span { color: var(--ink-muted); }
+      .header-tool label, .header-tool > span { color: var(--ink-muted); }
       .alpine-panel {
         background: var(--surface-card);
-        border: 1px solid var(--border-strong);
-        border-radius: 8px;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--pw-radius-lg);
+        box-shadow: var(--pw-shadow-sm);
       }
       .panel-label {
-        font-size: 10px;
-        font-weight: 700;
+        font-size: 11px;
+        font-weight: 600;
         letter-spacing: 0.07em;
         text-transform: uppercase;
         color: var(--ink-muted);
       }
-      .dose-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+      .dose-chips { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 5px; }
       .dose-chips span {
-        font-size: 10px;
-        font-weight: 600;
-        color: var(--navy-accent);
-        background: var(--surface-subtle);
-        border: 1px solid var(--border-subtle);
-        border-radius: 4px;
-        padding: 2px 6px;
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .dose-chips span + span::before {
+        content: "";
+        display: inline-block;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #B5BCCF;
+        margin: 0 8px 2px;
+        vertical-align: middle;
       }
       .btn-alpine {
         background: #FFFFFF;
-        color: var(--navy-accent);
+        color: var(--ink);
         border: 1px solid var(--border-strong);
-        border-radius: 6px;
+        border-radius: 8px;
+        font-weight: 600;
+        box-shadow: var(--pw-shadow-xs);
+      }
+      .btn-alpine:hover { border-color: var(--pw-blue); color: var(--pw-blue); }
+      .btn-add {
+        background: var(--pw-blue-50);
+        color: var(--pw-blue);
+        border: 1px solid transparent;
+        border-radius: 8px;
         font-weight: 600;
       }
-      .btn-alpine:hover { background: var(--surface-subtle); border-color: var(--navy-accent); }
+      .btn-add:hover { background: var(--pw-blue); color: #FFFFFF; }
       main h2, main h3 { color: var(--fjord); }
-      main .text-slate-400 { color: #64748B; }
-      main .text-slate-500 { color: #475569; }
-      main .text-slate-600 { color: #334155; }
+      main .text-slate-400 { color: var(--pw-faint); }
+      main .text-slate-500 { color: var(--pw-muted); }
+      main .text-slate-600 { color: var(--pw-ink-2); }
       main .text-slate-700,
       main .text-slate-800 { color: var(--ink); }
       #catalogList > div,
       #activeProgramList > div.bg-white {
         background: #FFFFFF;
         border: 1px solid var(--border-subtle);
-        border-radius: 6px;
+        border-radius: var(--pw-radius);
         box-shadow: none;
+        transition: border-color 140ms ease, box-shadow 140ms ease;
       }
       #catalogList > div:hover,
-      #activeProgramList > div.bg-white:hover { border-color: var(--navy-accent); }
+      #activeProgramList > div.bg-white:hover {
+        border-color: var(--pw-blue-200);
+        box-shadow: var(--pw-shadow-sm);
+      }
       .diagram-frame {
         background: #FFFFFF;
-        border: 1px solid var(--border-strong);
-        border-radius: 6px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
       }
       .frost-chip,
       .badge-selected {
         background: var(--surface-subtle);
-        color: var(--navy-accent);
-        border: 1px solid var(--border-strong);
+        color: var(--ink-muted);
+        border: 0;
         border-radius: 4px;
-      }
-      .clinic-header .badge-selected {
-        background: var(--surface-subtle);
-        color: var(--navy-accent);
-        border: 1px solid var(--border-strong);
+        font-size: 9.5px !important;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
       }
       .filter-pill,
       .side-toggle {
         background: #FFFFFF;
-        color: #334155;
+        color: var(--pw-ink-2);
         border: 1px solid var(--border-strong);
-        border-radius: 6px;
+        border-radius: 999px;
+        font-weight: 550;
       }
+      .side-toggle { border-radius: 7px; }
       .filter-pill:hover,
       .side-toggle:hover {
-        border-color: var(--navy-accent);
-        color: var(--navy-accent);
+        border-color: var(--pw-blue);
+        color: var(--pw-blue);
       }
       .filter-pill.active,
       .side-toggle.active {
-        background: var(--navy-accent);
+        background: var(--pw-blue);
         color: #FFFFFF;
-        border-color: var(--navy-accent);
+        border-color: var(--pw-blue);
+        box-shadow: 0 1px 2px rgba(5, 39, 170, 0.25);
       }
       .btn-signal,
       .btn-metal {
         color: #FFFFFF;
         font-weight: 600;
-        border-radius: 6px;
+        border-radius: 8px;
         border: 1px solid transparent;
       }
-      .btn-signal { background: var(--signal); }
-      .btn-signal:hover { background: var(--signal-hover); }
-      .btn-metal { background: var(--navy-accent); }
-      .btn-metal:hover { background: #152C49; }
+      .btn-signal, .btn-metal { background: var(--pw-blue); box-shadow: 0 1px 2px rgba(5, 39, 170, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+      .btn-signal:hover, .btn-metal:hover { background: var(--pw-blue-hover); }
       #protocolPresetSelect,
       #clinicSelect {
-        background: #FFFFFF;
+        background-color: #FFFFFF;
         color: var(--ink);
         border: 1px solid var(--border-strong);
-        border-radius: 6px;
-        font-weight: 600;
+        border-radius: 8px;
+        font-weight: 550;
+        font-size: 13px;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
       }
+      #protocolPresetSelect:focus, #clinicSelect:focus { border-color: var(--pw-blue); box-shadow: var(--pw-ring); }
       #protocolPresetSelect optgroup {
         font-weight: 700;
-        letter-spacing: 0.04em;
-        color: var(--navy-accent);
+        color: var(--pw-blue);
         background: var(--surface-subtle);
       }
       #protocolPresetSelect option { color: var(--ink); background: #FFFFFF; }
@@ -229,15 +246,18 @@
       .notes-box {
         background: var(--surface-subtle);
         color: var(--ink);
-        border: 1px solid var(--border-strong);
-        border-left: 3px solid var(--navy-accent);
-        border-radius: 6px;
+        border: 1px solid var(--border-subtle);
+        border-left: 3px solid var(--pw-blue);
+        border-radius: 8px;
       }
+      #patientNotesInput:focus { background: #FFFFFF; }
       #activeProgramList input,
       #activeProgramList select {
         color: var(--ink);
         background: #FFFFFF;
         border-color: var(--border-strong);
+        border-radius: 6px;
+        font-variant-numeric: tabular-nums;
       }
     }
   </style>
@@ -245,24 +265,25 @@
 <body class="text-[#1A2C3F] min-h-screen flex flex-col">
 
   <!-- ================= HEADER (NO-PRINT) ================= -->
-  <header class="clinic-header no-print sticky top-0 z-30">
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-14 py-2 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-baseline gap-2.5">
-        <span class="brand-mark">PhysioWorks</span>
-        <p class="brand-sub">Clinical HEP Builder</p>
-      </div>
-      <div class="header-tool flex items-center p-1 space-x-1.5">
-        <span class="text-[11px] font-semibold px-2 uppercase tracking-wider">Code</span>
-        <input type="text" id="lookupCodeInput" placeholder="PW-XXXX"
-               class="w-24 px-2 py-1 text-xs font-mono font-semibold uppercase bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#1E3A5F] text-center">
-        <button onclick="loadProgramByCode()" class="btn-alpine px-2.5 py-1 text-xs transition">Load</button>
-      </div>
-      <div class="flex items-center gap-2.5">
-        <div class="header-tool hidden sm:flex items-center p-1">
-          <span class="text-[11px] font-semibold px-2 uppercase tracking-wider">Active</span>
-          <span id="headerCodeBadge" class="px-2 py-0.5 rounded text-xs font-mono font-bold text-[#1E3A5F] bg-white border border-slate-200">PW-NEW</span>
+  <header class="clinic-header pw-header no-print sticky top-0 z-30">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5">
+      <a href="./index.html" class="flex items-center gap-3.5 shrink-0" aria-label="PhysioWorks HEP Builder home">
+        <img src="assets/brand/physioworks-logo.png" alt="PhysioWorks" class="pw-logo" width="114" height="40">
+        <span class="pw-divider hidden sm:block" aria-hidden="true"></span>
+        <span class="pw-product hidden sm:block">HEP Builder</span>
+      </a>
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div class="header-tool flex items-center gap-1 p-1">
+          <label for="lookupCodeInput" class="text-[11px] font-semibold pl-2 pr-1 uppercase tracking-wider">Open</label>
+          <input type="text" id="lookupCodeInput" placeholder="PW-XXXX" autocomplete="off" spellcheck="false"
+                 class="w-[5.75rem] px-2 py-1.5 text-xs font-mono font-semibold uppercase bg-white border border-[#CFD5E3] rounded-md text-pw-ink focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700 text-center">
+          <button onclick="loadProgramByCode()" class="btn-metal px-3 py-1.5 text-xs transition">Load</button>
         </div>
-        <button onclick="resetProgram()" class="btn-alpine text-xs px-3 py-1.5 transition">New</button>
+        <div class="hidden md:flex items-center gap-2 pl-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-pw-muted">Active</span>
+          <span id="headerCodeBadge" class="px-2 py-1 rounded-md text-xs font-mono font-bold text-blue-700 bg-blue-50 border border-blue-100">PW-NEW</span>
+        </div>
+        <button onclick="resetProgram()" class="btn-alpine text-xs px-3.5 py-2 transition">New Program</button>
       </div>
     </div>
   </header>
@@ -271,7 +292,8 @@
   <div class="print-only page-break-avoid p-4 border-b-2 border-slate-900">
     <div class="flex justify-between items-start">
       <div>
-        <h1 class="text-2xl font-black text-slate-900 whitespace-nowrap"><span class="text-blue-700">Physio</span> Works <span class="text-red-600">!</span> Physical Therapy</h1>
+        <h1 class="sr-only">PhysioWorks Physical Therapy</h1>
+        <img src="assets/brand/physioworks-logo.png" alt="PhysioWorks" class="pw-print-logo mb-2">
         <p class="text-sm font-bold text-slate-700" id="printClinicLocation">Silverdale Clinic</p>
         <p class="text-sm text-slate-600 font-medium">Home Exercise & Rehabilitation Prescription</p>
       </div>
@@ -297,30 +319,34 @@
     <div id="reasoningEngineMount" class="min-w-0 min-[900px]:col-span-2"></div>
 
     <section class="alpine-panel flex flex-col gap-3 p-4 min-w-0">
-      <h2 class="text-sm font-bold tracking-wide text-[#11224A] uppercase">Exercise Library</h2>
+      <div class="flex items-baseline justify-between gap-3">
+        <h2 class="pw-title">Exercise Library</h2>
+        <span class="pw-eyebrow">Search, filter, add</span>
+      </div>
       <div class="space-y-3">
         <div class="flex flex-wrap items-center gap-2">
           <div class="relative flex-1 min-w-[220px]">
-            <input type="text" id="searchInput" oninput="filterCatalog()" placeholder="Search name, body area, or shorthand (neck, ankle, core)..." 
-                   class="w-full pl-8 pr-4 py-2 bg-white border border-slate-300 rounded-md text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E3A5F] focus:border-[#1E3A5F] transition">
-            <svg class="w-4 h-4 absolute left-2.5 top-2.5 text-slate-400 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
+            <input type="text" id="searchInput" oninput="filterCatalog()" placeholder="Search exercises, body areas, or shorthand" 
+                   class="w-full pl-9 pr-4 py-2.5 bg-white border border-[#CFD5E3] rounded-lg text-sm text-pw-ink focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 transition">
+            <svg class="w-4 h-4 absolute left-3 top-3 text-slate-400 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
           </div>
           <div class="shrink-0 inline-flex rounded-md">
             <button type="button" id="dictatePlanBtn" onclick="toggleDictatePlan()" aria-pressed="false" title="Voice dictation is off until you confirm: Chrome sends the audio to Google. Say no patient names or DOBs."
-                    class="relative whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 bg-[#1E3A5F] hover:bg-[#152C49] text-white font-semibold text-xs rounded-l-md transition">
+                    class="relative whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-l-lg transition">
               <span id="dictateLiveDot" class="hidden absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-600 ring-2 ring-white"></span>
-              <span id="dictatePlanIcon" class="text-[11px] uppercase tracking-wider opacity-80" aria-hidden="true">Mic</span>
+              <svg id="dictatePlanIcon" class="w-3.5 h-3.5 opacity-90" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
               <span id="dictatePlanLabel">Dictate Plan</span>
             </button>
             <button type="button" onclick="openDictatePasteModal()" title="Paste an eval plan"
-                    class="whitespace-nowrap px-2.5 py-2 bg-[#1E3A5F] hover:bg-[#152C49] text-white font-semibold text-xs rounded-r-md border-l border-slate-500/50 transition">
+                    class="whitespace-nowrap px-3 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-r-lg border-l border-white/20 transition">
               Paste
             </button>
           </div>
-          <button type="button" onclick="openCustomExerciseModal()" class="shrink-0 whitespace-nowrap px-3 py-2 bg-white border border-slate-300 hover:border-[#1E3A5F] hover:text-[#1E3A5F] text-slate-700 font-semibold text-xs rounded-md transition">
-            + Custom
+          <button type="button" onclick="openCustomExerciseModal()" class="shrink-0 whitespace-nowrap px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-xs rounded-lg transition">
+            Custom Exercise
           </button>
-          <button type="button" onclick="openProtocolIngestModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs rounded-md transition">
+          <button type="button" onclick="openProtocolIngestModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-xs rounded-lg transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5H5.5a1.5 1.5 0 0 0-1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V7l-4.5-4.5Z"/><path d="M11.5 2.5V7H16M7 11h6M7 14h4"/></svg>
             <span>Ingest MD Protocol</span>
           </button>
         </div>
@@ -350,18 +376,18 @@
       </div>
 
       <!-- Catalog Cards Scroll Area -->
-      <div id="catalogList" class="space-y-2 overflow-y-auto max-h-[calc(100vh-320px)] pr-1">
+      <div id="catalogList" class="space-y-2 overflow-y-auto -mr-1 max-h-[calc(100vh-320px)] pr-1">
       </div>
     </section>
 
     <section class="alpine-panel flex flex-col min-h-[70vh] min-[900px]:h-[calc(100vh-120px)] min-w-0">
-      <div class="p-4 border-b border-[#E2E8F0] space-y-2">
+      <div class="p-4 border-b border-[#E4E8F1] space-y-3">
           <div class="flex justify-between items-center gap-2">
-            <h2 class="text-sm font-bold text-[#11224A] uppercase tracking-wide flex items-center gap-2">
+            <h2 class="pw-title flex items-center gap-2">
               <span>Program</span>
-              <span id="activeCountBadge" class="badge-selected text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+              <span id="activeCountBadge" class="pw-count">0</span>
             </h2>
-            <button onclick="generateFreshCode()" class="text-xs font-semibold text-[#11224A] hover:underline">New Code</button>
+            <button onclick="generateFreshCode()" class="text-xs font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-2">Generate New Code</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <label class="block space-y-1">
@@ -379,30 +405,31 @@
             </label>
           </div>
 
-          <p class="phi-warning" id="phiWarningProgram">⚠️ No patient names or DOBs in the title, notes, or custom exercise names. Share links remove names, dates, phone numbers, emails, MRNs, and addresses.</p>
+          <p class="phi-warning" id="phiWarningProgram">No patient names or DOBs in the title, notes, or custom exercise names. Share links remove names, dates, phone numbers, emails, MRNs, and addresses.</p>
           <input type="text" id="programTitleInput" placeholder="Program Title (e.g. Knee Rehabilitation - Phase 1). No patient names or DOBs" 
-                 class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                 class="w-full px-3 py-2 bg-white border border-[#CFD5E3] rounded-lg text-sm font-semibold text-pw-ink focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700">
 
           <div class="space-y-1.5">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Clinical Directives & Precautions</p>
+            <p class="panel-label">Clinical Directives &amp; Precautions</p>
             <div id="directiveChipList" class="flex flex-wrap gap-1.5"></div>
           </div>
 
           <textarea id="patientNotesInput" rows="2" placeholder="Therapist instructions for patient. No patient names or DOBs..." 
-                    class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+                    class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-4 focus:ring-blue-700/10"></textarea>
           <div id="safetyPanel" class="hidden rounded-lg border px-3 py-2 text-[11px] space-y-1" aria-live="polite"></div>
         </div>
 
         <!-- Selected Exercises List -->
         <div id="activeProgramList" class="flex-1 p-3 overflow-y-auto space-y-2.5">
-          <div id="emptyProgramState" class="h-full flex flex-col items-center justify-center text-center p-6 text-slate-400">
-            <p class="text-sm font-medium text-[#11224A]">No exercises added yet.</p>
-            <p class="text-xs text-slate-400 mt-1">Select movements from the catalog or load a protocol preset.</p>
+          <div id="emptyProgramState" class="h-full flex flex-col items-center justify-center text-center p-8">
+            <img src="assets/brand/physioworks-mark.png" alt="" aria-hidden="true" class="w-12 h-12 opacity-90 mb-4">
+            <p class="text-sm font-semibold text-pw-ink">No exercises added yet</p>
+            <p class="text-xs text-pw-muted mt-1.5 max-w-[260px] leading-relaxed">Add movements from the library, dictate a plan, or load a protocol preset to start building.</p>
           </div>
         </div>
 
         <!-- Builder Actions Footer -->
-        <div class="p-4 border-t border-slate-200 bg-slate-50 rounded-b-xl space-y-2">
+        <div class="p-4 border-t border-[#E4E8F1] bg-[#F7F9FC] rounded-b-[14px] space-y-2">
           <div class="grid grid-cols-2 gap-1.5">
             <button type="button" onclick="openSaveTemplateModal()" class="btn-alpine w-full py-2 px-2 text-xs transition">Save &amp; Export Program</button>
             <button type="button" onclick="exportClinicTemplates()" class="btn-alpine w-full py-2 px-2 text-xs transition">Export Templates JSON</button>
@@ -411,14 +438,14 @@
             <button onclick="copyEmrSnippet()" class="btn-alpine w-full flex items-center justify-center py-2.5 px-2 text-xs transition">
               <span id="copyEmrBtnText">Copy EMR Note</span>
             </button>
-            <button onclick="triggerPrintHandout()" class="btn-alpine w-full flex items-center justify-center py-2.5 px-2 text-xs transition">
+            <button onclick="triggerPrintHandout()" class="btn-metal w-full flex items-center justify-center py-2.5 px-2 text-xs transition">
               Print Handout
             </button>
             <button onclick="previewPatientView()" class="btn-alpine w-full flex items-center justify-center py-2.5 px-2 text-xs transition">
               Patient View
             </button>
           </div>
-          <p class="text-[11px] text-center text-slate-500 font-medium">Auto-saves to code and generates the EMR note.</p>
+          <p class="text-[11px] text-center text-pw-muted">Auto-saves to the access code and generates the EMR note.</p>
         </div>
     </section>
 
@@ -433,11 +460,11 @@
       </div>
       <label class="block space-y-1">
         <span class="text-xs font-semibold text-slate-600">Template Title</span>
-        <input id="templateTitleInput" required placeholder="Balance Progression - Level 2 (no patient names)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
+        <input id="templateTitleInput" required placeholder="Balance Progression - Level 2 (no patient names)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white">
       </label>
       <label class="block space-y-1">
         <span class="text-xs font-semibold text-slate-600">Category</span>
-        <input id="templateCategoryInput" list="templateCategoryList" required placeholder="Balance" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
+        <input id="templateCategoryInput" list="templateCategoryList" required placeholder="Balance" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white">
         <datalist id="templateCategoryList">
           <option value="Shoulder"></option>
           <option value="Knee"></option>
@@ -449,7 +476,7 @@
       </label>
       <div class="flex justify-end gap-2">
         <button type="button" onclick="closeSaveTemplateModal()" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900">Cancel</button>
-        <button type="submit" class="px-3 py-2 bg-slate-900 hover:bg-blue-600 text-white font-semibold text-xs rounded-lg">Save Template</button>
+        <button type="submit" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg">Save Template</button>
       </div>
     </form>
   </div>
@@ -465,12 +492,12 @@
         <div>
           <h2 id="dictatePasteTitle" class="text-base font-bold text-slate-900">Dictate or Paste Eval Plan</h2>
           <p class="text-xs text-slate-500 mt-0.5">Paste an eval blurb or type the plan. Exercise names, side, dosing, and precautions are picked up automatically.</p>
-          <p class="phi-warning mt-1">⚠️ No patient names or DOBs.</p>
+          <p class="phi-warning mt-1">No patient names or DOBs.</p>
         </div>
-        <button type="button" onclick="closeDictatePasteModal()" class="text-slate-400 hover:text-slate-700 font-bold px-1" aria-label="Close">✕</button>
+        <button type="button" onclick="closeDictatePasteModal()" class="pw-icon-btn -mr-1 -mt-1" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
       </div>
       <textarea id="dictatePasteInput" rows="6" required oninput="previewDictationDraft()" placeholder="Left quad set and right straight leg raise. Ice and elevate. Chin tuck stretch."
-                class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"></textarea>
+                class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white"></textarea>
       <p id="dictateParsePreview" class="hidden rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600" aria-live="polite"></p>
       <div class="flex justify-end gap-2 pt-1">
         <button type="button" onclick="closeDictatePasteModal()" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900">Cancel</button>
@@ -488,7 +515,7 @@
           <h2 id="protocolIngestTitle" class="text-base font-bold text-slate-900">Surgeon Protocol &amp; Fax Ingestion Engine</h2>
           <p class="text-xs text-slate-500 mt-0.5">Extract procedure, phase, restrictions, and permitted exercises from an inbound protocol. Nothing is added until you apply it.</p>
         </div>
-        <button type="button" onclick="closeProtocolIngestModal()" class="text-slate-400 hover:text-slate-700 font-bold px-1" aria-label="Close">✕</button>
+        <button type="button" onclick="closeProtocolIngestModal()" class="pw-icon-btn -mr-1 -mt-1" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
       </div>
 
       <div class="flex gap-1 bg-slate-100 p-1 rounded-lg" role="tablist">
@@ -498,17 +525,17 @@
 
       <div id="protocolPastePanel" class="space-y-1.5">
         <label for="protocolPasteInput" class="text-xs font-semibold text-slate-600">Paste raw text from inbound fax, CimFAX OCR, or surgeon discharge orders</label>
-        <p class="phi-warning">⚠️ No patient names or DOBs. Delete the patient header before pasting; only the protocol is needed.</p>
+        <p class="phi-warning">No patient names or DOBs. Delete the patient header before pasting; only the protocol is needed.</p>
         <textarea id="protocolPasteInput" rows="8" placeholder="Right TKA, Phase 1, Weeks 0-2. WBAT. Flexion limited to 90°. Ice and elevate. Quad sets, heel slides, patellar mobs, ankle pumps."
-                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"></textarea>
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white"></textarea>
       </div>
 
       <div id="protocolUploadPanel" class="hidden space-y-3">
         <input type="file" id="protocolCameraInput" accept="image/*" capture="environment" class="hidden" onchange="onProtocolCameraChange(event)">
         <input id="protocolFileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,image/*,application/pdf" class="hidden" onchange="onProtocolFileChange(event)">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button type="button" onclick="openProtocolCamera()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg shadow-sm transition">📷 Take Photo with Camera</button>
-          <button type="button" onclick="openProtocolFilePicker()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs rounded-lg shadow-sm transition">📁 Choose Saved Image / PDF</button>
+          <button type="button" onclick="openProtocolCamera()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg shadow-sm transition"><svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a1.5 1.5 0 0 1 1.5-1.5h2l1.2-2h4.6l1.2 2h2A1.5 1.5 0 0 1 17 7v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5V7Z"/><circle cx="10" cy="10.5" r="3"/></svg> Take Photo with Camera</button>
+          <button type="button" onclick="openProtocolFilePicker()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs rounded-lg shadow-sm transition"><svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6A1.5 1.5 0 0 1 4 4.5h3.5l2 2H16A1.5 1.5 0 0 1 17.5 8v6.5A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5V6Z"/></svg> Choose Saved Image / PDF</button>
         </div>
         <p class="text-[11px] text-slate-500">Photos are read on this device with local OCR. They are not uploaded.</p>
         <div id="protocolDropZone"
@@ -535,13 +562,13 @@
         <label for="protocolReviewInput" class="block space-y-1">
           <span class="text-xs font-semibold text-slate-600">Protocol Text</span>
           <textarea id="protocolReviewInput" rows="6" placeholder="Recognized text appears here for a quick check before it is applied."
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"></textarea>
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white"></textarea>
         </label>
         <p id="protocolFileStatus" class="text-xs text-slate-500">No document staged.</p>
       </div>
 
       <div class="flex justify-end">
-        <button type="button" onclick="parseProtocolFromModal()" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg shadow-sm transition">⚡ Parse Protocol &amp; Restrictions</button>
+        <button type="button" onclick="parseProtocolFromModal()" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg shadow-sm transition">Parse Protocol &amp; Restrictions</button>
       </div>
 
       <div id="protocolPreview" class="hidden border border-slate-200 rounded-xl bg-slate-50 p-3 space-y-3">
@@ -562,7 +589,7 @@
           <ul id="protocolPreviewExercises" class="mt-1 space-y-1 text-xs text-slate-700"></ul>
         </div>
         <div class="flex justify-end pt-1">
-          <button type="button" id="applyProtocolBtn" onclick="applySurgeonProtocolToRoutine()" class="px-3 py-2 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs rounded-lg shadow-sm transition">Apply to Routine</button>
+          <button type="button" id="applyProtocolBtn" onclick="applySurgeonProtocolToRoutine()" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs rounded-lg shadow-sm transition">Apply to Routine</button>
         </div>
       </div>
     </div>
@@ -577,27 +604,27 @@
           <h2 id="customExerciseTitle" class="text-base font-bold text-slate-900">Add Custom Exercise</h2>
           <p class="text-xs text-slate-500 mt-0.5">Clinic dosing is applied from the movement type.</p>
         </div>
-        <button type="button" onclick="closeCustomExerciseModal()" class="text-slate-400 hover:text-slate-700 font-bold px-1" aria-label="Close">✕</button>
+        <button type="button" onclick="closeCustomExerciseModal()" class="pw-icon-btn -mr-1 -mt-1" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
       </div>
 
       <label class="block space-y-1">
         <span class="text-xs font-semibold text-slate-600">Exercise Name</span>
-        <span class="phi-warning block">⚠️ No patient names or DOBs.</span>
+        <span class="phi-warning block">No patient names or DOBs.</span>
         <input id="customExerciseName" required placeholder="e.g. Seated Hamstring Stretch"
-               class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
+               class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white">
       </label>
 
       <div class="grid grid-cols-2 gap-3">
         <label class="block space-y-1">
           <span class="text-xs font-semibold text-slate-600">Movement Type</span>
-          <select id="customExerciseType" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+          <select id="customExerciseType" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700">
             <option value="strength">Strength</option>
             <option value="stretch">Stretch</option>
           </select>
         </label>
         <label class="block space-y-1">
           <span class="text-xs font-semibold text-slate-600">Side</span>
-          <select id="customExerciseSide" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+          <select id="customExerciseSide" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700">
             <option value="Bilateral">Bilateral</option>
             <option value="Left">Left</option>
             <option value="Right">Right</option>
@@ -608,12 +635,12 @@
       <label class="block space-y-1">
         <span class="text-xs font-semibold text-slate-600">Therapist Cues</span>
         <textarea id="customExerciseCues" rows="3" placeholder="One cue per line"
-                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"></textarea>
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white"></textarea>
       </label>
 
       <div class="flex justify-end gap-2 pt-1">
         <button type="button" onclick="closeCustomExerciseModal()" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900">Cancel</button>
-        <button type="submit" class="px-3 py-2 bg-slate-900 hover:bg-blue-600 text-white font-semibold text-xs rounded-lg transition shadow-sm">Add to Routine</button>
+        <button type="submit" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg transition shadow-sm">Add to Routine</button>
       </div>
     </form>
   </div>
@@ -658,6 +685,12 @@
       return `${preset.icon} ${preset.text}`;
     }
 
+    // Stored directive strings keep their legacy leading pictograph (share links and saved
+    // programs match on the exact string). Strip it only when the text is shown or exported.
+    function displayDirective(text) {
+      return String(text || "").replace(/^[^\p{L}\p{N}(\[]+\s*/u, "").trim();
+    }
+
     function toggleClinicalDirective(id) {
       const preset = clinicalDirectivePresets.find(item => item.id === id);
       if (!preset) return;
@@ -679,10 +712,8 @@
         button.type = "button";
         button.setAttribute("aria-pressed", active ? "true" : "false");
         button.title = preset.text;
-        button.className = active
-          ? "badge-selected px-2 py-1 rounded-full text-[11px] font-bold"
-          : "px-2 py-1 rounded-full text-[11px] font-semibold border border-[#E2E8EB] bg-[#E2E8EB] text-[#1D354E]";
-        button.textContent = `${active ? "☑" : "☐"} ${preset.icon} ${preset.label}`;
+        button.className = "directive-chip" + (active ? " is-on" : "");
+        button.textContent = preset.label;
         button.addEventListener("click", () => toggleClinicalDirective(preset.id));
         container.appendChild(button);
       });
@@ -691,8 +722,11 @@
         button.type = "button";
         button.title = text;
         button.setAttribute("aria-pressed", "true");
-        button.className = "badge-selected px-2 py-1 rounded-full text-[11px] font-bold max-w-[240px] truncate";
-        button.textContent = "☑ " + text;
+        button.className = "directive-chip is-on max-w-[260px]";
+        const label = document.createElement("span");
+        label.className = "truncate";
+        label.textContent = displayDirective(text);
+        button.appendChild(label);
         button.addEventListener("click", () => {
           currentProgramState.directives = currentProgramState.directives.filter(item => item !== text);
           renderDirectiveChips();
@@ -1296,7 +1330,7 @@
     function skippedSummary(skipped) {
       if (!skipped.length) return "";
       const names = [...new Set(skipped.map(entry => entry.name))];
-      return " ⛔ Not added (blocked by restrictions): " + names.join(", ") + ". Use Override in the catalog to add one deliberately.";
+      return " Not added (blocked by restrictions): " + names.join(", ") + ". Use Override in the catalog to add one deliberately.";
     }
 
     function normalizedExerciseName(name) {
@@ -1423,9 +1457,9 @@
         const blockReasons = uniqueReasons(safety, "block");
         const warnReasons = uniqueReasons(safety, "warn");
         const safetyBadge = safety.status === "block"
-          ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-700 text-white" title="${escapeHtml(blockReasons.map(reasonText).join(" "))}">BLOCKED</span>`
+          ? `<span class="pw-tag pw-tag-block" title="${escapeHtml(blockReasons.map(reasonText).join(" "))}">BLOCKED</span>`
           : safety.status === "warn"
-            ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500 text-white" title="${escapeHtml(warnReasons.map(reasonText).join(" "))}">CAUTION</span>`
+            ? `<span class="pw-tag pw-tag-warn" title="${escapeHtml(warnReasons.map(reasonText).join(" "))}">CAUTION</span>`
             : "";
         const safetyLine = safety.status === "block"
           ? `<p class="text-[11px] text-red-800 font-semibold mt-1">${escapeHtml(reasonText(blockReasons[0]))}</p>`
@@ -1445,7 +1479,7 @@
             <div class="flex gap-1 flex-shrink-0">${thumbs}</div>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
-                <h3 class="text-sm font-bold text-[#11224A]">${ex.name}</h3>
+                <h3 class="text-[13.5px] font-semibold tracking-[-0.01em] text-pw-ink">${ex.name}</h3>
                 ${typeBadge}
                 ${ex.starter ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STARTER</span>` : ''}
                 <span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">${escapeHtml(ex.movementType || "")}</span>
@@ -1459,8 +1493,8 @@
               ${safetyLine}
             </div>
           </div>
-          <button onclick="requestAddToProgram('${ex.id}')" class="${safety.status === "block" ? "px-3 py-1.5 text-xs font-bold rounded border border-red-700 text-red-800 bg-white" : "btn-alpine px-3 py-1.5 text-xs"} shrink-0 transition">
-            ${safety.status === "block" ? "Override…" : "+ Add"}
+          <button onclick="requestAddToProgram('${ex.id}')" class="${safety.status === "block" ? "px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-700 text-red-800 bg-white hover:bg-red-50" : "btn-add px-3.5 py-1.5 text-xs"} shrink-0 transition">
+            ${safety.status === "block" ? "Override…" : "Add"}
           </button>
         `;
         container.appendChild(card);
@@ -1848,9 +1882,9 @@
           <span class="block text-[10px] font-semibold uppercase tracking-wide text-slate-500">${tags}</span>
         </span>`;
       if (loaded) {
-        return `<div class="flex items-center gap-2 rounded-lg border border-[#1D354E] bg-slate-50 px-2 py-1.5">${body}<span class="shrink-0 text-[10px] font-bold text-[#1D354E]">Loaded</span></div>`;
+        return `<div class="flex items-center gap-2 rounded-lg border border-[#0527AA] bg-slate-50 px-2 py-1.5">${body}<span class="shrink-0 text-[10px] font-bold text-[#0527AA]">Loaded</span></div>`;
       }
-      return `<button type="button" onclick="swapProgramMatch('${instanceId}', '${exercise.id}')" class="flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-left hover:border-[#1D354E]">${body}</button>`;
+      return `<button type="button" onclick="swapProgramMatch('${instanceId}', '${exercise.id}')" class="flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-left hover:border-[#0527AA]">${body}</button>`;
     }
 
     function renderMatchPicker(item) {
@@ -1882,7 +1916,7 @@
         </div>` : "";
       return `
         <div class="space-y-1.5">
-          <button type="button" onclick="toggleMatchPicker('${item.uniqueInstanceId}')" class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-[#1D354E] hover:bg-slate-200" aria-expanded="${options.open ? "true" : "false"}">Swap Match / Options</button>
+          <button type="button" onclick="toggleMatchPicker('${item.uniqueInstanceId}')" class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-[#0527AA] hover:bg-slate-200" aria-expanded="${options.open ? "true" : "false"}">Swap Match / Options</button>
           ${panel}
         </div>`;
     }
@@ -1991,11 +2025,11 @@
         const blockReasons = uniqueReasons(safety, "block");
         const warnReasons = uniqueReasons(safety, "warn");
         row.className = "bg-white p-3 rounded-lg border shadow-sm space-y-2 " +
-          (safety.status === "block" ? "border-2 safety-block" : safety.status === "warn" ? "safety-warn" : "border-[#B8C5CB]");
+          (safety.status === "block" ? "border-2 safety-block" : safety.status === "warn" ? "safety-warn" : "border-[#E4E8F1]");
         const safetyHtml = safety.status === "ok" && !item.override ? "" : `
           <div class="text-[11px] space-y-0.5" data-safety-status="${safety.status}">
-            ${blockReasons.map(r => `<p class="text-red-800 font-semibold">⛔ ${escapeHtml(reasonText(r))}</p>`).join("")}
-            ${warnReasons.slice(0, 3).map(r => `<p class="text-amber-800">⚠️ ${escapeHtml(reasonText(r))}</p>`).join("")}
+            ${blockReasons.map(r => `<p class="text-red-800 font-semibold"><span class="pw-tag pw-tag-block">Blocked</span>${escapeHtml(reasonText(r))}</p>`).join("")}
+            ${warnReasons.slice(0, 3).map(r => `<p class="text-amber-800"><span class="pw-tag pw-tag-warn">Caution</span>${escapeHtml(reasonText(r))}</p>`).join("")}
             ${warnReasons.length > 3 ? `<p class="text-amber-800">+${warnReasons.length - 3} more caution(s)</p>` : ""}
             ${item.override
               ? `<p class="font-bold text-slate-900 bg-yellow-100 border border-yellow-400 rounded px-1.5 py-0.5" data-override-note>Clinician override: ${escapeHtml(item.override.note)}</p>`
@@ -2012,19 +2046,19 @@
             <div class="${figureCount === 1 ? "" : "grid grid-cols-2 gap-1.5"}">
               ${photoBoxes}
             </div>
-            <button type="button" onclick="snapCustomDemo('${item.uniqueInstanceId}')" class="inline-flex items-center gap-1 px-2 py-1 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[10px] rounded-lg">${(item.demoPhotos || 0) === 1 ? "📷 Snap Finish" : "📷 Snap Demo"}</button>
+            <button type="button" onclick="snapCustomDemo('${item.uniqueInstanceId}')" class="inline-flex items-center gap-1 px-2 py-1 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[10px] rounded-lg">${(item.demoPhotos || 0) === 1 ? "Snap Finish Photo" : "Snap Demo Photo"}</button>
           </div>
           ` : ""}
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2 min-w-0">
               ${item.baseId === "custom" ? "" : exerciseFigureTags(item, "w-14 h-12 flex-shrink-0")}
-              <span class="text-xs font-bold text-slate-400 font-mono">#${index + 1}</span>
-              <span class="text-xs font-bold text-[#1D354E] truncate">${escapeHtml(item.name)}</span>
+              <span class="text-[11px] font-semibold text-pw-muted font-mono tabular">${String(index + 1).padStart(2, "0")}</span>
+              <span class="text-[13px] font-semibold text-pw-ink truncate">${escapeHtml(item.name)}</span>
             </div>
             <div class="flex items-center shrink-0">
-              <button type="button" onclick="moveProgramItemUp(${index})" ${index === 0 ? "disabled" : ""} title="Move up" class="text-xs text-slate-500 hover:text-slate-800 font-bold px-1 disabled:opacity-30 disabled:cursor-not-allowed">▲</button>
-              <button type="button" onclick="moveProgramItemDown(${index})" ${index === currentProgram.length - 1 ? "disabled" : ""} title="Move down" class="text-xs text-slate-500 hover:text-slate-800 font-bold px-1 disabled:opacity-30 disabled:cursor-not-allowed">▼</button>
-              <button type="button" onclick="removeFromProgram('${item.uniqueInstanceId}')" class="text-xs text-red-500 hover:text-red-700 font-bold px-1.5">✕</button>
+              <button type="button" onclick="moveProgramItemUp(${index})" ${index === 0 ? "disabled" : ""} title="Move up" aria-label="Move up" class="pw-icon-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5 10 8l4.5 4.5"/></svg></button>
+              <button type="button" onclick="moveProgramItemDown(${index})" ${index === currentProgram.length - 1 ? "disabled" : ""} title="Move down" aria-label="Move down" class="pw-icon-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg></button>
+              <button type="button" onclick="removeFromProgram('${item.uniqueInstanceId}')" title="Remove" aria-label="Remove exercise" class="pw-icon-btn is-danger"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>
             </div>
           </div>
           ${renderMatchPicker(item)}
@@ -2099,7 +2133,7 @@
       if (currentProgramState.directives.length > 0) {
         snippet += `CLINICAL DIRECTIVES & PRECAUTIONS:\n`;
         currentProgramState.directives.forEach(directive => {
-          snippet += `- ${directive}\n`;
+          snippet += `- ${displayDirective(directive)}\n`;
         });
       }
       if (notes) snippet += `Therapist Notes: ${notes}\n`;
@@ -2215,7 +2249,7 @@
         callout.innerHTML = `
           <p class="text-sm font-black uppercase tracking-wide text-slate-900">Clinical Directives & Precautions</p>
           <ul class="mt-2 space-y-1">
-            ${currentProgramState.directives.map(directive => `<li class="text-sm font-bold text-slate-900">${escapeHtml(directive)}</li>`).join("")}
+            ${currentProgramState.directives.map(directive => `<li class="text-sm font-bold text-slate-900">${escapeHtml(displayDirective(directive))}</li>`).join("")}
           </ul>
         `;
         printSheet.appendChild(callout);
@@ -3814,7 +3848,7 @@
         if (!lines.length) lines.push("No safety warnings.");
         lines.forEach(text => {
           const li = document.createElement("li");
-          li.textContent = (text.startsWith("Operative side") ? "" : "⚠️ ") + text;
+          li.textContent = displayDirective(text);
           warningList.appendChild(li);
         });
       }
@@ -3827,7 +3861,7 @@
       } else {
         parsed.directives.forEach(item => {
           const li = document.createElement("li");
-          li.textContent = item.kind === "preset" ? item.label : item.text;
+          li.textContent = displayDirective(item.kind === "preset" ? item.label : item.text);
           restrictionList.appendChild(li);
         });
       }
@@ -3847,7 +3881,7 @@
             const reason = uniqueReasons(safety, safety.status)[0];
             const note = document.createElement("span");
             note.className = safety.status === "block" ? "block text-red-800 font-semibold" : "block text-amber-800";
-            note.textContent = (safety.status === "block" ? "⛔ Blocked, will not be added: " : "⚠️ Caution: ") + (reason ? reasonText(reason) : "");
+            note.textContent = (safety.status === "block" ? "Blocked, will not be added: " : "Caution: ") + (reason ? reasonText(reason) : "");
             li.appendChild(note);
           }
           exerciseList.appendChild(li);
