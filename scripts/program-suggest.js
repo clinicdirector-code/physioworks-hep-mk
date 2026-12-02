@@ -113,19 +113,23 @@
     var chain = CHAIN[focus] || { above: [], below: [], trunk: false, balance: false };
     var L = regionLabel(focus);
     var slots = [];
-    slots.push({ group: "focus", regions: [focus], kind: "mobility", count: level === 3 ? 1 : 2, why: "Range of motion for the " + L });
-    slots.push({ group: "focus", regions: [focus], kind: "stretch", count: 1, why: "Flexibility for the " + L });
-    slots.push({ group: "focus", regions: [focus], kind: "strength", count: level === 1 ? 2 : 3, why: "Strength for the " + L });
+    var early = level === 1;
+    // Generous lists: the clinician picks, so offer several choices per joint.
+    slots.push({ group: "focus", regions: [focus], kind: "mobility", count: 4, why: "Range of motion for the " + L });
+    slots.push({ group: "focus", regions: [focus], kind: "stretch", count: 3, why: "Flexibility for the " + L });
+    slots.push({ group: "focus", regions: [focus], kind: "strength", count: early ? 4 : 6, why: "Strength for the " + L });
     if (chain.above.length) {
-      slots.push({ group: "above", regions: chain.above, kind: "strength", count: level === 1 ? 1 : 2, why: "Joint above: {region} strength" });
-      if (level >= 2) slots.push({ group: "above", regions: chain.above, kind: "stretch", count: 1, why: "Joint above: {region} flexibility" });
+      slots.push({ group: "above", regions: chain.above, kind: "strength", count: early ? 3 : 4, why: "Joint above: {region} strength" });
+      slots.push({ group: "above", regions: chain.above, kind: "stretch", count: 2, why: "Joint above: {region} flexibility" });
+      if (early) slots.push({ group: "above", regions: chain.above, kind: "mobility", count: 2, why: "Joint above: {region} mobility" });
     }
     if (chain.below.length) {
-      slots.push({ group: "below", regions: chain.below, kind: level === 1 ? "mobility" : "strength", count: 1, why: "Joint below: {region}" + (level === 1 ? " mobility" : " strength") });
-      if (level >= 2) slots.push({ group: "below", regions: chain.below, kind: "mobility", count: 1, why: "Joint below: {region} mobility" });
+      slots.push({ group: "below", regions: chain.below, kind: "mobility", count: 2, why: "Joint below: {region} mobility" });
+      slots.push({ group: "below", regions: chain.below, kind: "strength", count: early ? 2 : 3, why: "Joint below: {region} strength" });
+      slots.push({ group: "below", regions: chain.below, kind: "stretch", count: 1, why: "Joint below: {region} flexibility" });
     }
-    if (chain.trunk && level >= 2) slots.push({ group: "whole", regions: ["core"], kind: "strength", count: 1, why: "Trunk control to support the " + L });
-    if (chain.balance && level >= 2) slots.push({ group: "whole", regions: ["balance", "ankle"], kind: "balance", count: 1, why: "Balance and single-leg control" });
+    if (chain.trunk) slots.push({ group: "whole", regions: ["core", "lumbar"], kind: "strength", count: early ? 2 : 3, why: "Trunk control to support the " + L });
+    if (chain.balance && level >= 2) slots.push({ group: "whole", regions: ["balance", "ankle"], kind: "balance", count: 2, why: "Balance and single-leg control" });
     return slots;
   }
 

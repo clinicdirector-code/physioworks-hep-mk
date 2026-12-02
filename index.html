@@ -529,6 +529,8 @@
         <p id="dictateParseEmpty" class="text-[13px] text-pw-muted">Nothing yet. Exercises and directives you mention will show here.</p>
       </div>
 
+      <div id="dictateUnresolved" class="hidden space-y-2" aria-live="polite"></div>
+
       <div class="flex justify-end gap-2 pt-1">
         <button type="button" onclick="closeDictatePasteModal()" class="btn-alpine px-4 py-2.5 text-[13px]">Cancel</button>
         <button type="submit" id="dictateSubmitBtn" class="btn-metal px-5 py-2.5 text-[13px]">Add to Program</button>
@@ -2022,7 +2024,6 @@
           <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">${query.trim() ? "Library search" : "Closest library matches"}</p>
           ${rows}
           <input type="search" data-match-search="${escapeHtml(item.uniqueInstanceId)}" value="${escapeHtml(query)}" oninput="setMatchQuery('${item.uniqueInstanceId}', this.value)" placeholder="Search the exercise library" class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-[11px]">
-          <button type="button" onclick="keepDictatedAsCustom('${item.uniqueInstanceId}')" class="w-full text-left px-2 py-1.5 rounded-lg border border-dashed border-slate-300 text-[11px] font-semibold text-slate-700 hover:bg-white">Keep as Custom Exercise ('${escapeHtml(dictated)}')</button>
         </div>` : "";
       return `
         <div class="space-y-1.5">
@@ -3354,6 +3355,7 @@
         };
       });
       const customExercises = [];
+      const unresolved = [];
       clauseSpans(normalized).forEach(clause => {
         const covered = matches.some(match => match.start < clause.end && clause.start < match.end);
         if (covered || isDirectiveOnlyClause(clause.text) || isDoseOnlyClause(clause.text) || isUnmatchedAbbreviation(clause.text)) return;
@@ -3377,31 +3379,24 @@
           });
           return;
         }
+        // Not in the library: never invent a custom exercise from dictation.
+        // List the phrase so the clinician can pick a library exercise for it.
         const built = customMovementFromClause(clause.text);
         if (!built) return;
-        const spoken = parseSpokenDose(clause.text);
-        const presetId = built.type === "stretch" ? "standard_stretch" : "standard_strength";
-        const preset = dosingPresets.find(item => item.id === presetId);
-        const overrides = spokenDoseOverrides(spoken);
-        customExercises.push({
-          custom: true,
-          name: built.name,
+        const phrase = (split.dictatedName || built.name || clause.text).replace(/\s+/g, " ").trim();
+        if (!phrase) return;
+        unresolved.push({
+          phrase,
           side: sideForText(clause.text) || "Bilateral",
-          region: built.region,
-          type: built.type,
-          cues: built.cues,
-          sets: spoken.sets != null ? spoken.sets : preset.sets,
-          reps: spoken.reps != null ? spoken.reps : preset.reps,
-          hold: spoken.hold || preset.hold,
-          freq: spoken.freq || preset.freq,
-          dosePreset: Object.keys(overrides).length ? "custom" : presetId,
+          overrides: spokenDoseOverrides(parseSpokenDose(clause.text)),
+          spokenCues: split.cues,
           start: clause.start
         });
       });
       const exercises = catalogExercises.concat(customExercises).sort((a, b) => a.start - b.start);
       const unmatched = [];
       if (/\bsaq\b|\bshort arc quads?\b/.test(normalized)) unmatched.push("SAQ: not in catalog");
-      return { directives, exercises, transcript: normalized, unmatched };
+      return { directives, exercises, transcript: normalized, unmatched, unresolved };
     }
 
     function dictationPreviewModel(transcript) {
@@ -3420,7 +3415,7 @@
           freq: entry.custom ? (entry.freq || "") : (overrides.freq || "")
         };
       });
-      return { rows, directives: parsed.directives, unmatched: parsed.unmatched || [] };
+      return { rows, directives: parsed.directives, unmatched: parsed.unmatched || [], unresolved: parsed.unresolved || [] };
     }
 
     function formatDictationRow(row) {
@@ -3473,6 +3468,79 @@
       const empty = document.getElementById("dictateParseEmpty");
       const preview = document.getElementById("dictateParsePreview");
       if (empty) empty.classList.toggle("hidden", !!(preview && !preview.classList.contains("hidden")));
+      renderDictateUnresolved(text);
+    }
+
+    // Phrases that match nothing in the library. The clinician picks a library
+    // exercise for each, or it is skipped. Dictation never creates custom exercises.
+    let dictatePicks = {};
+
+    function phraseKey(phrase) { return String(phrase || "").toLowerCase().trim(); }
+
+    function closestLibraryFor(phrase, limit) {
+      const words = String(phrase || "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !["the", "and", "with", "for", "your"].includes(w));
+      const stems = words.map(w => w.replace(/(ings?|es|s|ed)$/, "").slice(0, 6));
+      return catalogData
+        .map(ex => {
+          const hay = `${ex.name} ${ex.category} ${(ex.joints || []).join(" ")} ${(ex.motions || []).join(" ")}`.toLowerCase();
+          let score = 0;
+          stems.forEach(st => { if (st.length >= 3 && hay.includes(st)) score += 1; });
+          words.forEach(w => { if (exerciseMatchesQuery(ex, w)) score += 0.5; });
+          return { ex, score };
+        })
+        .filter(row => row.score > 0)
+        .sort((a, b) => b.score - a.score || a.ex.name.localeCompare(b.ex.name))
+        .slice(0, limit || 6)
+        .map(row => row.ex);
+    }
+
+    function libraryOptionsHtml(selectedId, closest) {
+      const groups = {};
+      catalogData.forEach(ex => { (groups[ex.category] = groups[ex.category] || []).push(ex); });
+      const opt = ex => `<option value="${ex.id}" ${ex.id === selectedId ? "selected" : ""}>${escapeHtml(ex.name)}</option>`;
+      const closestHtml = closest.length ? `<optgroup label="Closest matches">${closest.map(opt).join("")}</optgroup>` : "";
+      const all = Object.keys(groups).sort().map(cat => {
+        const label = cat === "elbow_wrist" ? "Elbow and wrist" : cat === "lumbar" ? "Low back" : cat.charAt(0).toUpperCase() + cat.slice(1);
+        return `<optgroup label="${escapeHtml(label)}">${groups[cat].slice().sort((a, b) => a.name.localeCompare(b.name)).map(ex => closest.includes(ex) ? "" : opt(ex)).join("")}</optgroup>`;
+      }).join("");
+      return `<option value="" ${selectedId ? "" : "selected"}>Skip (do not add)</option>` + closestHtml + all;
+    }
+
+    function setDictatePick(key, id) {
+      if (id) dictatePicks[key] = id;
+      else delete dictatePicks[key];
+      const select = document.querySelector(`[data-pick-key="${CSS.escape(key)}"]`);
+      if (select) select.closest(".pw-unresolved").classList.toggle("is-picked", !!id);
+    }
+
+    function renderDictateUnresolved(text) {
+      const box = document.getElementById("dictateUnresolved");
+      if (!box) return;
+      const spoken = String(text || "").trim();
+      const unresolved = spoken.length >= 3 ? (parseClinicalTranscript(spoken).unresolved || []) : [];
+      const keys = new Set(unresolved.map(item => phraseKey(item.phrase)));
+      Object.keys(dictatePicks).forEach(key => { if (!keys.has(key)) delete dictatePicks[key]; });
+      if (!unresolved.length) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <p class="panel-label" style="color:#92400E">Not in the library</p>
+        <p class="text-[12.5px] text-pw-muted -mt-1">Pick a library exercise for each phrase, or leave it on Skip. Dictation never creates custom exercises.</p>
+        ${unresolved.map(item => {
+          const key = phraseKey(item.phrase);
+          const picked = dictatePicks[key] || "";
+          return `
+            <div class="pw-unresolved ${picked ? "is-picked" : ""} rounded-xl border px-3.5 py-3 space-y-2">
+              <p class="text-[13.5px] text-pw-ink"><span class="pw-tag pw-tag-warn">Not found</span>“${escapeHtml(item.phrase)}”${item.side && item.side !== "Bilateral" ? ` · ${escapeHtml(item.side)}` : ""}</p>
+              <select data-pick-key="${escapeHtml(key)}" aria-label="Library exercise for ${escapeHtml(item.phrase)}" onchange="setDictatePick(this.getAttribute('data-pick-key'), this.value)" class="pw-field w-full px-3 py-2 text-[13px]">
+                ${libraryOptionsHtml(picked, closestLibraryFor(item.phrase, 6))}
+              </select>
+            </div>`;
+        }).join("")}
+      `;
     }
 
     function dictationTest(text) {
@@ -3510,8 +3578,21 @@
       showPrescribeToast.timer = setTimeout(() => toast.classList.add("hidden"), 4200);
     }
 
-    function applyClinicalTranscript(transcript) {
+    function applyClinicalTranscript(transcript, picks) {
       const parsed = parseClinicalTranscript(transcript);
+      const chosen = picks || {};
+      const notInLibrary = [];
+      (parsed.unresolved || []).forEach(item => {
+        const id = chosen[phraseKey(item.phrase)];
+        const ex = id && catalogData.find(e => e.id === id);
+        if (!ex) { notInLibrary.push(item.phrase); return; }
+        parsed.exercises.push({
+          custom: false, guess: false, id: ex.id, name: ex.name, side: item.side,
+          dosePreset: dosingPresetForText(item.phrase, ex), overrides: item.overrides || {},
+          spokenCues: item.spokenCues || [], start: item.start
+        });
+      });
+      parsed.exercises.sort((a, b) => a.start - b.start);
       // Spoken restrictions ("no ankle pumps", "PROM only") become safety rules before anything is added.
       if (window.HEPSafety) {
         const rules = HEPSafety.parseRestrictions(String(transcript || ""), {});
@@ -3581,7 +3662,8 @@
         }
       });
       refreshSafety(true);
-      showPrescribeToast(prescribeSummary(addedCount, parsed.directives.length) + skippedSummary(skipped));
+      showPrescribeToast(prescribeSummary(addedCount, parsed.directives.length) + skippedSummary(skipped)
+        + (notInLibrary.length ? ` Not in the library, skipped: ${notInLibrary.join(", ")}.` : ""));
       parsed.skipped = skipped;
       return parsed;
     }
@@ -3767,7 +3849,8 @@
       const text = input ? input.value.trim() : "";
       if (!text) return;
       stopDictationNow();
-      applyClinicalTranscript(text);
+      applyClinicalTranscript(text, dictatePicks);
+      dictatePicks = {};
       if (input) input.value = "";
       previewDictationDraft();
       closeDictatePasteModal();
@@ -3815,6 +3898,19 @@
       updateRoundOutButton();
     }
 
+    function selectRoundOutGroup(group) {
+      const result = roundOutState.result;
+      if (!result) return;
+      const ids = result.suggestions.filter(item => item.group === group).map(item => item.id);
+      const allOn = ids.every(id => roundOutState.picked.has(id));
+      ids.forEach(id => allOn ? roundOutState.picked.delete(id) : roundOutState.picked.add(id));
+      document.querySelectorAll("#roundOutList .pw-check").forEach(box => {
+        const id = box.getAttribute("data-id");
+        if (ids.includes(id)) box.checked = roundOutState.picked.has(id);
+      });
+      updateRoundOutButton();
+    }
+
     function updateRoundOutButton() {
       const btn = document.getElementById("roundOutAddBtn");
       if (!btn) return;
@@ -3838,7 +3934,8 @@
       roundOutState.result = result;
       roundOutState.focus = result.focus;
       roundOutState.level = result.level;
-      roundOutState.picked = new Set(result.suggestions.filter(item => !item.caution).map(item => item.id));
+      // Nothing is pre-selected: the clinician checks only what they want.
+      roundOutState.picked = new Set();
 
       const regions = Object.keys(PWSuggest.CHAIN);
       const ordered = result.regions.filter(r => regions.includes(r)).concat(regions.filter(r => !result.regions.includes(r)));
@@ -3865,14 +3962,17 @@
           if (!items.length) return "";
           return `
             <section>
-              <p class="panel-label mb-2">${label}</p>
+              <div class="flex items-center justify-between mb-2">
+                <p class="panel-label">${label} <span class="text-pw-faint font-medium normal-case tracking-normal">(${items.length})</span></p>
+                <button type="button" onclick="selectRoundOutGroup('${key}')" class="text-[12.5px] font-semibold text-blue-700 hover:underline underline-offset-2">Select all</button>
+              </div>
               <div class="space-y-2">
                 ${items.map(item => {
                   const ex = catalogData.find(e => e.id === item.id) || item;
                   const checked = roundOutState.picked.has(item.id);
                   return `
                     <label class="pw-suggest flex items-center gap-3.5 p-2.5 pr-3.5 rounded-xl border border-[#E4E8F1] hover:border-blue-200 cursor-pointer">
-                      <input type="checkbox" class="pw-check" ${checked ? "checked" : ""} onchange="toggleRoundOutPick('${item.id}', this.checked)" aria-label="Add ${escapeHtml(item.name)}">
+                      <input type="checkbox" class="pw-check" data-id="${item.id}" ${checked ? "checked" : ""} onchange="toggleRoundOutPick('${item.id}', this.checked)" aria-label="Add ${escapeHtml(item.name)}">
                       ${exerciseFigureTags(ex, "w-[76px] h-[57px] flex-shrink-0 rounded-lg")}
                       <span class="min-w-0 flex-1">
                         <span class="block text-[14.5px] font-semibold text-pw-ink leading-snug">${escapeHtml(item.name)}</span>
@@ -3889,7 +3989,7 @@
       const note = document.getElementById("roundOutNote");
       note.textContent = result.blockedCount
         ? `${result.blockedCount} exercise${result.blockedCount === 1 ? " was" : "s were"} left out because the protocol restrictions block them.`
-        : (result.suggestions.some(item => item.caution) ? "Exercises marked Caution start unchecked." : "");
+        : `${result.suggestions.length} options. Check the ones you want.`;
       updateRoundOutButton();
     }
 

@@ -320,3 +320,6 @@ body {
 }
 .pw-check:focus-visible { outline: 2px solid var(--pw-blue); outline-offset: 2px; }
 .pw-suggest:has(.pw-check:checked) { border-color: var(--pw-blue-200); background: #FAFBFF; }
+
+.pw-unresolved { border-color: #FCD34D; background: #FFFBEB; }
+.pw-unresolved.is-picked { border-color: var(--pw-blue-200); background: #FAFBFF; }
