@@ -19,6 +19,12 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ### 2026-12-02
 
+- **Round 2 on 2026-12-02 (fork branch, commits `a8846ca`, `ac7c149`, and the translation commit).**
+  - Round Out Program lists 14 to 30 options grouped by joint, nothing pre-checked, Select all per group.
+  - Dictation never creates custom exercises. Unmatched phrases appear under "Not in the library" in the plan box with a library picker (closest matches first) and are skipped unless one is chosen. Swap Match no longer offers Keep as Custom.
+  - Dictation builds a full program from a request (`PWSuggest.buildPlan` in `scripts/program-suggest.js`): a sentence naming a surgery uses the matching protocol from `protocols.json` (exercises, doses, precautions into the notes, side), default Phase 1; a body-area request ("low back pain program") builds 6 to 8 balanced exercises favoring the Starter 50. Skipped when 3+ exercises are named. Protocol precautions are applied before any top-up. Clinical Reasoning results under 6 exercises are topped up the same way.
+  - Patient translations: Spanish, Russian, Ukrainian (`scripts/i18n.js`, `i18n/es.js`, `i18n/ru.js`, `i18n/uk.js`, loaded on demand). Covers every catalog exercise name and cue, the 7 directive presets, dose labels and frequencies, and all patient page and handout text. "Patient Language" select in the builder is saved with the program, added to the share link (`&lang=`), and used for the printed handout. Patients can switch language on their page; the choice is remembered. Therapist free text, protocol titles, and protocol notes stay as written (labelled). The packs were drafted with AI assistance and **need review by a fluent clinician before patient use**.
+  - Tests: `node tests/run.js` 22/22 (adds plan builder and translation coverage tests); browser suite 13/13 with the QR library served locally.
 - **Feedback round on the fork's GitHub Pages build (`claude/upbeat-planck-k7ogpo`, fork `clinicdirector-code/physioworks-hep-mk` only; no PR).**
   - Clinic phones in `clinics.js`: Silverdale (360) 516-1210, Kent (253) 850-9780. Patient view shows a "Questions about your exercises?" card with a tap-to-call button and the number in the footer; the handout prints "Questions? Call ..." in the header and footer. Follows the selected clinic.
   - Safety panel reworded: lists the restrictions found, says how many library exercises are blocked, and explains Override plainly. Engine logic unchanged.
@@ -89,6 +95,8 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Pending Tasks
 
+- **Translation review:** have fluent clinicians review `i18n/es.js`, `i18n/ru.js`, `i18n/uk.js` before giving translated handouts to patients.
+- **Protocol notes are clinician jargon:** loading a protocol fills "Instructions for the patient" with its precautions as written (for example "WBAT w/ AD"). Consider patient-friendly wording in `protocols.json`.
 - **Safety engine gap (Karl):** TKA "avoid towel rolls under knee" does not block Quad Set with Towel Roll (`hep-safety.js`).
 - **Karl's 1-tap review of the brand pass (`claude/upbeat-planck-k7ogpo`):** touches `index.html`, `patient.html`, `scripts/reasoning-ui.js`, and new CSS. Not merged and no PR yet.
 - **Clinic contact details:** phones are in `clinics.js`; addresses and hours are still empty.

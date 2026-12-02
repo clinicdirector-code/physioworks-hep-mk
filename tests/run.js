@@ -267,6 +267,29 @@ test("Plan builder: region requests get 6+ balanced exercises, mostly Starter 50
   assert.strictEqual(PWSuggest.buildPlan({ catalog, registry, text: "Left quad sets and heel slides", analyze: H.analyzeProtocolText }), null);
 });
 
+// --- Patient translations (i18n/*.js) -------------------------------------------
+test("Every catalog exercise name and cue has a Spanish, Russian, and Ukrainian translation", () => {
+  const vm = require("vm");
+  const sandbox = { window: {}, document: { querySelector: () => null, head: { appendChild() {} } }, Promise };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "scripts", "i18n.js"), "utf8"), sandbox);
+  ["es", "ru", "uk"].forEach(code => {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "i18n", code + ".js"), "utf8"), sandbox);
+    const I = sandbox.PWI18N;
+    assert.ok(I.isLoaded(code), code + " did not register");
+    const missing = [];
+    catalog.forEach(ex => {
+      if (!I.hasText(code, ex.name)) missing.push(ex.name);
+      (ex.cues || []).forEach(cue => { if (!I.hasText(code, cue)) missing.push(cue); });
+    });
+    assert.deepStrictEqual(missing.slice(0, 5), [], code + ": " + missing.length + " untranslated");
+    Object.keys(I.EN_UI).forEach(key => assert.ok(I.ui(code, key) !== key, code + " missing ui " + key));
+    assert.notStrictEqual(I.freq(code, "Daily (7x/wk)"), "Daily (7x/wk)");
+    assert.notStrictEqual(I.text(code, "Perform daily within comfortable tolerance."), "Perform daily within comfortable tolerance.");
+  });
+});
+
 let failed = 0;
 results.forEach(r => {
   console.log((r.ok ? "PASS " : "FAIL ") + r.name);

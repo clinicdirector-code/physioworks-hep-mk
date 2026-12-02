@@ -189,9 +189,16 @@
         <img src="assets/brand/physioworks-logo.png" alt="PhysioWorks" class="pw-logo" style="height:32px" width="92" height="32">
         <p class="text-[11.5px] font-medium text-pw-muted mt-1.5 truncate" id="headerLocation">Physical Therapy</p>
       </div>
+      <div class="flex items-center gap-2 shrink-0">
+      <label class="pw-lang inline-flex items-center gap-1.5 rounded-[10px] border border-[#E4E8F1] bg-white pl-2 pr-1 py-1">
+        <svg class="w-4 h-4 text-pw-muted" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2 2.2 3 4.7 3 7.5s-1 5.3-3 7.5c-2-2.2-3-4.7-3-7.5s1-5.3 3-7.5Z"/></svg>
+        <span class="sr-only" data-i18n="language">Language</span>
+        <select id="langSelect" onchange="setPatientLanguage(this.value)" class="bg-transparent text-[13px] font-semibold text-pw-ink pr-1 py-0.5 focus:outline-none"></select>
+      </label>
       <div id="headerCodeChip" class="header-tool hidden text-right px-3 py-1.5 shrink-0">
-        <span class="text-[10px] uppercase font-semibold block tracking-wider">Access Code</span>
+        <span class="text-[10px] uppercase font-semibold block tracking-wider" data-i18n="accessCode">Access Code</span>
         <span id="displayAccessCode" class="text-[13px] font-mono font-bold text-blue-700">PW-VIEW</span>
+      </div>
       </div>
     </div>
   </header>
@@ -202,31 +209,29 @@
     <!-- Manual Code Lookup Box -->
     <div id="codeEntryCard" class="surface-card px-5 py-8 sm:px-8 text-center">
       <img src="assets/brand/physioworks-mark.png" alt="" aria-hidden="true" class="w-14 h-14 mx-auto mb-5">
-      <h1 class="font-display text-[24px] font-bold tracking-[-0.02em] text-pw-ink">Your home exercise program</h1>
-      <p class="text-sm text-pw-muted mt-2 max-w-[300px] mx-auto leading-relaxed">Enter the access code printed at the top of your exercise handout.</p>
+      <h1 class="font-display text-[24px] font-bold tracking-[-0.02em] text-pw-ink" data-i18n="enterTitle">Your home exercise program</h1>
+      <p class="text-sm text-pw-muted mt-2 max-w-[300px] mx-auto leading-relaxed" data-i18n="enterHelp">Enter the access code printed at the top of your exercise handout.</p>
       <div class="flex max-w-sm mx-auto gap-2 mt-6">
         <label for="manualCodeInput" class="sr-only">Access code</label>
         <input type="text" id="manualCodeInput" placeholder="PW-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"
                class="flex-1 min-w-0 px-4 py-3 text-center text-base font-mono font-bold tracking-[0.12em] uppercase bg-white border border-[#CFD5E3] rounded-xl text-pw-ink focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700">
-        <button onclick="submitManualCode()" class="btn-signal px-6 py-3 text-sm rounded-xl transition">
-          View
-        </button>
+        <button onclick="submitManualCode()" class="btn-signal px-6 py-3 text-sm rounded-xl transition" data-i18n="view">View</button>
       </div>
-      <p class="text-xs text-pw-muted mt-6">Questions about an exercise? Ask your physical therapist at your next visit.</p>
+      <p class="text-xs text-pw-muted mt-6" data-i18n="enterFooter">Questions about an exercise? Ask your physical therapist at your next visit.</p>
     </div>
 
     <!-- Active Program Display Card -->
     <div id="programHeaderCard" class="hidden surface-card p-5 sm:p-6 space-y-5">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <span class="pw-eyebrow text-blue-700" style="color: var(--pw-blue)">Your Program</span>
+          <span class="pw-eyebrow text-blue-700" style="color: var(--pw-blue)" data-i18n="yourProgram">Your Program</span>
           <h1 id="programTitle" class="font-display text-[23px] leading-tight font-bold tracking-[-0.02em] text-pw-ink mt-1.5">Rehabilitation Program</h1>
         </div>
-        <span id="sessionStatusBadge" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 whitespace-nowrap">Session Complete</span>
+        <span id="sessionStatusBadge" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 whitespace-nowrap" data-i18n="sessionComplete">Session Complete</span>
       </div>
       <div id="sessionProgressWrap" class="space-y-2">
         <div class="flex items-center justify-between text-xs">
-          <span class="pw-eyebrow">Today's Progress</span>
+          <span class="pw-eyebrow" data-i18n="todaysProgress">Today's Progress</span>
           <span id="sessionProgressText" class="font-semibold tabular text-pw-ink">0 / 0 completed</span>
         </div>
         <div class="progress-track">
@@ -234,21 +239,24 @@
         </div>
       </div>
       <div class="notes-box p-4 space-y-1.5">
-        <span class="pw-eyebrow block" style="color: var(--pw-blue)">From Your Therapist</span>
+        <span class="pw-eyebrow block" style="color: var(--pw-blue)" data-i18n="fromTherapist">From Your Therapist</span>
         <p id="therapistNotes" class="text-sm text-pw-ink leading-relaxed">Perform within pain-free tolerance.</p>
+        <p id="notesAsWritten" class="hidden text-[11.5px] text-pw-muted" data-i18n="asWritten"></p>
       </div>
       <div id="clinicCallCard" class="hidden flex items-center justify-between gap-3 rounded-xl border border-[#E4E8F1] px-4 py-3">
         <div class="min-w-0">
-          <p class="text-sm font-semibold text-pw-ink">Questions about your exercises?</p>
-          <p class="text-xs text-pw-muted mt-0.5">Call the <span id="clinicCallName">clinic</span> at <span id="clinicCallNumber" class="font-semibold text-pw-ink tabular"></span></p>
+          <p class="text-sm font-semibold text-pw-ink" data-i18n="questionsTitle">Questions about your exercises?</p>
+          <p id="clinicCallText" class="text-xs text-pw-muted mt-0.5"></p>
         </div>
-        <a id="clinicCallLink" href="#" class="btn-signal shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm"><svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3h2.6l1.3 3.4-1.7 1.1a9.5 9.5 0 0 0 5.8 5.8l1.1-1.7 3.4 1.3v2.6A1.5 1.5 0 0 1 15.5 17 12.5 12.5 0 0 1 3 4.5 1.5 1.5 0 0 1 4.5 3Z"/></svg> Call</a>
+        <a id="clinicCallLink" href="#" class="btn-signal shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm"><svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3h2.6l1.3 3.4-1.7 1.1a9.5 9.5 0 0 0 5.8 5.8l1.1-1.7 3.4 1.3v2.6A1.5 1.5 0 0 1 15.5 17 12.5 12.5 0 0 1 3 4.5 1.5 1.5 0 0 1 4.5 3Z"/></svg> <span data-i18n="call">Call</span></a>
       </div>
     </div>
 
+    <p id="aiNotice" class="hidden rounded-xl border border-[#E4E8F1] bg-white px-4 py-3 text-[12.5px] leading-relaxed text-pw-muted" data-i18n="aiNotice"></p>
+
     <!-- Clinical Directives Banner -->
     <div id="clinicalDirectivesBanner" class="precaution-box hidden p-4 sm:p-5 space-y-3">
-      <h2 class="pw-eyebrow" style="color:#991B1B">Precautions &amp; Care Instructions</h2>
+      <h2 class="pw-eyebrow" style="color:#991B1B" data-i18n="precautions">Precautions &amp; Care Instructions</h2>
       <ul id="clinicalDirectivesList" class="space-y-2.5"></ul>
     </div>
 
@@ -265,7 +273,7 @@
       <div id="clinicFooterContact" class="mt-3 text-[13px] text-pw-muted leading-relaxed">
         <p id="clinicFooterName" class="font-semibold text-pw-ink">PhysioWorks Physical Therapy</p>
       </div>
-      <p class="mt-4 text-xs text-pw-muted leading-relaxed">Your physical therapist chose these exercises and doses for you. Bring questions to your next visit.</p>
+      <p class="mt-4 text-xs text-pw-muted leading-relaxed" data-i18n="footerNote">Your physical therapist chose these exercises and doses for you. Bring questions to your next visit.</p>
     </div>
   </footer>
 
@@ -273,6 +281,7 @@
   <script src="./clinics.js"></script>
   <script src="./assets/drawing-fit.js"></script>
   <script src="./scripts/figure-fit.js"></script>
+  <script src="./scripts/i18n.js"></script>
   <script>
     function codeFromLocation() {
       const queryCode = new URLSearchParams(window.location.search).get("code");
@@ -347,6 +356,10 @@
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
+      // Language for the code-entry screen; a loaded program can override it.
+      const startLang = initialLanguage(null);
+      if (startLang !== "en") patientLang = await PWI18N.load(startLang);
+      applyStaticLanguage();
       const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
       const compact = hashParams.get("p");
       if (compact && window.HEPSafety) {
@@ -594,7 +607,7 @@
       const subject = figureSubject(ex);
       const owned = ownedDrawingFrames(subject);
       const frames = owned.length ? owned : [clinicalPlaceholderSrc(subject)];
-      const alt = subject.name ? `${subject.name} illustration` : "";
+      const alt = subject.name ? L.ui("illustration", { name: L.text(subject.name) }) : "";
       return frames.map(src => {
         const webp = /^assets\/.+\.webp(\?|$)/i.test(src);
         const fallback = webp
@@ -606,10 +619,54 @@
       }).join("");
     }
 
+    // --- Patient language (scripts/i18n.js, packs in i18n/) ---
+    let patientLang = "en";
+    let lastProgram = null;
+    const L = {
+      ui: (key, vars) => PWI18N.ui(patientLang, key, vars),
+      text: value => PWI18N.text(patientLang, value),
+      freq: value => PWI18N.freq(patientLang, value),
+      side: value => PWI18N.side(patientLang, value),
+      hold: value => PWI18N.hold(patientLang, value)
+    };
+
+    function initialLanguage(program) {
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const query = new URLSearchParams(window.location.search);
+      let saved = "";
+      try { saved = localStorage.getItem("PW_LANG") || ""; } catch (e) { saved = ""; }
+      const browser = (navigator.language || "en").slice(0, 2);
+      return PWI18N.normCode(hash.get("lang") || query.get("lang") || (program && program.lang) || saved || browser);
+    }
+
+    function applyStaticLanguage() {
+      document.documentElement.lang = patientLang;
+      document.querySelectorAll("[data-i18n]").forEach(node => { node.textContent = L.ui(node.getAttribute("data-i18n")); });
+      const notice = document.getElementById("aiNotice");
+      if (notice) notice.classList.toggle("hidden", patientLang === "en" || !lastProgram);
+      const select = document.getElementById("langSelect");
+      if (select) {
+        if (!select.options.length) {
+          select.innerHTML = PWI18N.LANGS.map(l => `<option value="${l.code}">${escapeHtml(l.label)}</option>`).join("");
+        }
+        select.value = patientLang;
+        select.setAttribute("aria-label", L.ui("language"));
+      }
+      document.title = "PhysioWorks | " + L.ui("homeExerciseProgram");
+    }
+
+    async function setPatientLanguage(code, opts) {
+      const target = PWI18N.normCode(code);
+      patientLang = await PWI18N.load(target);
+      if (!(opts && opts.silent)) { try { localStorage.setItem("PW_LANG", patientLang); } catch (e) { /* private mode */ } }
+      applyStaticLanguage();
+      if (lastProgram) renderProgram(lastProgram, { keepChecks: true });
+    }
+
     function loadProgram(code) {
       const raw = localStorage.getItem("PW_HEP_" + code);
       if (!raw) {
-        alert("No exercise program found for code: " + code);
+        alert(L.ui("notFound", { code }));
         return;
       }
       renderProgram(JSON.parse(raw));
@@ -619,7 +676,7 @@
       const contact = typeof pwClinicContact === "function" ? pwClinicContact(clinicKey) : { name: clinicKey + " Clinic", lines: [] };
       const wrap = document.getElementById("clinicFooterContact");
       if (!wrap) return;
-      wrap.innerHTML = `<p class="font-semibold text-pw-ink">PhysioWorks Physical Therapy · ${escapeHtml(contact.name)}</p>` +
+      wrap.innerHTML = `<p class="font-semibold text-pw-ink">${escapeHtml(L.ui("brandLine"))} · ${escapeHtml(L.ui("clinicName", { clinic: clinicKey }))}</p>` +
         (contact.phone ? `<p><a class="pw-link" href="tel:${escapeHtml(contact.tel)}">${escapeHtml(contact.phone)}</a></p>` : "") +
         contact.lines.map(line => `<p>${escapeHtml(line)}</p>`).join("");
       const call = document.getElementById("clinicCallCard");
@@ -627,22 +684,39 @@
         call.classList.toggle("hidden", !contact.phone);
         if (contact.phone) {
           document.getElementById("clinicCallLink").href = `tel:${contact.tel}`;
-          document.getElementById("clinicCallNumber").textContent = contact.phone;
-          document.getElementById("clinicCallName").textContent = contact.name;
+          document.getElementById("clinicCallText").textContent = L.ui("callClinic", { clinic: clinicKey, phone: contact.phone });
         }
       }
     }
 
-    function renderProgram(program) {
+    function renderProgram(program, opts) {
+      const keepChecks = opts && opts.keepChecks;
+      const doneBefore = keepChecks ? Array.from(document.querySelectorAll("#exerciseCardsList .done-check")).map(c => c.checked) : [];
+      if (!lastProgram && !keepChecks) {
+        lastProgram = program;
+        // First render: pick the language (link, program, saved choice, or phone setting).
+        const wanted = initialLanguage(program);
+        if (wanted !== "en" && !PWI18N.isLoaded(wanted)) {
+          setPatientLanguage(wanted, { silent: true });
+          return;
+        }
+        patientLang = wanted;
+        applyStaticLanguage();
+      }
+      lastProgram = program;
       document.getElementById("codeEntryCard").classList.add("hidden");
       document.getElementById("programHeaderCard").classList.remove("hidden");
 
       document.getElementById("displayAccessCode").textContent = program.code;
       document.getElementById("headerCodeChip").classList.remove("hidden");
-      document.getElementById("headerLocation").textContent = `${program.clinic || 'Silverdale'} Clinic`;
+      document.getElementById("headerLocation").textContent = L.ui("clinicName", { clinic: program.clinic || "Silverdale" });
       renderClinicFooter(program.clinic || "Silverdale");
-      document.getElementById("programTitle").textContent = program.title || "Home Rehabilitation Routine";
-      document.getElementById("therapistNotes").textContent = program.notes || "Perform daily within comfortable tolerance.";
+      document.getElementById("programTitle").textContent = program.title ? L.text(program.title) : L.ui("defaultTitle");
+      document.getElementById("therapistNotes").textContent = program.notes ? L.text(program.notes) : L.ui("defaultNotes");
+      const asWritten = document.getElementById("notesAsWritten");
+      if (asWritten) asWritten.classList.toggle("hidden", patientLang === "en" || !program.notes || PWI18N.hasText(patientLang, program.notes));
+      const notice = document.getElementById("aiNotice");
+      if (notice) notice.classList.toggle("hidden", patientLang === "en");
 
       const directives = Array.isArray(program.directives) ? program.directives.filter(Boolean) : [];
       const directiveBanner = document.getElementById("clinicalDirectivesBanner");
@@ -654,7 +728,7 @@
           const text = String(directive).replace(/^[^\p{L}\p{N}(\[]+\s*/u, "").trim();
           const item = document.createElement("li");
           item.className = "flex items-start gap-2.5 text-[15px] font-medium text-pw-ink leading-snug";
-          item.innerHTML = `<span>${escapeHtml(text)}</span>`;
+          item.innerHTML = `<span>${escapeHtml(L.text(text))}</span>`;
           directiveList.appendChild(item);
         });
         directiveBanner.classList.remove("hidden");
@@ -673,7 +747,7 @@
         const textEl = document.getElementById("sessionProgressText");
         const fillEl = document.getElementById("sessionProgressFill");
         const badgeEl = document.getElementById("sessionStatusBadge");
-        if (textEl) textEl.textContent = `${done} / ${total} completed`;
+        if (textEl) textEl.textContent = L.ui("completed", { done, total });
         if (fillEl) {
           fillEl.style.width = `${pct}%`;
           fillEl.classList.toggle("is-complete", total > 0 && done === total);
@@ -691,13 +765,13 @@
             <div class="flex items-start gap-3 min-w-0">
               <span class="step-num">${idx + 1}</span>
               <div class="min-w-0 pt-0.5">
-                <span class="side-tag">${escapeHtml(ex.side)}</span>
-                <h3 class="font-display text-[17px] font-bold tracking-[-0.01em] text-pw-ink leading-snug">${escapeHtml(ex.name)}</h3>
+                <span class="side-tag">${escapeHtml(L.side(ex.side))}</span>
+                <h3 class="font-display text-[17px] font-bold tracking-[-0.01em] text-pw-ink leading-snug">${escapeHtml(L.text(ex.name))}</h3>
               </div>
             </div>
             <label class="done-toggle shrink-0">
-              <input type="checkbox" class="done-check" aria-label="Mark ${escapeHtml(ex.name)} done">
-              <span class="text-xs text-pw-ink font-semibold">Done</span>
+              <input type="checkbox" class="done-check" aria-label="${escapeHtml(L.ui("markDone", { name: L.text(ex.name) }))}">
+              <span class="text-xs text-pw-ink font-semibold">${escapeHtml(L.ui("done"))}</span>
             </label>
           </div>
 
@@ -706,20 +780,24 @@
           </div>
 
           <div class="dose-panel">
-            <div><span class="dose-label">Sets</span><span class="dose-value">${escapeHtml(String(ex.sets ?? ""))}</span></div>
-            <div><span class="dose-label">Reps</span><span class="dose-value">${escapeHtml(String(ex.reps ?? ""))}</span></div>
-            <div><span class="dose-label">Hold</span><span class="dose-value">${escapeHtml(formatHold(ex.hold))}</span></div>
-            <div><span class="dose-label">How often</span><span class="dose-value is-text">${escapeHtml(String(ex.freq || ""))}</span></div>
+            <div><span class="dose-label">${escapeHtml(L.ui("sets"))}</span><span class="dose-value">${escapeHtml(String(ex.sets ?? ""))}</span></div>
+            <div><span class="dose-label">${escapeHtml(L.ui("reps"))}</span><span class="dose-value">${escapeHtml(String(ex.reps ?? ""))}</span></div>
+            <div><span class="dose-label">${escapeHtml(L.ui("hold"))}</span><span class="dose-value">${escapeHtml(L.hold(formatHold(ex.hold)))}</span></div>
+            <div><span class="dose-label">${escapeHtml(L.ui("howOften"))}</span><span class="dose-value is-text">${escapeHtml(L.freq(String(ex.freq || "")))}</span></div>
           </div>
 
           <div>
-            <span class="pw-eyebrow block mb-2">How to do it</span>
+            <span class="pw-eyebrow block mb-2">${escapeHtml(L.ui("howTo"))}</span>
             <ul class="cue-list text-sm text-pw-ink-2 space-y-1.5 leading-relaxed" style="color: var(--pw-ink-2)">
-              ${(ex.cues || []).map(c => `<li>${escapeHtml(c)}</li>`).join('')}
+              ${(ex.cues || []).map(c => `<li>${escapeHtml(L.text(c))}</li>`).join('')}
             </ul>
           </div>
         `;
         const checkbox = card.querySelector(".done-check");
+        if (checkbox && doneBefore[idx]) {
+          checkbox.checked = true;
+          card.classList.add("is-complete");
+        }
         if (checkbox) {
           checkbox.addEventListener("change", () => {
             card.classList.toggle("is-complete", checkbox.checked);

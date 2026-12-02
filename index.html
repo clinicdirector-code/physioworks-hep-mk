@@ -21,6 +21,7 @@
   <script src="./assets/drawing-fit.js"></script>
   <script src="./scripts/figure-fit.js"></script>
   <script src="./scripts/program-suggest.js"></script>
+  <script src="./scripts/i18n.js"></script>
   <link rel="stylesheet" href="./styles/brand.css">
 
   <style>
@@ -297,22 +298,22 @@
     <div class="flex justify-between items-start gap-6 pb-3 border-b border-slate-400">
       <div>
         <img src="assets/brand/physioworks-logo.png" alt="PhysioWorks Physical Therapy" class="pw-print-logo">
-        <p class="print-doc-title mt-3">Home Exercise Program</p>
+        <p class="print-doc-title mt-3" id="printDocTitle">Home Exercise Program</p>
         <p class="text-[10pt] font-semibold text-slate-700 mt-0.5" id="printClinicLocation">Silverdale Clinic</p>
         <p class="text-[10pt] text-slate-700 mt-0.5" id="printClinicPhone"></p>
       </div>
       <div class="flex items-center gap-4">
         <div class="text-right">
-          <div class="text-[7.5pt] uppercase font-bold tracking-[0.08em] text-slate-500">Access Code</div>
+          <div class="text-[7.5pt] uppercase font-bold tracking-[0.08em] text-slate-500" id="printAccessLabel">Access Code</div>
           <div id="printCodeDisplay" class="text-[20pt] leading-tight font-mono font-bold text-slate-900">PW-0000</div>
-          <div class="text-[8.5pt] text-slate-600 mt-1 max-w-[2.2in]">Scan the code or enter it at the patient page to see your program on your phone.</div>
+          <div class="text-[8.5pt] text-slate-600 mt-1 max-w-[2.2in]" id="printScanText">Scan the code or enter it at the patient page to see your program on your phone.</div>
           <div id="printQrFallback" class="hidden text-[8pt] text-slate-700 mt-1 max-w-[2.4in] break-all"></div>
         </div>
         <div id="printQrCode" class="border border-slate-300 rounded p-1 flex items-center justify-center" style="width:172px;height:172px"></div>
       </div>
     </div>
     <div class="page-break-avoid mt-3 px-3 py-2 border-l-[3px] border-slate-900 bg-slate-50 text-[10.5pt]" id="printTherapistNotesContainer">
-      <span class="block text-[7.5pt] uppercase font-bold tracking-[0.08em] text-slate-500">From your therapist</span>
+      <span class="block text-[7.5pt] uppercase font-bold tracking-[0.08em] text-slate-500" id="printNotesLabel">From your therapist</span>
       <span id="printNotesText">Perform gently within pain tolerance.</span>
     </div>
   </div>
@@ -398,7 +399,7 @@
           </label>
           <p class="phi-warning" id="phiWarningProgram" title="Share links remove names, dates, phone numbers, emails, MRNs, and addresses.">No patient names or DOBs in the title, notes, or custom exercise names. Share links strip identifiers automatically.</p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] gap-3">
             <label class="block space-y-1">
               <span class="panel-label">Protocol</span>
               <select id="protocolPresetSelect" onchange="applyProtocolPreset()" aria-label="Load protocol preset" class="w-full px-3 py-2 focus:outline-none">
@@ -410,6 +411,15 @@
               <select id="clinicSelect" aria-label="Clinic location" class="w-full px-3 py-2 focus:outline-none">
                 <option value="Silverdale">Silverdale Clinic</option>
                 <option value="Kent">Kent Clinic</option>
+              </select>
+            </label>
+            <label class="block space-y-1">
+              <span class="panel-label">Patient Language</span>
+              <select id="patientLangSelect" aria-label="Patient language for the handout and patient page" onchange="onPatientLanguageChange()" class="pw-field w-full px-3 py-2 text-[13px] font-semibold">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="ru">Русский</option>
+                <option value="uk">Українська</option>
               </select>
             </label>
           </div>
@@ -1201,6 +1211,7 @@
         title: document.getElementById("programTitleInput").value,
         notes: document.getElementById("patientNotesInput").value,
         directives: [...currentProgramState.directives],
+        lang: patientLanguage(),
         safetyContext: { ...safetyContext },
         exercises: currentProgram.map(item => {
           const copy = { ...item };
@@ -1232,6 +1243,8 @@
       currentAccessCode = data.code;
       document.getElementById("headerCodeBadge").textContent = currentAccessCode;
       document.getElementById("clinicSelect").value = data.clinic || "Silverdale";
+      document.getElementById("patientLangSelect").value = PWI18N.normCode(data.lang || "en");
+      onPatientLanguageChange();
       document.getElementById("programTitleInput").value = data.title || "";
       document.getElementById("patientNotesInput").value = data.notes || "";
       currentProgramState.directives = Array.isArray(data.directives) ? [...data.directives] : [];
@@ -1974,6 +1987,8 @@
     function resetProgram() {
       if (confirm("Clear current builder and start new routine?")) {
         clearProgram();
+        const langSelect = document.getElementById("patientLangSelect");
+        if (langSelect) langSelect.value = "en";
         generateFreshCode();
       }
     }
@@ -2288,7 +2303,7 @@
       const { program, removed } = scrubbedShareProgram();
       const fit = forQr ? shareFragmentForQr(program) : { encoded: HEPSafety.encodeCompactProgram(program), dropped: [] };
       return {
-        url: patientPageBase() + "#p=" + fit.encoded + "&code=" + encodeURIComponent(code),
+        url: patientPageBase() + "#p=" + fit.encoded + "&code=" + encodeURIComponent(code) + (patientLanguage() !== "en" ? "&lang=" + patientLanguage() : ""),
         removed,
         dropped: fit.dropped
       };
@@ -2337,22 +2352,51 @@
       return { rendered, link };
     }
 
+    // Patient language: the handout and the patient page use it; the builder stays in English.
+    function patientLanguage() {
+      const select = document.getElementById("patientLangSelect");
+      return window.PWI18N ? PWI18N.normCode(select ? select.value : "en") : "en";
+    }
+
+    function onPatientLanguageChange() {
+      const code = patientLanguage();
+      if (code !== "en" && window.PWI18N) PWI18N.load(code);
+      saveCurrentProgramLocally();
+    }
+
     function triggerPrintHandout() {
       if (currentProgram.length === 0) {
         alert("Please add exercises before printing.");
         return;
       }
+      const lang = patientLanguage();
+      if (lang !== "en" && window.PWI18N && !PWI18N.isLoaded(lang)) {
+        PWI18N.load(lang).then(() => triggerPrintHandout());
+        return;
+      }
       if (!confirmSafeToShare("Printing")) return;
 
       saveCurrentProgramLocally();
+      const T = {
+        ui: (key, vars) => PWI18N.ui(lang, key, vars),
+        text: value => window.PWI18N ? PWI18N.text(lang, value) : value,
+        freq: value => window.PWI18N ? PWI18N.freq(lang, value) : value,
+        side: value => window.PWI18N ? PWI18N.side(lang, value) : value,
+        hold: value => window.PWI18N ? PWI18N.hold(lang, value) : value
+      };
 
       const clinic = document.getElementById("clinicSelect").value;
-      document.getElementById("printClinicLocation").textContent = `PhysioWorks Physical Therapy · ${clinic} Clinic`;
+      document.getElementById("printDocTitle").textContent = T.ui("homeExerciseProgram");
+      document.getElementById("printAccessLabel").textContent = T.ui("accessCode");
+      document.getElementById("printScanText").textContent = T.ui("scanText");
+      document.getElementById("printNotesLabel").textContent = T.ui("fromTherapist");
+      document.getElementById("printClinicLocation").textContent = `${T.ui("brandLine")} · ${T.ui("clinicName", { clinic })}`;
       const printContact = typeof pwClinicContact === "function" ? pwClinicContact(clinic) : { phone: "" };
-      document.getElementById("printClinicPhone").textContent = printContact.phone ? `Questions? Call ${printContact.phone}` : "";
+      document.getElementById("printClinicPhone").textContent = printContact.phone ? T.ui("questionsCall", { phone: printContact.phone }) : "";
       document.getElementById("printCodeDisplay").textContent = currentAccessCode;
-      
-      const notes = document.getElementById("patientNotesInput").value || "Perform daily within comfortable tolerance.";
+
+      const typedNotes = document.getElementById("patientNotesInput").value;
+      const notes = typedNotes ? T.text(typedNotes) : T.ui("defaultNotes");
       document.getElementById("printNotesText").textContent = notes;
 
       renderPrintQr(currentAccessCode);
@@ -2364,9 +2408,9 @@
         const callout = document.createElement("div");
         callout.className = "page-break-avoid print-callout";
         callout.innerHTML = `
-          <p class="print-callout-title">Precautions &amp; Care Instructions</p>
+          <p class="print-callout-title">${escapeHtml(T.ui("precautions"))}</p>
           <ul class="mt-1.5 space-y-1">
-            ${currentProgramState.directives.map(directive => `<li class="print-callout-item">${escapeHtml(displayDirective(directive))}</li>`).join("")}
+            ${currentProgramState.directives.map(directive => `<li class="print-callout-item">${escapeHtml(T.text(displayDirective(directive)))}</li>`).join("")}
           </ul>
         `;
         printSheet.appendChild(callout);
@@ -2383,16 +2427,16 @@
               <div class="flex items-center gap-3">
                 <span class="print-num">${index + 1}</span>
                 <div class="min-w-0">
-                  <p class="print-side">${escapeHtml(item.side)}</p>
-                  <h3 class="print-name">${escapeHtml(item.name)}</h3>
+                  <p class="print-side">${escapeHtml(T.side(item.side))}</p>
+                  <h3 class="print-name">${escapeHtml(T.text(item.name))}</h3>
                 </div>
               </div>
               <table class="print-dose">
-                <tr><th>Sets</th><th>Reps</th><th>Hold</th><th>How often</th></tr>
-                <tr><td>${escapeHtml(String(item.sets ?? ""))}</td><td>${escapeHtml(String(item.reps ?? ""))}</td><td>${escapeHtml(formatHold(item.hold))}</td><td>${escapeHtml(item.freq || "")}</td></tr>
+                <tr><th>${escapeHtml(T.ui("sets"))}</th><th>${escapeHtml(T.ui("reps"))}</th><th>${escapeHtml(T.ui("hold"))}</th><th>${escapeHtml(T.ui("howOften"))}</th></tr>
+                <tr><td>${escapeHtml(String(item.sets ?? ""))}</td><td>${escapeHtml(String(item.reps ?? ""))}</td><td>${escapeHtml(T.hold(formatHold(item.hold)))}</td><td>${escapeHtml(T.freq(item.freq || ""))}</td></tr>
               </table>
               <ul class="print-cues">
-                ${(item.cues || []).map(c => `<li>${escapeHtml(c)}</li>`).join('')}
+                ${(item.cues || []).map(c => `<li>${escapeHtml(T.text(c))}</li>`).join('')}
               </ul>
             </div>
           </div>
@@ -2406,11 +2450,17 @@
       footer.innerHTML = `
         <div class="flex items-center gap-2">
           <img src="assets/brand/physioworks-mark.png" alt="" style="height:0.32in;width:auto">
-          <span><strong>PhysioWorks Physical Therapy</strong> · ${escapeHtml(contact.name)}</span>
+          <span><strong>${escapeHtml(T.ui("brandLine"))}</strong> · ${escapeHtml(T.ui("clinicName", { clinic }))}</span>
         </div>
-        <div class="text-right">${[contact.phone ? `Questions? Call ${escapeHtml(contact.phone)}` : ""].concat(contact.lines.map(line => escapeHtml(line))).filter(Boolean).join(" · ")}</div>
+        <div class="text-right">${[contact.phone ? escapeHtml(T.ui("questionsCall", { phone: contact.phone })) : ""].concat(contact.lines.map(line => escapeHtml(line))).filter(Boolean).join(" · ")}</div>
       `;
       printSheet.appendChild(footer);
+      if (lang !== "en") {
+        const notice = document.createElement("p");
+        notice.className = "page-break-avoid text-[8.5pt] text-slate-600";
+        notice.textContent = T.ui("aiNotice");
+        printSheet.appendChild(notice);
+      }
 
       window.print();
     }
