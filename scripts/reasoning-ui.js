@@ -324,10 +324,11 @@
         var msg = "Added " + addedCount + " exercises." + (holdCount ? " (" + holdCount + " Clinical Hold flagged)" : " Safety checks applied.");
         setStatus(msg, holdCount ? "error" : "success");
         setBusy(false);
-        // Offer the joint above and below, flexibility, and range of motion the
-        // model left out. The clinician picks; nothing is added automatically.
-        if (addedCount && typeof root.openRoundOutModal === "function") {
-          setTimeout(function () { root.openRoundOutModal(payloadText); }, 250);
+        // A thin result (fewer than 6) is filled out to a full program from the
+        // same notes: the matching protocol or a balanced set that favors the Starter 50.
+        if (typeof root.topUpProgramFromNotes === "function") {
+          var extra = root.topUpProgramFromNotes(payloadText, 6);
+          if (extra) setStatus(msg + " Added " + extra + " more to round out the program.", holdCount ? "error" : "success");
         }
       })
       .catch(function (err) {

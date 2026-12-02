@@ -224,7 +224,8 @@
       var s = 0;
       var lv = exerciseLevel(ex);
       s += lv === level ? 3 : lv === level - 1 ? 2 : 1;
-      if (level === 1 && ex.starter) s += 1;
+      // The Starter 50 are the clinic's go-to exercises: prefer them at every level.
+      if (ex.starter) s += level === 1 ? 2 : 1.5;
       if (verdict(ex).status === "ok") s += 2;
       var fresh = (ex.motions || []).some(function (m) { return !coveredMotions[m]; });
       if (fresh) s += 2;
@@ -242,8 +243,131 @@
     };
   }
 
+  // Words that mean "build me a program" rather than naming one exercise.
+  var INTENT = /\b(exercises|program|routine|hep|protocol|rehab\w*|post[- ]?op|status post|s\/p|workout)\b|\b(i want|we want|let'?s|going to|start (?:on|with)|work on)\b/i;
+
+  function phaseOfTitle(analyze, title) {
+    var a = analyze(title || "");
+    return a && a.phase && a.phase.number ? a.phase.number : 1;
+  }
+
+  // Picks a balanced set from suggest() results: focus range of motion,
+  // flexibility, and strength first, then the joint above and below, then trunk.
+  function balancedPicks(result, limit) {
+    var quota = [
+      ["focus", "mobility", 2], ["focus", "strength", 3], ["focus", "stretch", 1],
+      ["above", "strength", 1], ["below", "*", 1], ["whole", "*", 1],
+      ["above", "*", 1], ["focus", "*", 2]
+    ];
+    var picked = [];
+    var used = {};
+    quota.forEach(function (q) {
+      var n = 0;
+      result.suggestions.forEach(function (sug) {
+        if (picked.length >= limit || n >= q[2] || used[sug.id]) return;
+        if (sug.group !== q[0] || (q[1] !== "*" && sug.kind !== q[1]) || sug.caution) return;
+        used[sug.id] = true;
+        picked.push(sug);
+        n++;
+      });
+    });
+    return picked.slice(0, limit);
+  }
+
+  /**
+   * buildPlan(options) -> null or { source, title, protocol, focus, level, side, items[] }
+   * Turns "TKA exercises for the right knee" into a full program: the matching
+   * protocol's exercises (with its doses) when one exists, topped up to a full
+   * program with balanced suggestions that favor the Starter 50.
+   * options: catalog, registry (protocols.json), text, analyze(text), safety(ex),
+   *          existingIds (already in the program or named), target (default 8),
+   *          safetyFor(text) -> safety function that also applies a protocol's precautions
+   */
+  function buildPlan(options) {
+    var opts = options || {};
+    var text = String(opts.text || "");
+    var analyze = typeof opts.analyze === "function" ? opts.analyze : function () { return {}; };
+    var catalog = opts.catalog || [];
+    var byId = {};
+    catalog.forEach(function (ex) { byId[ex.id] = ex; });
+    var safety = typeof opts.safety === "function" ? opts.safety : function () { return { status: "ok" }; };
+    var target = opts.target || 8;
+    var existing = {};
+    (opts.existingIds || []).forEach(function (id) { existing[id] = true; });
+    var a = analyze(text) || {};
+    var regionHit = detectRegions(text, [], byId)[0] || "";
+    var hasIntent = INTENT.test(text);
+    if (!a.surgery && !(regionHit && hasIntent)) return null;
+
+    var plan = {
+      source: "region",
+      title: "",
+      protocol: null,
+      focus: a.surgery && CHAIN[a.surgery.joint] ? a.surgery.joint : regionHit,
+      level: 0,
+      side: a.side === "Left" || a.side === "Right" ? a.side : "",
+      items: []
+    };
+
+    if (a.surgery) {
+      var wantPhase = a.phase && a.phase.number ? a.phase.number : 1;
+      var candidates = (opts.registry || []).filter(function (entry) {
+        var t = analyze(entry.protocol_title || "");
+        return t && t.surgery && t.surgery.id === a.surgery.id;
+      });
+      candidates.sort(function (x, y) {
+        var dx = Math.abs(phaseOfTitle(analyze, x.protocol_title) - wantPhase);
+        var dy = Math.abs(phaseOfTitle(analyze, y.protocol_title) - wantPhase);
+        if (dx !== dy) return dx - dy;
+        if ((x.type === "surgeon") !== (y.type === "surgeon")) return x.type === "surgeon" ? -1 : 1;
+        return (y.exercise_ids || []).length - (x.exercise_ids || []).length;
+      });
+      var entry = candidates[0];
+      if (entry) {
+        // Check everything against the protocol's own precautions, not just the dictated words.
+        if (typeof opts.safetyFor === "function") {
+          safety = opts.safetyFor([text, entry.protocol_title, entry.phase, entry.precautions].filter(Boolean).join("\n"));
+        }
+        plan.source = "protocol";
+        plan.protocol = entry;
+        plan.title = entry.protocol_title;
+        plan.level = Math.min(3, phaseOfTitle(analyze, entry.protocol_title));
+        (entry.exercise_ids || []).forEach(function (id) {
+          var ex = byId[id];
+          if (!ex || existing[id]) return;
+          if ((safety(ex) || {}).status === "block") return;
+          existing[id] = true;
+          var dose = {};
+          var d = (entry.exercise_doses || {})[id] || {};
+          Object.keys(entry.default_dosing || {}).forEach(function (k) { dose[k] = entry.default_dosing[k]; });
+          Object.keys(d).forEach(function (k) { dose[k] = d[k]; });
+          plan.items.push({ id: id, name: ex.name, category: ex.category, why: "From the " + entry.protocol_title + " protocol", dose: dose });
+        });
+      }
+    }
+
+    if (plan.items.length < Math.min(target, 7) && plan.focus) {
+      var result = suggest({
+        catalog: catalog,
+        program: Object.keys(existing).map(function (id) { return { baseId: id, name: byId[id] ? byId[id].name : id }; }),
+        text: text,
+        focus: plan.focus,
+        level: plan.level || undefined,
+        safety: safety
+      });
+      plan.level = plan.level || result.level;
+      balancedPicks(result, target - plan.items.length).forEach(function (sug) {
+        plan.items.push({ id: sug.id, name: sug.name, category: sug.category, why: sug.why, dose: null });
+      });
+    }
+    if (!plan.title) plan.title = regionLabel(plan.focus).replace(/^./, function (c) { return c.toUpperCase(); }) + " program";
+    return plan.items.length ? plan : null;
+  }
+
   return {
     suggest: suggest,
+    buildPlan: buildPlan,
+    INTENT: INTENT,
     detectLevel: detectLevel,
     detectRegions: detectRegions,
     exerciseLevel: exerciseLevel,

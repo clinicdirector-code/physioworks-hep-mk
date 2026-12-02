@@ -3362,6 +3362,11 @@
         if (/^\s*(?:please\s+|and\s+|then\s+)*(?:no|avoid|without|dont|do not)\b/.test(clause.text)) return;
         const split = splitSpokenNameAndCues(clause.text);
         const report = split.searchText ? libraryMatchReport(split.searchText) : { bestGuess: null, exact: false, alternativeMatches: [] };
+        // "I want to do some TKA exercises for the right knee" asks for a program,
+        // it does not name an exercise. The plan builder handles it instead.
+        const namesSurgery = !!(window.HEPSafety && HEPSafety.analyzeProtocolText(clause.text).surgery);
+        const isIntent = window.PWSuggest && (PWSuggest.INTENT.test(clause.text) || namesSurgery) && !(report.bestGuess && report.exact);
+        if (isIntent) return;
         if (report.bestGuess) {
           const spoken = parseSpokenDose(clause.text);
           catalogExercises.push({
@@ -3399,6 +3404,53 @@
       return { directives, exercises, transcript: normalized, unmatched, unresolved };
     }
 
+    const LIMB_CATEGORIES = new Set(["knee", "hip", "ankle", "shoulder", "elbow_wrist", "hand", "balance"]);
+
+    // Full program from a request like "TKA exercises for the right knee": the
+    // matching protocol (with its doses and precautions), topped up to 6 to 8
+    // balanced exercises that favor the Starter 50. Skipped when 3+ exercises are named.
+    function transcriptPlan(transcript, parsed) {
+      if (!window.PWSuggest || !window.HEPSafety) return null;
+      const named = (parsed.exercises || []).filter(entry => !entry.guess).length;
+      if (named >= 3) return null;
+      const evalWith = text => {
+        const a = HEPSafety.analyzeProtocolText([text, safetySourceText()].filter(Boolean).join("\n"));
+        const ctx = { surgicalSide: a.side, surgicalJoint: a.surgery ? a.surgery.joint : null };
+        return ex => HEPSafety.evaluateExercise(ex, a.rules, ctx, "Bilateral");
+      };
+      return PWSuggest.buildPlan({
+        catalog: catalogData,
+        registry: protocolRegistry || [],
+        text: transcript,
+        analyze: HEPSafety.analyzeProtocolText,
+        safety: evalWith(transcript),
+        safetyFor: evalWith,
+        existingIds: currentProgram.map(item => item.baseId).concat((parsed.exercises || []).map(entry => entry.id)),
+        target: 8
+      });
+    }
+
+    // Used after Clinical Reasoning (Gemini): if it returned a thin program, fill it
+    // out to a full one from the same notes. Returns how many exercises were added.
+    function topUpProgramFromNotes(notesText, minimum) {
+      const target = 8;
+      if (!window.PWSuggest || currentProgram.length >= (minimum || 6)) return 0;
+      const text = String(notesText || "") + " program";
+      const plan = transcriptPlan(text, { exercises: [] });
+      if (!plan) return 0;
+      const skipped = [];
+      let added = 0;
+      plan.items.forEach(planItem => {
+        if (currentProgram.length >= target) return;
+        const side = plan.side && LIMB_CATEGORIES.has(planItem.category) ? plan.side : "Bilateral";
+        if (addToProgram(planItem.id, side, null, false, { skipped })) added += 1;
+      });
+      renderActiveProgram();
+      if (typeof saveCurrentProgramLocally === "function") saveCurrentProgramLocally();
+      return added;
+    }
+    window.topUpProgramFromNotes = topUpProgramFromNotes;
+
     function dictationPreviewModel(transcript) {
       const parsed = parseClinicalTranscript(transcript);
       const rows = parsed.exercises.map(entry => {
@@ -3415,7 +3467,7 @@
           freq: entry.custom ? (entry.freq || "") : (overrides.freq || "")
         };
       });
-      return { rows, directives: parsed.directives, unmatched: parsed.unmatched || [], unresolved: parsed.unresolved || [] };
+      return { rows, directives: parsed.directives, unmatched: parsed.unmatched || [], unresolved: parsed.unresolved || [], plan: transcriptPlan(transcript, parsed) };
     }
 
     function formatDictationRow(row) {
@@ -3438,6 +3490,17 @@
         return preset ? preset.label : "";
       }).filter(Boolean);
       const lines = model.rows.map(formatDictationRow).concat(model.unmatched || []);
+      if (model.plan) {
+        const plan = model.plan;
+        const head = plan.source === "protocol" ? `Full program from the ${plan.title} protocol` : `Full ${plan.title.toLowerCase()}`;
+        if (multiline) {
+          lines.push(`${head}${plan.side ? ` · ${plan.side}` : ""} (${plan.items.length} exercises):`);
+          plan.items.forEach(item => lines.push(`   ${item.name}`));
+          if (plan.protocol && plan.protocol.precautions) lines.push("Protocol precautions are added to the instructions.");
+        } else {
+          lines.push(`${head} (${plan.items.length})`);
+        }
+      }
       if (multiline && directiveNames.length) lines.push("Directives: " + directiveNames.join(", "));
       if (!lines.length) {
         if (directiveNames.length) return "Directives: " + directiveNames.join(", ");
@@ -3593,6 +3656,19 @@
         });
       });
       parsed.exercises.sort((a, b) => a.start - b.start);
+      const plan = transcriptPlan(transcript, parsed);
+      if (plan) {
+        const titleInput = document.getElementById("programTitleInput");
+        const notesInput = document.getElementById("patientNotesInput");
+        if (titleInput && !titleInput.value.trim()) titleInput.value = plan.title;
+        if (plan.protocol && notesInput && !notesInput.value.trim()) {
+          const entry = plan.protocol;
+          const phase = entry.phase ? `${entry.phase}. ` : "";
+          const criteria = entry.criteria ? `Criteria to progress: ${entry.criteria}. ` : "";
+          const precautions = entry.precautions ? `${criteria ? "Precautions: " : ""}${entry.precautions}` : "";
+          notesInput.value = `${phase}${criteria}${precautions}`.replace(/\s+/g, " ").trim();
+        }
+      }
       // Spoken restrictions ("no ankle pumps", "PROM only") become safety rules before anything is added.
       if (window.HEPSafety) {
         const rules = HEPSafety.parseRestrictions(String(transcript || ""), {});
@@ -3612,6 +3688,22 @@
       renderDirectiveChips();
       recomputeSafety();
       let addedCount = 0;
+      if (plan) {
+        plan.items.forEach(planItem => {
+          const side = plan.side && LIMB_CATEGORIES.has(planItem.category) ? plan.side : "Bilateral";
+          const item = addToProgram(planItem.id, side, null, false, { skipped });
+          if (!item) return;
+          addedCount += 1;
+          const dose = planItem.dose || {};
+          if (dose.sets != null) item.sets = dose.sets;
+          if (dose.reps != null) item.reps = dose.reps;
+          const hold = dose.hold_sec ?? dose.hold;
+          if (hold != null && hold !== "") item.hold = formatHold(hold);
+          const frequency = dose.frequency || dose.freq;
+          if (frequency) item.freq = frequency;
+          if (Object.keys(dose).length) item.dosePreset = "custom";
+        });
+      }
       parsed.exercises.forEach(entry => {
         if (entry.custom) {
           const customItem = gateCustomProgramItem({

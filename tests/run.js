@@ -236,6 +236,37 @@ test("Round Out: banded and weighted work is never treated as early phase", () =
     .forEach(ex => assert.ok(PWSuggest.exerciseLevel(ex) >= 2, ex.name));
 });
 
+test("Plan builder: 'TKA exercises for the right knee' builds a full protocol program", () => {
+  const text = "Okay I want to do some TKA exercises for the right knee";
+  const a = H.analyzeProtocolText(text);
+  const plan = PWSuggest.buildPlan({ catalog, registry, text, analyze: H.analyzeProtocolText,
+    safetyFor: t => { const b = H.analyzeProtocolText(t); return ex => H.evaluateExercise(ex, b.rules, { surgicalSide: b.side, surgicalJoint: b.surgery && b.surgery.joint }, "Bilateral"); },
+    safety: ex => H.evaluateExercise(ex, a.rules, {}, "Bilateral") });
+  assert.ok(plan, "no plan");
+  assert.strictEqual(plan.source, "protocol");
+  assert.match(plan.title, /TKA|Knee Arthroplasty/);
+  assert.strictEqual(plan.side, "Right");
+  assert.ok(plan.items.length >= 6, "only " + plan.items.length);
+  assert.ok(!plan.items.some(i => /knee circles/i.test(i.name)), "picked Knee Circles");
+});
+
+test("Plan builder: RCR top-up respects the protocol's No AROM precaution", () => {
+  const text = "rotator cuff repair right shoulder";
+  const safetyFor = t => { const b = H.analyzeProtocolText(t); return ex => H.evaluateExercise(ex, b.rules, { surgicalSide: b.side, surgicalJoint: b.surgery && b.surgery.joint }, "Bilateral"); };
+  const plan = PWSuggest.buildPlan({ catalog, registry, text, analyze: H.analyzeProtocolText, safetyFor, safety: safetyFor(text) });
+  assert.ok(plan && plan.protocol, "no protocol plan");
+  const check = safetyFor([text, plan.protocol.protocol_title, plan.protocol.phase, plan.protocol.precautions].join("\n"));
+  plan.items.forEach(i => assert.notStrictEqual(check(catalog.find(e => e.id === i.id)).status, "block", i.name));
+});
+
+test("Plan builder: region requests get 6+ balanced exercises, mostly Starter 50", () => {
+  const plan = PWSuggest.buildPlan({ catalog, registry, text: "low back pain program", analyze: H.analyzeProtocolText });
+  assert.ok(plan && plan.items.length >= 6);
+  const starters = plan.items.filter(i => catalog.find(e => e.id === i.id).starter).length;
+  assert.ok(starters >= plan.items.length / 2, "starters " + starters);
+  assert.strictEqual(PWSuggest.buildPlan({ catalog, registry, text: "Left quad sets and heel slides", analyze: H.analyzeProtocolText }), null);
+});
+
 let failed = 0;
 results.forEach(r => {
   console.log((r.ok ? "PASS " : "FAIL ") + r.name);
