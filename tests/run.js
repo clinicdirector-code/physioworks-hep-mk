@@ -192,6 +192,50 @@ test("Compact payload round-trips 20 exercises and stays QR-sized", () => {
   assert.ok(url.length < 1200, "URL length " + url.length);
 });
 
+// --- Round Out Program suggestions (scripts/program-suggest.js) --------------
+const PWSuggest = require("../scripts/program-suggest.js");
+const suggestFor = (text, programIds) => {
+  const a = H.analyzeProtocolText(text);
+  const ctx = { surgicalSide: a.side, surgicalJoint: a.surgery && a.surgery.joint };
+  const program = (programIds || []).map(id => ({ baseId: id, name: catalog.find(e => e.id === id).name }));
+  return PWSuggest.suggest({ catalog, program, text, safety: ex => H.evaluateExercise(ex, a.rules, ctx, "Bilateral") });
+};
+
+test("Round Out: knee program adds joint above and below, nothing duplicated or blocked", () => {
+  const r = suggestFor("Right TKA, Phase 1, weeks 0-2. WBAT. Ice and elevate.", ["knee-101", "knee-102"]);
+  assert.strictEqual(r.focus, "knee");
+  assert.strictEqual(r.level, 1);
+  assert.ok(r.suggestions.length >= 6, "only " + r.suggestions.length);
+  assert.ok(r.suggestions.some(s => s.group === "above" && s.category === "hip"), "no hip suggestion");
+  assert.ok(r.suggestions.some(s => s.group === "below" && s.category === "ankle"), "no ankle suggestion");
+  const ids = r.suggestions.map(s => s.id);
+  assert.strictEqual(new Set(ids).size, ids.length, "duplicate suggestion");
+  assert.ok(!ids.includes("knee-101") && !ids.includes("knee-102"), "suggested an exercise already in the program");
+  assert.ok(r.suggestions.every(s => s.verdict.status !== "block"), "suggested a blocked exercise");
+  assert.ok(r.suggestions.every(s => s.level <= 1), "phase 1 got a harder exercise");
+});
+
+test("Round Out: covers range of motion, flexibility, and strength for the focus area", () => {
+  const r = suggestFor("Knee pain, phase 2, strengthening.", []);
+  const kinds = new Set(r.suggestions.filter(s => s.group === "focus").map(s => s.kind));
+  ["mobility", "stretch", "strength"].forEach(k => assert.ok(kinds.has(k), "missing " + k));
+  assert.ok(r.suggestions.some(s => s.group === "whole"), "no trunk or balance at phase 2");
+});
+
+test("Round Out: RCR 'PROM only' never suggests blocked active shoulder work", () => {
+  const text = "Right rotator cuff repair, Phase 1. PROM only. No AROM. No active IR.";
+  const r = suggestFor(text, []);
+  assert.strictEqual(r.focus, "shoulder");
+  assert.strictEqual(r.level, 1);
+  r.suggestions.forEach(s => assert.notStrictEqual(s.verdict.status, "block", s.name));
+  assert.ok(r.blockedCount > 0, "expected the protocol to block some shoulder exercises");
+});
+
+test("Round Out: banded and weighted work is never treated as early phase", () => {
+  catalog.filter(ex => /\b(band|dumbbell|weighted|cable)\b/i.test(ex.name) && !ex.isometric)
+    .forEach(ex => assert.ok(PWSuggest.exerciseLevel(ex) >= 2, ex.name));
+});
+
 let failed = 0;
 results.forEach(r => {
   console.log((r.ok ? "PASS " : "FAIL ") + r.name);

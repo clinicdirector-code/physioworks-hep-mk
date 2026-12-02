@@ -237,6 +237,13 @@
         <span class="pw-eyebrow block" style="color: var(--pw-blue)">From Your Therapist</span>
         <p id="therapistNotes" class="text-sm text-pw-ink leading-relaxed">Perform within pain-free tolerance.</p>
       </div>
+      <div id="clinicCallCard" class="hidden flex items-center justify-between gap-3 rounded-xl border border-[#E4E8F1] px-4 py-3">
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-pw-ink">Questions about your exercises?</p>
+          <p class="text-xs text-pw-muted mt-0.5">Call the <span id="clinicCallName">clinic</span> at <span id="clinicCallNumber" class="font-semibold text-pw-ink tabular"></span></p>
+        </div>
+        <a id="clinicCallLink" href="#" class="btn-signal shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm"><svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3h2.6l1.3 3.4-1.7 1.1a9.5 9.5 0 0 0 5.8 5.8l1.1-1.7 3.4 1.3v2.6A1.5 1.5 0 0 1 15.5 17 12.5 12.5 0 0 1 3 4.5 1.5 1.5 0 0 1 4.5 3Z"/></svg> Call</a>
+      </div>
     </div>
 
     <!-- Clinical Directives Banner -->
@@ -613,7 +620,17 @@
       const wrap = document.getElementById("clinicFooterContact");
       if (!wrap) return;
       wrap.innerHTML = `<p class="font-semibold text-pw-ink">PhysioWorks Physical Therapy · ${escapeHtml(contact.name)}</p>` +
+        (contact.phone ? `<p><a class="pw-link" href="tel:${escapeHtml(contact.tel)}">${escapeHtml(contact.phone)}</a></p>` : "") +
         contact.lines.map(line => `<p>${escapeHtml(line)}</p>`).join("");
+      const call = document.getElementById("clinicCallCard");
+      if (call) {
+        call.classList.toggle("hidden", !contact.phone);
+        if (contact.phone) {
+          document.getElementById("clinicCallLink").href = `tel:${contact.tel}`;
+          document.getElementById("clinicCallNumber").textContent = contact.phone;
+          document.getElementById("clinicCallName").textContent = contact.name;
+        }
+      }
     }
 
     function renderProgram(program) {

@@ -297,3 +297,26 @@ body {
     box-shadow: 0 -8px 24px -18px rgba(11, 20, 51, 0.35);
   }
 }
+
+.pw-link { color: var(--pw-blue); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Checkbox used in suggestion lists */
+.pw-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border-radius: 6px;
+  border: 1.5px solid #A4ACC2;
+  background: #FFFFFF center / 12px 12px no-repeat;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.pw-check:checked {
+  background-color: var(--pw-blue);
+  border-color: var(--pw-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E");
+}
+.pw-check:focus-visible { outline: 2px solid var(--pw-blue); outline-offset: 2px; }
+.pw-suggest:has(.pw-check:checked) { border-color: var(--pw-blue-200); background: #FAFBFF; }

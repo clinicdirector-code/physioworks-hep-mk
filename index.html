@@ -20,6 +20,7 @@
   <script src="./clinics.js"></script>
   <script src="./assets/drawing-fit.js"></script>
   <script src="./scripts/figure-fit.js"></script>
+  <script src="./scripts/program-suggest.js"></script>
   <link rel="stylesheet" href="./styles/brand.css">
 
   <style>
@@ -298,6 +299,7 @@
         <img src="assets/brand/physioworks-logo.png" alt="PhysioWorks Physical Therapy" class="pw-print-logo">
         <p class="print-doc-title mt-3">Home Exercise Program</p>
         <p class="text-[10pt] font-semibold text-slate-700 mt-0.5" id="printClinicLocation">Silverdale Clinic</p>
+        <p class="text-[10pt] text-slate-700 mt-0.5" id="printClinicPhone"></p>
       </div>
       <div class="flex items-center gap-4">
         <div class="text-right">
@@ -333,18 +335,11 @@
                    class="w-full pl-9 pr-4 py-2.5 bg-white border border-[#CFD5E3] rounded-lg text-sm text-pw-ink focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 transition">
             <svg class="w-4 h-4 absolute left-3 top-3 text-slate-400 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
           </div>
-          <div class="shrink-0 inline-flex rounded-md">
-            <button type="button" id="dictatePlanBtn" onclick="toggleDictatePlan()" aria-pressed="false" title="Voice dictation is off until you confirm: Chrome sends the audio to Google. Say no patient names or DOBs."
-                    class="relative whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[13px] rounded-l-lg transition">
-              <span id="dictateLiveDot" class="hidden absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-600 ring-2 ring-white"></span>
-              <svg id="dictatePlanIcon" class="w-3.5 h-3.5 opacity-90" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
-              <span id="dictatePlanLabel">Dictate Plan</span>
-            </button>
-            <button type="button" onclick="openDictatePasteModal()" title="Paste an eval plan"
-                    class="whitespace-nowrap px-3 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[13px] rounded-r-lg border-l border-white/20 transition">
-              Paste
-            </button>
-          </div>
+          <button type="button" id="openPlanBtn" onclick="openDictatePasteModal()" title="Dictate or paste an eval plan, review it, then add it to the program"
+                  class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[13px] rounded-lg transition">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
+            <span>Dictate or Paste Plan</span>
+          </button>
           <button type="button" onclick="openCustomExerciseModal()" class="shrink-0 whitespace-nowrap px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-[13px] rounded-lg transition">
             Custom Exercise
           </button>
@@ -354,11 +349,6 @@
           </button>
         </div>
 
-        <div id="dictateTranscriptPill" class="hidden items-center gap-2 max-w-full rounded-full bg-slate-900 text-white px-3 py-1.5 text-xs shadow-sm" aria-live="polite">
-          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-red-500 animate-pulse"></span>
-          <span id="dictateTranscriptText" class="truncate"></span>
-        </div>
-        <p id="dictateParseBadge" class="hidden max-w-full truncate rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600" aria-live="polite"></p>
 
         <!-- Filter Chips: Full Clinic Body Map -->
         <div class="flex flex-wrap gap-1.5" id="filterPillsContainer">
@@ -396,7 +386,10 @@
               <span>Program</span>
               <span id="activeCountBadge" class="pw-count">0</span>
             </h2>
+            <div class="flex items-center gap-4">
+            <button type="button" onclick="openRoundOutModal()" class="btn-add inline-flex items-center gap-2 px-3.5 py-2 text-[13px]"><svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 2.5 6.5 10 10.5l7.5-4L10 2.5Z"/><path d="M2.5 10 10 14l7.5-4M2.5 13.5 10 17.5l7.5-4"/></svg> Round Out Program</button>
             <button onclick="generateFreshCode()" class="text-[13px] font-semibold text-blue-700 hover:text-blue-800 hover:underline underline-offset-2">Generate New Code</button>
+            </div>
           </div>
           <label class="block space-y-1">
             <span class="panel-label">Program Title</span>
@@ -439,7 +432,7 @@
           <div id="emptyProgramState" class="h-full min-h-[280px] flex flex-col items-center justify-center text-center p-8">
             <img src="assets/brand/physioworks-mark.png" alt="" aria-hidden="true" class="w-12 h-12 opacity-90 mb-4">
             <p class="text-sm font-semibold text-pw-ink">No exercises added yet</p>
-            <p class="text-xs text-pw-muted mt-1.5 max-w-[260px] leading-relaxed">Add movements from the library, dictate a plan, or load a protocol preset to start building.</p>
+            <p class="text-xs text-pw-muted mt-1.5 max-w-[280px] leading-relaxed">Add movements from the library, dictate a plan, or load a protocol preset. Then use Round Out Program to fill in the joint above and below.</p>
           </div>
         </div>
 
@@ -502,21 +495,43 @@
   <!-- ================= DICTATE / PASTE PLAN MODAL ================= -->
   <div id="dictatePasteModal" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="dictatePasteTitle">
     <div class="absolute inset-0 bg-slate-900/40" onclick="closeDictatePasteModal()"></div>
-    <form id="dictatePasteForm" onsubmit="submitDictatePaste(event)" class="relative bg-white w-full max-w-lg rounded-2xl border border-slate-200 shadow-xl p-5 space-y-4">
+    <form id="dictatePasteForm" onsubmit="submitDictatePaste(event)" class="relative bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-200 shadow-xl p-5 sm:p-6 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h2 id="dictatePasteTitle" class="text-base font-bold text-slate-900">Dictate or Paste Eval Plan</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Paste an eval blurb or type the plan. Exercise names, side, dosing, and precautions are picked up automatically.</p>
-          <p class="phi-warning mt-1">No patient names or DOBs.</p>
+          <h2 id="dictatePasteTitle" class="text-lg font-bold tracking-[-0.01em] text-pw-ink">Dictate or Paste the Plan</h2>
+          <p class="text-[13px] text-pw-muted mt-1 leading-relaxed">Talk, type, or paste. You can stop and start dictating as often as you like, and edit the text before anything is added. Exercise names, side, dosing, and precautions are picked up automatically.</p>
         </div>
         <button type="button" onclick="closeDictatePasteModal()" class="pw-icon-btn -mr-1 -mt-1" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
       </div>
-      <textarea id="dictatePasteInput" rows="6" required oninput="previewDictationDraft()" placeholder="Left quad set and right straight leg raise. Ice and elevate. Chin tuck stretch."
-                class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 focus:bg-white"></textarea>
-      <p id="dictateParsePreview" class="hidden rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600" aria-live="polite"></p>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" id="dictatePlanBtn" onclick="toggleDictatePlan()" aria-pressed="false"
+                class="relative inline-flex items-center gap-2 px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[13px] rounded-full transition">
+          <span id="dictateLiveDot" class="hidden h-2.5 w-2.5 rounded-full bg-white animate-pulse"></span>
+          <span id="dictatePlanIcon"><svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg></span>
+          <span id="dictatePlanLabel">Start dictating</span>
+        </button>
+        <p id="dictateMicStatus" class="text-[12.5px] text-pw-muted" aria-live="polite">Mic is off.</p>
+        <button type="button" onclick="clearDictateDraft()" class="ml-auto text-[13px] font-semibold text-pw-muted hover:text-pw-ink">Clear text</button>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="dictatePasteInput" class="panel-label block">Plan text</label>
+        <textarea id="dictatePasteInput" rows="7" oninput="previewDictationDraft()" placeholder="e.g. Left quad sets and right straight leg raise, 3 sets of 10. Heel slides. Ice and elevate."
+                  class="pw-field w-full px-3.5 py-3 text-[14px] leading-relaxed"></textarea>
+        <p id="dictateLiveText" class="hidden text-[13px] italic text-blue-700" aria-live="polite"></p>
+        <p class="phi-warning">No patient names or DOBs. With the mic on, Chrome sends the audio to Google.</p>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="panel-label">What will be added</p>
+        <p id="dictateParsePreview" class="hidden rounded-xl border border-[#E4E8F1] bg-[#F7F9FC] px-3.5 py-2.5 text-[13px] leading-relaxed text-pw-ink-2" aria-live="polite"></p>
+        <p id="dictateParseEmpty" class="text-[13px] text-pw-muted">Nothing yet. Exercises and directives you mention will show here.</p>
+      </div>
+
       <div class="flex justify-end gap-2 pt-1">
-        <button type="button" onclick="closeDictatePasteModal()" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900">Cancel</button>
-        <button type="submit" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg transition shadow-sm">Parse Routine</button>
+        <button type="button" onclick="closeDictatePasteModal()" class="btn-alpine px-4 py-2.5 text-[13px]">Cancel</button>
+        <button type="submit" id="dictateSubmitBtn" class="btn-metal px-5 py-2.5 text-[13px]">Add to Program</button>
       </div>
     </form>
   </div>
@@ -606,6 +621,39 @@
         <div class="flex justify-end pt-1">
           <button type="button" id="applyProtocolBtn" onclick="applySurgeonProtocolToRoutine()" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs rounded-lg shadow-sm transition">Apply to Routine</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ROUND OUT PROGRAM MODAL ================= -->
+  <div id="roundOutModal" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="roundOutTitle">
+    <div class="absolute inset-0 bg-slate-900/40" onclick="closeRoundOutModal()"></div>
+    <div class="relative bg-white w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl border border-slate-200 shadow-xl">
+      <div class="p-5 sm:p-6 pb-4 border-b border-[#E4E8F1] space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 id="roundOutTitle" class="text-lg font-bold tracking-[-0.01em] text-pw-ink">Round Out the Program</h2>
+            <p class="hidden sm:block text-[13px] text-pw-muted mt-1 leading-relaxed max-w-[560px]">Draft suggestions from the library for the focus area and the joints above and below, matched to the phase. Protocol restrictions are applied. Review each one; nothing is added until you choose.</p>
+          </div>
+          <button type="button" onclick="closeRoundOutModal()" class="pw-icon-btn -mr-1 -mt-1" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+        </div>
+        <div class="flex flex-wrap items-end gap-4">
+          <label class="block space-y-1">
+            <span class="panel-label block">Focus area</span>
+            <select id="roundOutFocus" onchange="renderRoundOut()" class="pw-field px-3 py-2 text-[13px] font-semibold min-w-[180px]"></select>
+          </label>
+          <div class="space-y-1">
+            <span class="panel-label block">Level</span>
+            <div id="roundOutLevel" class="inline-flex rounded-lg border border-[#CFD5E3] p-0.5 bg-[#F5F7FB]" role="group" aria-label="Exercise level"></div>
+          </div>
+          <p id="roundOutDetected" class="hidden sm:block text-[12.5px] text-pw-muted pb-2"></p>
+        </div>
+      </div>
+      <div id="roundOutList" class="flex-1 overflow-y-auto p-5 sm:p-6 pt-4 space-y-5"></div>
+      <div class="p-4 sm:px-6 border-t border-[#E4E8F1] bg-[#F7F9FC] rounded-b-2xl flex flex-wrap items-center gap-3">
+        <p id="roundOutNote" class="text-[12.5px] text-pw-muted mr-auto"></p>
+        <button type="button" onclick="closeRoundOutModal()" class="btn-alpine px-4 py-2.5 text-[13px]">Cancel</button>
+        <button type="button" id="roundOutAddBtn" onclick="applyRoundOut()" class="btn-metal px-5 py-2.5 text-[13px] disabled:opacity-50">Add selected</button>
       </div>
     </div>
   </div>
@@ -757,6 +805,7 @@
         if (event.key === "Escape") {
           closeCustomExerciseModal();
           closeDictatePasteModal();
+          closeRoundOutModal();
           closeSaveTemplateModal();
           closeProtocolIngestModal();
         }
@@ -1409,12 +1458,17 @@
         analysis.side && analysis.side !== "Unknown" ? analysis.side : (analysis.surgery ? "side not stated" : ""),
         analysis.phase ? analysis.phase.label : ""
       ].filter(Boolean).join(" \u00b7 ");
-      panel.className = "rounded-lg border px-3 py-2 text-[11px] space-y-1 " + (rules.some(r => r.severity === "block") ? "safety-block" : "safety-warn");
+      const hasBlock = rules.some(r => r.severity === "block");
+      let blockedCount = 0;
+      try { blockedCount = catalogData.filter(ex => evaluateSafety(ex, "Bilateral").status === "block").length; } catch (e) { blockedCount = 0; }
+      panel.className = "rounded-lg border px-3.5 py-3 text-[12.5px] leading-relaxed space-y-1.5 " + (hasBlock ? "safety-block" : "safety-warn");
       panel.innerHTML = `
-        <p class="font-bold uppercase tracking-wide text-[10px] text-slate-700">Active safety rules${header ? ": " + escapeHtml(header) : ""}</p>
-        ${analysis.warnings.map(w => `<p class="font-semibold text-amber-800">\u26a0\ufe0f ${escapeHtml(w)}</p>`).join("")}
-        ${sources.length ? `<ul class="list-disc list-inside text-slate-700">${sources.map(src => `<li>${escapeHtml(src)}</li>`).join("")}</ul>` : ""}
-        <p class="text-slate-500">Blocked exercises need a clinician override note before they can be added, printed, or shared.</p>
+        <p class="panel-label" style="color:${hasBlock ? "#991B1B" : "#92400E"}">Protocol safety check${header ? ": " + escapeHtml(header) : ""}</p>
+        ${analysis.warnings.map(w => `<p class="font-semibold text-amber-800"><span class="pw-tag pw-tag-warn">Check</span>${escapeHtml(w)}</p>`).join("")}
+        ${sources.length ? `<p class="text-slate-700">Restrictions found in the protocol and your notes:</p><ul class="list-disc pl-5 text-slate-800 space-y-0.5">${sources.map(src => `<li>${escapeHtml(src)}</li>`).join("")}</ul>` : ""}
+        <p class="text-slate-600">${hasBlock
+          ? `${blockedCount ? `${blockedCount} library exercise${blockedCount === 1 ? " conflicts" : "s conflict"} with these and ${blockedCount === 1 ? "is" : "are"} marked <strong>Blocked</strong>. ` : "Exercises that conflict are marked <strong>Blocked</strong>. "}They are left out automatically. To include one anyway, click <strong>Override</strong> on it and type your clinical reason; the reason is listed in the EMR note.`
+          : "Exercises that need care are marked <strong>Caution</strong>. They can still be added."}</p>
       `;
     }
 
@@ -2293,6 +2347,8 @@
 
       const clinic = document.getElementById("clinicSelect").value;
       document.getElementById("printClinicLocation").textContent = `PhysioWorks Physical Therapy · ${clinic} Clinic`;
+      const printContact = typeof pwClinicContact === "function" ? pwClinicContact(clinic) : { phone: "" };
+      document.getElementById("printClinicPhone").textContent = printContact.phone ? `Questions? Call ${printContact.phone}` : "";
       document.getElementById("printCodeDisplay").textContent = currentAccessCode;
       
       const notes = document.getElementById("patientNotesInput").value || "Perform daily within comfortable tolerance.";
@@ -2351,7 +2407,7 @@
           <img src="assets/brand/physioworks-mark.png" alt="" style="height:0.32in;width:auto">
           <span><strong>PhysioWorks Physical Therapy</strong> · ${escapeHtml(contact.name)}</span>
         </div>
-        <div class="text-right">${contact.lines.map(line => escapeHtml(line)).join(" · ")}</div>
+        <div class="text-right">${[contact.phone ? `Questions? Call ${escapeHtml(contact.phone)}` : ""].concat(contact.lines.map(line => escapeHtml(line))).filter(Boolean).join(" · ")}</div>
       `;
       printSheet.appendChild(footer);
 
@@ -2477,8 +2533,22 @@
     let dictateLiveTranscript = "";
     let dictateSessionOpen = false;
 
+    // Speech engines often spell out numbers ("three sets of ten"). Turn them into digits.
+    const SPOKEN_NUMBERS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+      eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19,
+      twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, ninety: 90 };
+    function spokenNumbersToDigits(text) {
+      return String(text || "")
+        .replace(/\b(twenty|thirty|forty|fifty)[\s-](one|two|three|four|five|six|seven|eight|nine)\b/gi,
+          (m, tens, ones) => String(SPOKEN_NUMBERS[tens.toLowerCase()] + SPOKEN_NUMBERS[ones.toLowerCase()]))
+        .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|ninety)\b(?=\s*(x|times|sets?|reps?|repetitions?|seconds?|secs?|minutes?|mins?|of\b|each|per|a day|daily|\/|$|[.,;]))/gi,
+          m => String(SPOKEN_NUMBERS[m.toLowerCase()]))
+        .replace(/\b(sets?|reps?|times|x|of|hold(?: for)?|for)\s+(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|ninety)\b/gi,
+          (m, lead, n) => lead + " " + SPOKEN_NUMBERS[n.toLowerCase()]);
+    }
+
     function normalizeSpeech(text) {
-      let value = String(text || "")
+      let value = spokenNumbersToDigits(String(text || ""))
         .toLowerCase()
         .replace(/[’']/g, "")
         .replace(/[×✕]/g, "x")
@@ -3354,19 +3424,28 @@
     }
 
     function formatDictationRow(row) {
-      const sets = row.sets == null ? "—" : String(row.sets);
-      const reps = row.reps == null ? "—" : String(row.reps);
-      const hold = row.hold || "—";
-      const side = row.side || "—";
-      const freq = row.freq ? " · " + row.freq : "";
-      const guess = row.guess ? "≈ " + row.name + " · " : "";
-      return guess + row.id + " · sets " + sets + " · reps " + reps + " · hold " + hold + " · " + side + freq;
+      const ex = catalogData.find(e => e.id === row.id);
+      const name = (ex && ex.name) || row.name || row.id;
+      const parts = [row.guess ? `${name} (closest match)` : name];
+      if (row.side) parts.push(row.side);
+      if (row.sets != null && row.reps != null) parts.push(`${row.sets} × ${row.reps}`);
+      else if (row.sets != null) parts.push(`${row.sets} sets`);
+      else if (row.reps != null) parts.push(`${row.reps} reps`);
+      else parts.push("default dose");
+      if (row.hold) parts.push(`hold ${row.hold}`);
+      if (row.freq) parts.push(row.freq);
+      return parts.join(" · ");
     }
 
     function formatDictationBadge(model, multiline) {
+      const directiveNames = (model.directives || []).map(id => {
+        const preset = clinicalDirectivePresets.find(item => item.id === id);
+        return preset ? preset.label : "";
+      }).filter(Boolean);
       const lines = model.rows.map(formatDictationRow).concat(model.unmatched || []);
+      if (multiline && directiveNames.length) lines.push("Directives: " + directiveNames.join(", "));
       if (!lines.length) {
-        if (model.directives && model.directives.length) return "Directives only";
+        if (directiveNames.length) return "Directives: " + directiveNames.join(", ");
         return "";
       }
       return lines.join(multiline ? "\n" : "  |  ");
@@ -3389,7 +3468,11 @@
 
     function previewDictationDraft() {
       const input = document.getElementById("dictatePasteInput");
-      renderDictationPreview(input ? input.value : "", "dictateParsePreview", true);
+      const text = input ? input.value : "";
+      renderDictationPreview(text, "dictateParsePreview", true);
+      const empty = document.getElementById("dictateParseEmpty");
+      const preview = document.getElementById("dictateParsePreview");
+      if (empty) empty.classList.toggle("hidden", !!(preview && !preview.classList.contains("hidden")));
     }
 
     function dictationTest(text) {
@@ -3512,6 +3595,8 @@
       const button = document.getElementById("dictatePlanBtn");
       const label = document.getElementById("dictatePlanLabel");
       const dot = document.getElementById("dictateLiveDot");
+      const icon = document.getElementById("dictatePlanIcon");
+      const status = document.getElementById("dictateMicStatus");
       if (!button || !label || !dot) return;
       button.setAttribute("aria-pressed", active ? "true" : "false");
       button.classList.toggle("dictate-live", active);
@@ -3520,54 +3605,55 @@
       button.classList.toggle("bg-blue-700", !active);
       button.classList.toggle("hover:bg-blue-800", !active);
       dot.classList.toggle("hidden", !active);
-      label.textContent = active ? "Stop" : "Dictate Plan";
-      if (!active) {
-        const pill = document.getElementById("dictateTranscriptPill");
-        if (pill) pill.classList.add("hidden");
-        const badge = document.getElementById("dictateParseBadge");
-        if (badge) {
-          badge.textContent = "";
-          badge.classList.add("hidden");
-        }
-      }
+      if (icon) icon.classList.toggle("hidden", active);
+      const hasText = !!(document.getElementById("dictatePasteInput") || {}).value;
+      label.textContent = active ? "Stop" : (hasText ? "Dictate more" : "Start dictating");
+      if (status) status.textContent = active ? "Listening. Click Stop when you finish a thought." : "Mic is off.";
+      if (!active) showDictateLiveText("");
     }
 
-    function showDictateTranscript(text) {
-      const pill = document.getElementById("dictateTranscriptPill");
-      const node = document.getElementById("dictateTranscriptText");
-      if (!pill || !node) return;
+    function showDictateLiveText(text) {
+      const node = document.getElementById("dictateLiveText");
+      if (!node) return;
       const spoken = String(text || "").trim();
-      if (!spoken) {
-        pill.classList.add("hidden");
-        pill.classList.remove("flex");
-        node.textContent = "";
-        return;
-      }
       node.textContent = spoken;
-      pill.classList.remove("hidden");
-      pill.classList.add("flex");
-      renderDictationPreview(spoken, "dictateParseBadge", false);
+      node.classList.toggle("hidden", !spoken);
+    }
+
+    // Adds a finished stretch of speech to the end of the editable plan text.
+    function appendDictatedText(text) {
+      const input = document.getElementById("dictatePasteInput");
+      const piece = String(text || "").trim();
+      if (!input || !piece) return;
+      const current = input.value.replace(/\s+$/, "");
+      const joiner = !current ? "" : /[.!?]$/.test(current) ? " " : ". ";
+      input.value = current + joiner + piece.charAt(0).toUpperCase() + piece.slice(1);
+      input.scrollTop = input.scrollHeight;
+      previewDictationDraft();
+    }
+
+    function clearDictateDraft() {
+      const input = document.getElementById("dictatePasteInput");
+      if (input) { input.value = ""; input.focus(); }
+      previewDictationDraft();
+      setDictateListening(dictateListening);
     }
 
     function finishDictateSession() {
       if (!dictateSessionOpen && !dictateListening) return;
       dictateSessionOpen = false;
-      const spoken = dictateLiveTranscript.trim();
+      const pending = dictateLiveTranscript.trim();
       dictateLiveTranscript = "";
+      if (pending) appendDictatedText(pending);
       setDictateListening(false);
-      if (spoken) applyClinicalTranscript(spoken);
     }
 
     function startDictatePlan() {
       const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!Ctor) {
-        openDictatePasteModal();
-        return;
-      }
+      if (!Ctor) return;
       try {
         dictateRecognition = new Ctor();
       } catch (err) {
-        openDictatePasteModal();
         return;
       }
       dictateLiveTranscript = "";
@@ -3576,33 +3662,31 @@
       dictateRecognition.interimResults = true;
       dictateRecognition.lang = "en-US";
       dictateRecognition.onresult = (event) => {
-        let finalText = "";
         let interim = "";
-        for (let i = 0; i < event.results.length; i++) {
+        for (let i = event.resultIndex; i < event.results.length; i++) {
           const piece = event.results[i][0].transcript;
-          if (event.results[i].isFinal) finalText += piece + " ";
+          if (event.results[i].isFinal) appendDictatedText(piece);
           else interim += piece;
         }
-        dictateLiveTranscript = (finalText + interim).trim();
-        showDictateTranscript(dictateLiveTranscript);
+        dictateLiveTranscript = interim.trim();
+        showDictateLiveText(dictateLiveTranscript ? dictateLiveTranscript + "…" : "");
       };
       dictateRecognition.onerror = (event) => {
         const blocked = event.error === "not-allowed" || event.error === "service-not-allowed" || event.error === "audio-capture";
         dictateSessionOpen = false;
         dictateLiveTranscript = "";
         setDictateListening(false);
-        if (blocked) openDictatePasteModal();
+        const status = document.getElementById("dictateMicStatus");
+        if (status && blocked) status.textContent = "The browser blocked the mic. You can still type or paste.";
       };
       dictateRecognition.onend = () => finishDictateSession();
       setDictateListening(true);
-      showDictateTranscript("Listening…");
       try {
         dictateRecognition.start();
       } catch (err) {
         dictateSessionOpen = false;
         dictateLiveTranscript = "";
         setDictateListening(false);
-        openDictatePasteModal();
       }
     }
 
@@ -3614,9 +3698,13 @@
       finishDictateSession();
     }
 
+    // Mic button inside the plan box. The box opens first so the clinician always
+    // sees and can edit the text before anything is added to the program.
     function toggleDictatePlan() {
+      showDictateModal();
       if (!speechRecognitionSupported()) {
-        openDictatePasteModal();
+        const status = document.getElementById("dictateMicStatus");
+        if (status) status.textContent = "Dictation needs Chrome or Edge. You can type or paste instead.";
         return;
       }
       if (dictateListening) {
@@ -3628,10 +3716,11 @@
           "Voice dictation is off by default.\n\n" +
           "Chrome's speech recognition sends the audio to Google's servers. " +
           "Do not say patient names, dates of birth, or any other identifying details.\n\n" +
-          "Turn on voice dictation for this session? (Cancel opens the type/paste box instead.)"
+          "Turn on voice dictation for this session? (Cancel keeps the type/paste box open.)"
         );
         if (!ok) {
-          openDictatePasteModal();
+          const input = document.getElementById("dictatePasteInput");
+          if (input) input.focus();
           return;
         }
         dictationConsent = true;
@@ -3639,23 +3728,35 @@
       startDictatePlan();
     }
 
-    function openDictatePasteModal() {
+    function stopDictationNow() {
       if (dictateListening || dictateSessionOpen) {
         dictateSessionOpen = false;
         dictateLiveTranscript = "";
-        setDictateListening(false);
         if (dictateRecognition) {
-          try { dictateRecognition.abort(); } catch (err) { /* paste fallback stays available */ }
+          try { dictateRecognition.abort(); } catch (err) { /* already stopped */ }
         }
+        setDictateListening(false);
       }
+    }
+
+    function showDictateModal() {
       const modal = document.getElementById("dictatePasteModal");
       if (!modal) return;
-      modal.classList.remove("hidden");
+      if (modal.classList.contains("hidden")) {
+        modal.classList.remove("hidden");
+        setDictateListening(dictateListening);
+        previewDictationDraft();
+      }
+    }
+
+    function openDictatePasteModal() {
+      showDictateModal();
       const input = document.getElementById("dictatePasteInput");
       if (input) input.focus();
     }
 
     function closeDictatePasteModal() {
+      stopDictationNow();
       const modal = document.getElementById("dictatePasteModal");
       if (modal) modal.classList.add("hidden");
     }
@@ -3665,10 +3766,148 @@
       const input = document.getElementById("dictatePasteInput");
       const text = input ? input.value.trim() : "";
       if (!text) return;
+      stopDictationNow();
       applyClinicalTranscript(text);
       if (input) input.value = "";
       previewDictationDraft();
       closeDictatePasteModal();
+    }
+
+    // --- Round Out Program (scripts/program-suggest.js) ---
+    // Draft suggestions only. Blocked exercises are never offered, and picked items
+    // go through addToProgram, which runs the safety gate again.
+    const roundOutState = { focus: "", level: 0, extraText: "", result: null, picked: new Set() };
+    const ROUND_OUT_GROUPS = [
+      ["focus", "Focus area"],
+      ["above", "Joint above"],
+      ["below", "Joint below"],
+      ["whole", "Whole body"]
+    ];
+    const LIMB_REGIONS = new Set(["knee", "hip", "ankle", "shoulder", "elbow_wrist", "hand", "balance"]);
+
+    function roundOutContextText() {
+      const title = (document.getElementById("programTitleInput") || {}).value || "";
+      return [title, safetySourceText(), roundOutState.extraText].filter(Boolean).join("\n");
+    }
+
+    function openRoundOutModal(extraText) {
+      if (!window.PWSuggest) return;
+      roundOutState.extraText = typeof extraText === "string" ? extraText : "";
+      roundOutState.focus = "";
+      roundOutState.level = 0;
+      document.getElementById("roundOutModal").classList.remove("hidden");
+      renderRoundOut(true);
+    }
+
+    function closeRoundOutModal() {
+      const modal = document.getElementById("roundOutModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function setRoundOutLevel(level) {
+      roundOutState.level = level;
+      renderRoundOut();
+    }
+
+    function toggleRoundOutPick(id, checked) {
+      if (checked) roundOutState.picked.add(id);
+      else roundOutState.picked.delete(id);
+      updateRoundOutButton();
+    }
+
+    function updateRoundOutButton() {
+      const btn = document.getElementById("roundOutAddBtn");
+      if (!btn) return;
+      const n = roundOutState.picked.size;
+      btn.textContent = n ? `Add ${n} exercise${n === 1 ? "" : "s"}` : "Add selected";
+      btn.disabled = !n;
+    }
+
+    function renderRoundOut(initial) {
+      const focusSelect = document.getElementById("roundOutFocus");
+      if (!initial && focusSelect) roundOutState.focus = focusSelect.value;
+      const text = roundOutContextText();
+      const result = PWSuggest.suggest({
+        catalog: catalogData,
+        program: currentProgram,
+        text,
+        focus: roundOutState.focus || undefined,
+        level: roundOutState.level || undefined,
+        safety: ex => evaluateSafety(ex, "Bilateral")
+      });
+      roundOutState.result = result;
+      roundOutState.focus = result.focus;
+      roundOutState.level = result.level;
+      roundOutState.picked = new Set(result.suggestions.filter(item => !item.caution).map(item => item.id));
+
+      const regions = Object.keys(PWSuggest.CHAIN);
+      const ordered = result.regions.filter(r => regions.includes(r)).concat(regions.filter(r => !result.regions.includes(r)));
+      focusSelect.innerHTML = (result.focus ? "" : `<option value="">Choose a focus area</option>`) +
+        ordered.map(r => `<option value="${r}" ${r === result.focus ? "selected" : ""}>${escapeHtml(PWSuggest.regionLabel(r).replace(/^./, c => c.toUpperCase()))}</option>`).join("");
+
+      const levelWrap = document.getElementById("roundOutLevel");
+      levelWrap.innerHTML = [1, 2, 3].map(l => `<button type="button" onclick="setRoundOutLevel(${l})" aria-pressed="${l === result.level}" class="px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition ${l === result.level ? "bg-white text-blue-700 shadow-sm" : "text-pw-muted hover:text-pw-ink"}">${PWSuggest.LEVEL_NAMES[l]}</button>`).join("");
+
+      const detected = document.getElementById("roundOutDetected");
+      const autoLevel = PWSuggest.detectLevel(text);
+      detected.textContent = result.focus
+        ? (autoLevel ? `Level set from the phase in your notes or protocol.` : `No phase found in your notes, so the level is estimated.`)
+        : "";
+
+      const list = document.getElementById("roundOutList");
+      if (!result.focus) {
+        list.innerHTML = `<div class="pw-empty"><p class="text-sm font-semibold text-pw-ink">Pick a focus area to see suggestions</p><p class="mt-1 text-xs text-pw-muted">Add an exercise, load a protocol, or mention the body area in your notes and it is chosen for you.</p></div>`;
+      } else if (!result.suggestions.length) {
+        list.innerHTML = `<div class="pw-empty"><p class="text-sm font-semibold text-pw-ink">No new suggestions at this level</p><p class="mt-1 text-xs text-pw-muted">Everything that fits is already in the program or blocked by the protocol. Try another level.</p></div>`;
+      } else {
+        list.innerHTML = ROUND_OUT_GROUPS.map(([key, label]) => {
+          const items = result.suggestions.filter(item => item.group === key);
+          if (!items.length) return "";
+          return `
+            <section>
+              <p class="panel-label mb-2">${label}</p>
+              <div class="space-y-2">
+                ${items.map(item => {
+                  const ex = catalogData.find(e => e.id === item.id) || item;
+                  const checked = roundOutState.picked.has(item.id);
+                  return `
+                    <label class="pw-suggest flex items-center gap-3.5 p-2.5 pr-3.5 rounded-xl border border-[#E4E8F1] hover:border-blue-200 cursor-pointer">
+                      <input type="checkbox" class="pw-check" ${checked ? "checked" : ""} onchange="toggleRoundOutPick('${item.id}', this.checked)" aria-label="Add ${escapeHtml(item.name)}">
+                      ${exerciseFigureTags(ex, "w-[76px] h-[57px] flex-shrink-0 rounded-lg")}
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-[14.5px] font-semibold text-pw-ink leading-snug">${escapeHtml(item.name)}</span>
+                        <span class="block text-[12.5px] text-pw-muted mt-0.5">${escapeHtml(item.why)}</span>
+                      </span>
+                      ${item.caution ? `<span class="pw-tag pw-tag-warn" title="${escapeHtml(uniqueReasons(item.verdict, "warn").map(reasonText).join(" "))}">Caution</span>` : ""}
+                      <span class="pw-tag pw-tag-info shrink-0" style="margin:0">${PWSuggest.LEVEL_NAMES[item.level]}</span>
+                    </label>`;
+                }).join("")}
+              </div>
+            </section>`;
+        }).join("");
+      }
+      const note = document.getElementById("roundOutNote");
+      note.textContent = result.blockedCount
+        ? `${result.blockedCount} exercise${result.blockedCount === 1 ? " was" : "s were"} left out because the protocol restrictions block them.`
+        : (result.suggestions.some(item => item.caution) ? "Exercises marked Caution start unchecked." : "");
+      updateRoundOutButton();
+    }
+
+    function applyRoundOut() {
+      const result = roundOutState.result;
+      if (!result) return;
+      const analysis = safetyState.analysis;
+      const opSide = analysis && (analysis.side === "Left" || analysis.side === "Right") ? analysis.side : "Bilateral";
+      const skipped = [];
+      let added = 0;
+      result.suggestions.filter(item => roundOutState.picked.has(item.id)).forEach(item => {
+        const side = LIMB_REGIONS.has(item.category) ? opSide : "Bilateral";
+        if (addToProgram(item.id, side, null, false, { skipped })) added++;
+      });
+      renderActiveProgram();
+      if (typeof saveCurrentProgramLocally === "function") saveCurrentProgramLocally();
+      closeRoundOutModal();
+      showPrescribeToast(`Added ${added} exercise${added === 1 ? "" : "s"} to round out the program.` + skippedSummary(skipped));
     }
 
     let protocolIngestTab = "paste";

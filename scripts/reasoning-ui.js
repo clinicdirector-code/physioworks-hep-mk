@@ -324,6 +324,11 @@
         var msg = "Added " + addedCount + " exercises." + (holdCount ? " (" + holdCount + " Clinical Hold flagged)" : " Safety checks applied.");
         setStatus(msg, holdCount ? "error" : "success");
         setBusy(false);
+        // Offer the joint above and below, flexibility, and range of motion the
+        // model left out. The clinician picks; nothing is added automatically.
+        if (addedCount && typeof root.openRoundOutModal === "function") {
+          setTimeout(function () { root.openRoundOutModal(payloadText); }, 250);
+        }
       })
       .catch(function (err) {
         console.error("Reasoning Engine Fetch Error:", err);

@@ -1,5 +1,5 @@
 # AI handoff clipboard — PhysioWorks HEP Engine
-- **Last Updated:** 2026-12-01 PST
+- **Last Updated:** 2026-12-02 PST
 - **Unified Path:** `/Users/karllange/Projects/physioworks-hep`
 - **Active Branch:** `cursor/rcr-conflicts-and-catalog-review` (ready for Karl's review & merge into `main`; `main` publishes GitHub Pages and requires Karl's 1-tap approval since `scripts/`, `index.html`, and `patient.html` changed)
 - **Working Tree:** Modified on `cursor/rcr-conflicts-and-catalog-review` (uncommitted stale-ID cleanup, EMR UI polish, and handoff update on top of `c6a3433`)
@@ -16,6 +16,16 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 - **Feature Branch (`cursor/rcr-conflicts-and-catalog-review`):** Validated **289-exercise illustrated database** (`exercises.json`, **0 missing illustrations**, **0 blocked** protocol conflicts across 89 phases), clinical safety & contraindication engine (`hep-safety.js`, **14/14** tests passing in `tests/run.js`), cleaned `docs/asset_gaps.md` / `scripts/batch_asset_prompts.py` / `docs/asset_batches/`, and EMR-grade clinical UI polish in `index.html` and `patient.html`. Waits for Karl's 1-tap approval/merge to `main` (touches `scripts/`, `index.html`, `patient.html`).
 
 ## Completed Today
+
+### 2026-12-02
+
+- **Feedback round on the fork's GitHub Pages build (`claude/upbeat-planck-k7ogpo`, fork `clinicdirector-code/physioworks-hep-mk` only; no PR).**
+  - Clinic phones in `clinics.js`: Silverdale (360) 516-1210, Kent (253) 850-9780. Patient view shows a "Questions about your exercises?" card with a tap-to-call button and the number in the footer; the handout prints "Questions? Call ..." in the header and footer. Follows the selected clinic.
+  - Safety panel reworded: lists the restrictions found, says how many library exercises are blocked, and explains Override plainly. Engine logic unchanged.
+  - Dictate and Paste merged into one "Dictate or Paste Plan" box. The mic starts and stops as often as needed; each finished phrase is appended to editable text; a live preview lists exercise names, side, dose, and directives; nothing is added until "Add to Program". The consent prompt before first mic use is kept. Spoken numbers ("three sets of ten") are converted to digits before parsing.
+  - New "Round Out Program" (`scripts/program-suggest.js`, button in the Program header). Suggests from the catalog: range of motion, flexibility, and strength for the focus area, the joint above and below, and trunk and balance at higher levels. Level (Gentle, Building, Advanced) comes from the phase in notes or protocol and can be changed. Every suggestion runs through `evaluateSafety`; blocked exercises are never offered and the count is shown. The clinician checks what to add. Opens automatically after Clinical Reasoning (Gemini) adds exercises. 4 new engine tests.
+  - Tests: `node tests/run.js` 18/18; browser suite 13/13 (QR library served locally); simulated-mic dictation test passes; axe 0 violations on builder, plan box, Round Out, patient views.
+  - **Open (safety engine, Karl's call):** the TKA Phase 1 precaution "Avoid putting pillows or towel rolls under knee" does not block `knee-101` Quad Set with Towel Roll in `hep-safety.js`. Not changed here because contraindication logic needs Karl's 1-tap.
 
 ### 2026-12-01
 
@@ -79,8 +89,9 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Pending Tasks
 
+- **Safety engine gap (Karl):** TKA "avoid towel rolls under knee" does not block Quad Set with Towel Roll (`hep-safety.js`).
 - **Karl's 1-tap review of the brand pass (`claude/upbeat-planck-k7ogpo`):** touches `index.html`, `patient.html`, `scripts/reasoning-ui.js`, and new CSS. Not merged and no PR yet.
-- **Clinic contact details:** fill in address, phone, and hours in `clinics.js` (public business info only).
+- **Clinic contact details:** phones are in `clinics.js`; addresses and hours are still empty.
 - **Karl's 1-tap review & merge (`cursor/rcr-conflicts-and-catalog-review` -> `main`):** Required per `AGENTS.md` because `scripts/`, `index.html`, and `patient.html` changed (`main` publishes GitHub Pages).
 - **Unreferenced `assets/` cleanup decision:** 214 unreferenced files (6.55 MB) identified in `assets/` — awaiting Karl's approval to archive or remove.
 - **Catalog expansion:** 289 active illustrated exercises; goal is 400+ (thin regions: thoracic, hand, balance, elbow/wrist, cervical).
