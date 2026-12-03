@@ -1,5 +1,5 @@
 # AI handoff clipboard — PhysioWorks HEP Engine
-- **Last Updated:** 2026-12-02 PST
+- **Last Updated:** 2026-12-03 PST
 - **Unified Path:** `/Users/karllange/Projects/physioworks-hep`
 - **Active Branch:** `cursor/rcr-conflicts-and-catalog-review` (ready for Karl's review & merge into `main`; `main` publishes GitHub Pages and requires Karl's 1-tap approval since `scripts/`, `index.html`, and `patient.html` changed)
 - **Working Tree:** Modified on `cursor/rcr-conflicts-and-catalog-review` (uncommitted stale-ID cleanup, EMR UI polish, and handoff update on top of `c6a3433`)
@@ -17,6 +17,10 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Completed Today
 
+### 2026-12-03
+
+- **TKA towel-roll precaution reworded (`protocols.json`, fork branch).** Clinic clarification: a towel roll under the knee is fine during quad sets; the precaution is not to sleep or rest with a pillow or towel roll under the knee. `tka-phase-1` and `tka-phase-2` now read "Do not sleep or rest with a pillow or towel roll under the knee; keep the knee straight at rest to promote extension. A towel roll under the knee during quad sets is fine." (`tka-phase-1` also fixes the run-on into "Passive extension overpressure."). `tka-phase-3` already said "Avoid sleeping with pillow under knee." The safety engine correctly never blocked Quad Set with Towel Roll; the earlier note calling that a gap was wrong and is removed. Safety verdicts across the catalog are identical for the old and new wording; `node scripts/check_protocol_conflicts.js` still reports 0 blocked, 43 caution. Regression test added in `tests/run.js` (22/22).
+
 ### 2026-12-02
 
 - **Round 2 on 2026-12-02 (fork branch, commits `a8846ca`, `ac7c149`, and the translation commit).**
@@ -31,7 +35,6 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
   - Dictate and Paste merged into one "Dictate or Paste Plan" box. The mic starts and stops as often as needed; each finished phrase is appended to editable text; a live preview lists exercise names, side, dose, and directives; nothing is added until "Add to Program". The consent prompt before first mic use is kept. Spoken numbers ("three sets of ten") are converted to digits before parsing.
   - New "Round Out Program" (`scripts/program-suggest.js`, button in the Program header). Suggests from the catalog: range of motion, flexibility, and strength for the focus area, the joint above and below, and trunk and balance at higher levels. Level (Gentle, Building, Advanced) comes from the phase in notes or protocol and can be changed. Every suggestion runs through `evaluateSafety`; blocked exercises are never offered and the count is shown. The clinician checks what to add. Opens automatically after Clinical Reasoning (Gemini) adds exercises. 4 new engine tests.
   - Tests: `node tests/run.js` 18/18; browser suite 13/13 (QR library served locally); simulated-mic dictation test passes; axe 0 violations on builder, plan box, Round Out, patient views.
-  - **Open (safety engine, Karl's call):** the TKA Phase 1 precaution "Avoid putting pillows or towel rolls under knee" does not block `knee-101` Quad Set with Towel Roll in `hep-safety.js`. Not changed here because contraindication logic needs Karl's 1-tap.
 
 ### 2026-12-01
 
@@ -97,7 +100,6 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 - **Translation review:** have fluent clinicians review `i18n/es.js`, `i18n/ru.js`, `i18n/uk.js` before giving translated handouts to patients.
 - **Protocol notes are clinician jargon:** loading a protocol fills "Instructions for the patient" with its precautions as written (for example "WBAT w/ AD"). Consider patient-friendly wording in `protocols.json`.
-- **Safety engine gap (Karl):** TKA "avoid towel rolls under knee" does not block Quad Set with Towel Roll (`hep-safety.js`).
 - **Karl's 1-tap review of the brand pass (`claude/upbeat-planck-k7ogpo`):** touches `index.html`, `patient.html`, `scripts/reasoning-ui.js`, and new CSS. Not merged and no PR yet.
 - **Clinic contact details:** phones are in `clinics.js`; addresses and hours are still empty.
 - **Karl's 1-tap review & merge (`cursor/rcr-conflicts-and-catalog-review` -> `main`):** Required per `AGENTS.md` because `scripts/`, `index.html`, and `patient.html` changed (`main` publishes GitHub Pages).

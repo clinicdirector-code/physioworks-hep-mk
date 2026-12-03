@@ -135,6 +135,10 @@ test("Qualified restrictions warn instead of over-blocking (registry false posit
   assert.strictEqual(evaluateText("Without squats for 6 weeks.", byName("Squat")).status, "block");
   // Long restriction clauses do not match a short alias inside them.
   assert.notStrictEqual(evaluateText("TKA. Avoid putting pillows or towel rolls under knee to promote extension.", byName("Prone Knee Extension Hang")).status, "block");
+  // The TKA precaution is about sleeping or resting on a towel roll; quad sets over a towel roll stay allowed.
+  ["TKA. Avoid putting pillows or towel rolls under knee to promote extension.",
+   "TKA. Do not sleep or rest with a pillow or towel roll under the knee; keep the knee straight at rest to promote extension. A towel roll under the knee during quad sets is fine."]
+    .forEach(text => assert.strictEqual(evaluateText(text, byName("Quad Set with Towel Roll")).status, "ok", text));
   // Scapular drills under shoulder PROM only: caution, not block. Glenohumeral active motion still blocks.
   assert.strictEqual(evaluateText("RCR: PROM only.", byName("Scapular Retraction and Depression")).status, "warn");
   assert.strictEqual(evaluateText("RCR: PROM only.", byName("Wand Shoulder Flexion")).status, "block");
