@@ -788,7 +788,7 @@
         button.setAttribute("aria-pressed", active ? "true" : "false");
         button.title = preset.text;
         button.className = "directive-chip" + (active ? " is-on" : "");
-        button.textContent = preset.label;
+        button.textContent = `${preset.icon} ${preset.label}`;
         button.addEventListener("click", () => toggleClinicalDirective(preset.id));
         container.appendChild(button);
       });
