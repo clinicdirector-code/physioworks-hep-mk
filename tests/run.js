@@ -238,8 +238,11 @@ test("Round Out: RCR 'PROM only' never suggests blocked active shoulder work", (
   assert.ok(r.blockedCount > 0, "expected the protocol to block some shoulder exercises");
 });
 
+// Phase 1 band work only where a Dr. Carson protocol uses it in phase 1 (phases follow those protocols).
+const carsonPhase1 = new Set(registry.filter(p => p.source === "Dr. Carson" && /\(Phase 1\b/.test(p.protocol_title))
+  .flatMap(p => p.exercise_ids || []));
 test("Round Out: banded and weighted work is never treated as early phase", () => {
-  catalog.filter(ex => /\b(band|dumbbell|weighted|cable)\b/i.test(ex.name) && !ex.isometric)
+  catalog.filter(ex => /\b(band|dumbbell|weighted|cable)\b/i.test(ex.name) && !ex.isometric && !carsonPhase1.has(ex.id))
     .forEach(ex => assert.ok(PWSuggest.exerciseLevel(ex) >= 2, ex.name));
 });
 
@@ -306,6 +309,54 @@ test("Plan builder: region requests get 6+ balanced exercises, mostly Starter 50
   const starters = plan.items.filter(i => catalog.find(e => e.id === i.id).starter).length;
   assert.ok(starters >= plan.items.length / 2, "starters " + starters);
   assert.strictEqual(PWSuggest.buildPlan({ catalog, registry, text: "Left quad sets and heel slides", analyze: H.analyzeProtocolText }), null);
+});
+
+// --- Round 2: tags, body areas, phase ranges, share format, progression ---------
+test("Every exercise has tags, body areas, and a phase range", () => {
+  const bad = catalog.filter(ex => !Array.isArray(ex.tags) || !ex.tags.length || !Array.isArray(ex.regions) || !ex.regions.includes(ex.category)
+    || !(ex.phase_max >= ex.phase && ex.phase_max <= 7)).map(ex => ex.id);
+  assert.deepStrictEqual(bad, []);
+  assert.ok(catalog.filter(ex => ex.category === "vestibular").length >= 30, "vestibular exercises missing");
+  for (let n = 4; n <= 7; n++) assert.ok(catalog.filter(ex => ex.phase <= n && n <= ex.phase_max).length >= 100, "too few exercises fit phase " + n);
+});
+
+test("Share link carries edited instructions, phase, and next step, and old links still decode", () => {
+  const program = { code: "PW-AB12", clinic: "Kent", directiveIds: [], customDirectives: [], title: "", notes: "", phase: 3, nextStep: "Walk 20 minutes",
+    exercises: [{ id: "knee-101", sets: 2, reps: 10, hold: "5s", side: "Left", freq: "", cues: ["Towel under the knee", "Push down: 5 s"] }, { id: "knee-102", sets: 3, reps: 10, hold: "", side: "Right", freq: "Daily (7x/wk)" }] };
+  const out = H.decodeCompactProgram(H.encodeCompactProgram(program));
+  assert.deepStrictEqual(out.exercises[0].cues, ["Towel under the knee", "Push down: 5 s"]);
+  assert.strictEqual(out.exercises[1].cues, null);
+  assert.strictEqual(out.phase, 3);
+  assert.strictEqual(out.nextStep, "Walk 20 minutes");
+  const legacy = H.decodeCompactProgram("2~PW-AB12~Kent~ice~knee-101:2:10:5s:L:D");
+  assert.strictEqual(legacy.exercises[0].cues, null);
+  assert.strictEqual(legacy.phase, 0);
+});
+
+test("Progression defaults exist for every phase and are translated", () => {
+  const PR = require("../scripts/progression.js");
+  for (let n = 1; n <= 7; n++) {
+    assert.ok(PR.defaultCriteria(n, "knee").length > 40);
+    assert.ok(PR.defaultCriteria(n, "shoulder").length > 40);
+    assert.notStrictEqual(PR.defaultCriteria(n, "knee"), PR.defaultCriteria(n, "shoulder"));
+  }
+  const vm = require("vm");
+  const sandbox = { window: {}, document: { querySelector: () => null, head: { appendChild() {} } }, Promise };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "scripts", "i18n.js"), "utf8"), sandbox);
+  ["es", "ru", "uk"].forEach(code => {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "i18n", code + ".js"), "utf8"), sandbox);
+    PR.allDefaults().forEach(text => assert.ok(sandbox.PWI18N.hasText(code, text), code + " missing: " + text.slice(0, 40)));
+  });
+});
+
+test("Round Out never suggests BPPV maneuvers unless the notes name BPPV", () => {
+  const plain = PWSuggest.suggest({ catalog, program: [], text: "dizziness", focus: "vestibular", level: 1 });
+  assert.ok(plain.suggestions.length >= 5);
+  assert.ok(plain.suggestions.every(s => !/maneuver/i.test(s.name)));
+  const bppv = PWSuggest.suggest({ catalog, program: [], text: "Right posterior canal BPPV", focus: "vestibular", level: 1 });
+  assert.ok(bppv.suggestions.some(s => /maneuver/i.test(s.name)));
 });
 
 // --- Patient translations (i18n/*.js) -------------------------------------------

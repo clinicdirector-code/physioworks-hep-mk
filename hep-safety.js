@@ -724,6 +724,11 @@
       const freq = freqToCode[item.freq];
       if (freq) fields.push(freq);
       else if (item.freq) fields.push("x" + encField(item.freq));
+      // Instructions edited for this patient travel as field 6 ("c" + lines joined by newlines).
+      if (options.includeCues !== false && Array.isArray(item.cues) && item.cues.length) {
+        while (fields.length < 5) fields.push("");
+        fields.push("c" + encField(item.cues.join("\n")));
+      }
       const head = item.id && item.id !== "custom" ? item.id : "!" + encField(item.name || "Exercise");
       return [head].concat(fields).join(":");
     }).join(";");
@@ -735,7 +740,10 @@
       items,
       options.includeTitle === false ? "" : encField(program.title || ""),
       options.includeNotes === false ? "" : encField(program.notes || ""),
-      options.includeCustomDirectives === false ? "" : (program.customDirectives || []).map(encField).join(",")
+      options.includeCustomDirectives === false ? "" : (program.customDirectives || []).map(encField).join(","),
+      // Program phase (1-7) and the "next step" text, when the clinician shows them to the patient.
+      options.includeProgress === false ? "" : encField(program.phase || ""),
+      options.includeProgress === false ? "" : encField(program.nextStep || "")
     ];
     while (parts.length && parts[parts.length - 1] === "") parts.pop();
     return parts.join("~");
@@ -748,6 +756,7 @@
       const f = chunk.split(":");
       const head = f[0];
       const freqField = f[5] || "";
+      const cueField = f[6] || "";
       return {
         id: head.startsWith("!") ? "custom" : head,
         name: head.startsWith("!") ? decField(head.slice(1)) : "",
@@ -755,7 +764,8 @@
         reps: decField(f[2]),
         hold: decField(f[3]),
         side: SIDE_CODES[f[4]] || "Bilateral",
-        freq: FREQ_CODES[freqField] || (freqField.startsWith("x") ? decField(freqField.slice(1)) : "")
+        freq: FREQ_CODES[freqField] || (freqField.startsWith("x") ? decField(freqField.slice(1)) : ""),
+        cues: cueField.startsWith("c") ? decField(cueField.slice(1)).split("\n").filter(Boolean) : null
       };
     });
     return {
@@ -765,7 +775,9 @@
       exercises,
       title: decField(parts[5]),
       notes: decField(parts[6]),
-      customDirectives: (parts[7] || "").split(",").filter(Boolean).map(decField)
+      customDirectives: (parts[7] || "").split(",").filter(Boolean).map(decField),
+      phase: Number(decField(parts[8])) || 0,
+      nextStep: decField(parts[9])
     };
   }
 

@@ -21,6 +21,7 @@
   <script src="./assets/drawing-fit.js"></script>
   <script src="./scripts/figure-fit.js"></script>
   <script src="./scripts/phases.js"></script>
+  <script src="./scripts/progression.js"></script>
   <script src="./scripts/program-suggest.js"></script>
   <script src="./scripts/i18n.js"></script>
   <link rel="stylesheet" href="./styles/brand.css">
@@ -384,27 +385,24 @@
         <h2 class="pw-title">Exercise Library</h2>
         <span id="catalogCount" class="pw-eyebrow tabular" aria-live="polite"></span>
       </div>
+      <p id="hiddenBlockedNote" class="hidden -mt-1 text-[12px] text-pw-muted"></p>
       <div class="space-y-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="relative basis-full">
-            <input type="search" id="searchInput" oninput="filterCatalog()" aria-label="Search the exercise library" placeholder="Search exercises, body areas, or shorthand like SLR, TKE, cuff" 
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 min-w-0">
+            <input type="search" id="searchInput" oninput="filterCatalog()" aria-label="Search the exercise library" placeholder="Search by exercise, body area, diagnosis, or tag (e.g. SLR, low back pain, vestibular)"
                    class="w-full pl-9 pr-4 py-2.5 bg-white border border-[#CFD5E3] rounded-lg text-sm text-pw-ink focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700 transition">
             <svg class="w-4 h-4 absolute left-3 top-3 text-slate-400 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
           </div>
-          <button type="button" id="openPlanBtn" onclick="openDictatePasteModal()" title="Dictate or paste an eval plan, review it, then add it to the program"
-                  class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-[13px] rounded-lg transition">
+          <button type="button" id="openPlanBtn" onclick="openDictatePasteModal()" title="Dictate or paste a plan" aria-label="Dictate or paste a plan"
+                  class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-700 hover:bg-blue-800 text-white transition" style="width:42px;height:42px">
             <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
-            <span>Dictate or Paste Plan</span>
           </button>
-          <button type="button" onclick="openCustomExerciseModal()" class="shrink-0 whitespace-nowrap px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-[13px] rounded-lg transition">
-            Custom Exercise
-          </button>
-          <button type="button" onclick="openProtocolIngestModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-[13px] rounded-lg transition">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5H5.5a1.5 1.5 0 0 0-1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V7l-4.5-4.5Z"/><path d="M11.5 2.5V7H16M7 11h6M7 14h4"/></svg>
-            <span>Ingest MD Protocol</span>
+          <button type="button" onclick="openCustomExerciseModal()" title="Add a custom exercise" class="shrink-0 whitespace-nowrap px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-[13px] rounded-lg transition">
+            Custom
           </button>
         </div>
-        <div class="flex items-center gap-1.5 w-full">
+        <div id="clinicalToolsRow" class="flex flex-wrap items-center gap-2 w-full">
+          <div class="flex items-center gap-1.5 flex-1 min-w-[260px]">
           <label for="mdPrecautionsInput" class="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-pw-muted">Precautions</label>
           <input type="text" id="mdPrecautionsInput" enterkeyhint="done" autocomplete="off" spellcheck="true"
                  placeholder="Precautions (e.g., 'no lifting > loaf of bread')"
@@ -416,8 +414,11 @@
             <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
           </button>
         </div>
-
-
+          <button type="button" onclick="openProtocolIngestModal()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2.5 bg-white border border-[#CFD5E3] hover:border-blue-700 hover:text-blue-700 text-pw-ink font-semibold text-[13px] rounded-lg transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5H5.5a1.5 1.5 0 0 0-1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V7l-4.5-4.5Z"/><path d="M11.5 2.5V7H16M7 11h6M7 14h4"/></svg>
+            <span>Ingest MD Protocol</span>
+          </button>
+        </div>
         <!-- Filter Chips: Full Clinic Body Map -->
         <div class="flex flex-wrap gap-1.5" id="filterPillsContainer">
           <button onclick="setFilter('all')" class="filter-pill active px-3.5 py-1.5 text-[13px] transition">All</button>
@@ -433,6 +434,7 @@
           <button onclick="setFilter('balance')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Balance</button>
           <button onclick="setFilter('elbow_wrist')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Elbow/Wrist</button>
           <button onclick="setFilter('hand')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Hand</button>
+          <button onclick="setFilter('vestibular')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Vestibular</button>
         </div>
         <!-- COMEBACK phase filter: every exercise carries one phase (1-7), color coded -->
         <div class="flex flex-wrap items-center gap-1.5" id="phaseFilterContainer" role="group" aria-label="Filter by COMEBACK phase">
@@ -510,7 +512,23 @@
             <textarea id="patientNotesInput" rows="2" placeholder="e.g. Perform daily within comfortable tolerance."
                       class="w-full px-3 py-2 text-[13px] focus:outline-none focus:ring-4 focus:ring-blue-700/10"></textarea>
           </label>
-          <div id="safetyPanel" class="hidden rounded-lg border px-3 py-2 text-[11px] space-y-1" aria-live="polite"></div>
+          <div id="progressionBox" class="rounded-lg border border-[#E4E8F1] bg-white px-3 py-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="panel-label">Phase and next step</span>
+              <label class="inline-flex items-center gap-1.5 text-[12px] text-pw-ink-2 font-medium"><input type="checkbox" id="progressShowPatient" class="pw-check" checked onchange="onProgressChange()"> Show on handout and patient page</label>
+            </div>
+            <div id="programPhasePicker" class="flex flex-wrap gap-1" role="group" aria-label="Program phase"></div>
+            <p id="programPhaseHint" class="text-[11.5px] text-pw-muted"></p>
+            <label class="block space-y-1">
+              <span id="progressNextLabel" class="text-[12px] font-semibold text-pw-ink">To move to the next phase</span>
+              <textarea id="progressCriteriaInput" rows="3" oninput="onProgressEdit()" class="pw-field w-full px-3 py-2 text-[13px] leading-relaxed"></textarea>
+            </label>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="resetProgressCriteria()" class="btn-alpine px-3 py-1.5 text-[12px]">Use default wording</button>
+              <button type="button" id="useProtocolCriteriaBtn" onclick="useProtocolCriteria()" class="hidden btn-alpine px-3 py-1.5 text-[12px]">Use the protocol's criteria</button>
+            </div>
+          </div>
+          <div id="safetyPanel" class="hidden" aria-live="polite"></div>
         </div>
 
         <!-- Selected Exercises List -->
@@ -817,6 +835,26 @@
     // --- 2. Reactive State ---
     let currentFilter = 'all';
     let currentPhaseFilter = 0; // 0 = every phase
+    let showBlockedInLibrary = false;
+
+    function toggleBlockedInLibrary() {
+      showBlockedInLibrary = !showBlockedInLibrary;
+      renderCatalog();
+    }
+
+    // An exercise fits every phase from "phase" to "phase_max".
+    function exerciseFitsPhase(item, n) {
+      const lo = Number(item.phase) || 0;
+      const hi = Math.max(lo, Number(item.phase_max) || lo);
+      return lo <= n && n <= hi;
+    }
+
+    function phaseRangeText(item) {
+      const lo = Number(item.phase) || 0;
+      const hi = Math.max(lo, Number(item.phase_max) || lo);
+      if (!lo) return "";
+      return lo === hi ? `Phase ${lo}` : `Phases ${lo} to ${hi}`;
+    }
     let currentSearchTerm = '';
     let currentProgram = [];
     const currentProgramState = { directives: [] };
@@ -1125,6 +1163,8 @@
       elbow_wrist: ["elbow", "wrist", "forearm", "upper extremity"],
       hand: ["hand", "finger", "upper extremity"],
       core: ["core", "trunk", "abdominal", "core/balance"],
+      vestibular: ["vestibular", "dizziness", "vertigo", "bppv", "concussion", "gaze"],
+      "whole body": ["whole body", "full body", "total body"],
       balance: ["balance", "proprioception", "core/balance"]
     };
 
@@ -1151,6 +1191,20 @@
       if (name.includes(query) || category.includes(query)) return true;
       const aliases = (categorySearchTerms[item.category] || []).concat(movementSearchTerms(item));
       if (aliases.some(alias => aliasMatchesQuery(alias, query))) return true;
+      // Other names (including the clinic's exercise list names), tags, and extra body areas.
+      const otherNames = (item.aliases || []).map(a => String(a).toLowerCase());
+      if (otherNames.some(a => a.includes(query))) return true;
+      const tags = (item.tags || []).map(t => String(t).toLowerCase());
+      if (tags.some(t => t === query || (query.length >= 4 && t.includes(query)) || aliasMatchesQuery(t, query))) return true;
+      const regions = (item.regions || []).filter(r => r !== item.category);
+      const regionTerms = regions.flatMap(r => categorySearchTerms[r] || [String(r).replace(/_/g, " ")]);
+      if (regionTerms.some(term => aliasMatchesQuery(term, query))) return true;
+      // Several words: every word has to appear somewhere (name, other names, tags, body areas).
+      const words = query.split(" ").filter(w => w.length > 1);
+      if (words.length > 1) {
+        const hay = [name, category, otherNames.join(" | "), tags.join(" | "), regionTerms.join(" | "), aliases.join(" | ")].join(" | ");
+        if (words.every(w => hay.includes(w))) return true;
+      }
       return !regionSearchTerms.has(query) && cues.includes(query);
     }
 
@@ -1419,6 +1473,10 @@
         title: document.getElementById("programTitleInput").value,
         notes: document.getElementById("patientNotesInput").value,
         directives: [...currentProgramState.directives],
+        phase: currentProgramState.phase || 0,
+        progressEdited: !!currentProgramState.progressEdited,
+        progressShow: currentProgramState.progressShow !== false,
+        progressText: document.getElementById("progressCriteriaInput") ? document.getElementById("progressCriteriaInput").value : "",
         lang: patientLanguage(),
         safetyContext: { ...safetyContext },
         exercises: currentProgram.map(item => {
@@ -1457,6 +1515,11 @@
       document.getElementById("patientNotesInput").value = data.notes || "";
       hideClinicianProtocolMeta();
       currentProgramState.directives = Array.isArray(data.directives) ? [...data.directives] : [];
+      currentProgramState.phase = Number(data.phase) || 0;
+      currentProgramState.progressEdited = !!data.progressEdited;
+      currentProgramState.progressShow = data.progressShow !== false;
+      document.getElementById("progressShowPatient").checked = currentProgramState.progressShow;
+      if (currentProgramState.progressEdited) document.getElementById("progressCriteriaInput").value = data.progressText || "";
       safetyContext = data.safetyContext && typeof data.safetyContext === "object"
         ? { protocolText: data.safetyContext.protocolText || "", extraText: data.safetyContext.extraText || "" }
         : { protocolText: "", extraText: "" };
@@ -1688,8 +1751,13 @@
       return false;
     }
 
+    // The protocol safety banner was removed at the clinician's request. Blocking still works:
+    // blocked exercises are hidden from the library while browsing, marked Blocked when searched,
+    // and refused without an override note.
     function renderSafetyPanel() {
       const panel = document.getElementById("safetyPanel");
+      if (panel) { panel.classList.add("hidden"); panel.innerHTML = ""; }
+      return;
       if (!panel) return;
       const analysis = safetyState.analysis;
       const rules = safetyState.rules || [];
@@ -1741,9 +1809,12 @@
         notes: scrub(document.getElementById("patientNotesInput").value),
         directiveIds: presetIds,
         customDirectives,
+        phase: progressForPatient().phase || "",
+        nextStep: scrub(progressForPatient().nextStep),
         exercises: currentProgram.map(item => ({
           id: item.baseId && item.baseId !== "custom" ? item.baseId : "custom",
           name: item.baseId && item.baseId !== "custom" ? "" : scrub(item.name),
+          cues: cuesEdited(item) || item.baseId === "custom" ? (item.cues || []).map(c => scrub(c)) : null,
           side: item.side,
           sets: item.sets,
           reps: item.reps,
@@ -1758,6 +1829,9 @@
     function shareFragmentForQr(program) {
       const attempts = [
         {},
+        { includeCues: false },
+        { includeCues: false, includeProgress: false },
+        { includeCues: false, includeProgress: false, includeNotes: false },
         { includeNotes: false },
         { includeNotes: false, includeCustomDirectives: false },
         { includeNotes: false, includeCustomDirectives: false, includeTitle: false }
@@ -1774,13 +1848,18 @@
       container.innerHTML = "";
       container.removeAttribute("aria-busy");
 
+      let hiddenBlocked = 0;
       const filtered = catalogData.filter(item => {
-        if (currentPhaseFilter && Number(item.phase) !== currentPhaseFilter) return false;
-        const matchesCategory = (currentFilter === 'all') || 
+        if (currentPhaseFilter && !exerciseFitsPhase(item, currentPhaseFilter)) return false;
+        const matchesCategory = (currentFilter === 'all') ||
                                 (currentFilter === 'starter' && item.starter) ||
-                                (item.category === currentFilter);
+                                (item.category === currentFilter) ||
+                                (Array.isArray(item.regions) && item.regions.includes(currentFilter));
         const matchesSearch = exerciseMatchesQuery(item, currentSearchTerm);
-        return matchesCategory && matchesSearch;
+        if (!(matchesCategory && matchesSearch)) return false;
+        // While browsing, exercises the precautions block are hidden. A search by name still shows them, marked Blocked.
+        if (!currentSearchTerm && !showBlockedInLibrary && evaluateSafety(item, "Bilateral").status === "block") { hiddenBlocked++; return false; }
+        return true;
       });
 
       const countLabel = document.getElementById("catalogCount");
@@ -1788,7 +1867,14 @@
         const scoped = currentSearchTerm || currentFilter !== "all" || currentPhaseFilter;
         countLabel.textContent = scoped
           ? `${filtered.length} of ${catalogData.length} exercises`
-          : `${catalogData.length} exercises`;
+          : `${catalogData.length - hiddenBlocked} exercises`;
+        const hiddenNote = document.getElementById("hiddenBlockedNote");
+        if (hiddenNote) {
+          hiddenNote.classList.toggle("hidden", !hiddenBlocked && !showBlockedInLibrary);
+          hiddenNote.innerHTML = showBlockedInLibrary
+            ? `Showing exercises your precautions block. <button type="button" class="pw-link" onclick="toggleBlockedInLibrary()">Hide them</button>`
+            : `${hiddenBlocked} hidden by your precautions. <button type="button" class="pw-link" onclick="toggleBlockedInLibrary()">Show</button>`;
+        }
       }
 
       if (filtered.length === 0) {
@@ -1834,17 +1920,18 @@
         card.className = "bg-white p-3 sm:p-3.5 flex items-center justify-between gap-3 transition" + (safety.status === "block" ? " border-l-4 safety-block" : safety.status === "warn" ? " border-l-4 safety-warn" : "");
         card.innerHTML = `
           <div class="flex items-center gap-4 min-w-0 flex-1">
-            <div class="pw-thumbs flex gap-1 flex-shrink-0">${thumbs}</div>
+            <button type="button" class="pw-thumbs flex gap-1 flex-shrink-0 rounded-md focus:outline-none focus:ring-4 focus:ring-blue-700/15" onclick="openExerciseDetail('${ex.id}')" aria-label="View ${escapeHtml(ex.name)}">${thumbs}</button>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
                 ${window.PWPhases ? PWPhases.badge(ex.phase) : ""}
-                <h3 class="text-[15px] font-semibold tracking-[-0.012em] text-pw-ink leading-snug">${escapeHtml(ex.name)}</h3>
+                <h3 class="text-[15px] font-semibold tracking-[-0.012em] text-pw-ink leading-snug"><button type="button" class="text-left hover:text-blue-700 hover:underline underline-offset-2" onclick="openExerciseDetail('${ex.id}')" title="View this exercise">${escapeHtml(ex.name)}</button></h3>
                 ${typeBadge}
                 ${ex.starter ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STARTER</span>` : ''}
                 <span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">${escapeHtml(ex.movementType || "")}</span>
                 ${safetyBadge}
               </div>
               <div class="dose-chips">
+                ${ex.phase ? `<span>${escapeHtml(phaseRangeText(ex))}</span>` : ""}
                 <span>Sets: ${dosing.sets}</span>
                 <span>Reps: ${dosing.reps}</span>
                 <span>Hold: ${escapeHtml(formatHold(dosing.hold))}</span>
@@ -1858,6 +1945,190 @@
         `;
         container.appendChild(card);
       });
+    }
+
+    // --- 4c. Exercise detail view ---
+    function openExerciseDetail(exerciseId) {
+      const ex = catalogData.find(e => e.id === exerciseId);
+      if (!ex) return;
+      let modal = document.getElementById("exerciseDetailModal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "exerciseDetailModal";
+        modal.className = "no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.addEventListener("click", event => { if (event.target === modal) closeExerciseDetail(); });
+        document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.classList.contains("hidden")) closeExerciseDetail(); });
+        document.body.appendChild(modal);
+      }
+      const dosing = dosingFromExercise(ex);
+      const safety = evaluateSafety(ex, "Bilateral");
+      const reasons = uniqueReasons(safety, safety.status === "block" ? "block" : "warn");
+      const areas = (ex.regions || [ex.category]).map(r => regionLabel(r)).map(r => r.replace(/^./, c => c.toUpperCase()));
+      modal.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+          <div class="flex items-start justify-between gap-3 px-5 pt-5">
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">${window.PWPhases ? PWPhases.badge(ex.phase) : ""}<span class="text-[12px] text-pw-muted font-medium">${escapeHtml(phaseRangeText(ex))}</span></div>
+              <h2 class="text-lg font-semibold text-pw-ink leading-snug">${escapeHtml(ex.name)}</h2>
+              <p class="text-[12.5px] text-pw-muted">${escapeHtml(areas.join(", "))} · ${escapeHtml(ex.movementType || "")}</p>
+            </div>
+            <button type="button" onclick="closeExerciseDetail()" class="pw-icon-btn -mr-1" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+          </div>
+          <div class="px-5 pt-4 grid ${ownedDrawingFrames(ex).length > 1 ? "grid-cols-2" : "grid-cols-1"} gap-2">${exerciseFigureTags(ex, "w-full max-h-[320px] rounded-lg border border-[#E4E8F1]", 4 / 3)}</div>
+          <div class="px-5 py-4 space-y-3">
+            ${safety.status !== "ok" ? `<p class="text-[12.5px] ${safety.status === "block" ? "text-red-800 font-semibold" : "text-amber-800"}">${safety.status === "block" ? "Blocked" : "Caution"}: ${escapeHtml(reasons.map(reasonText).join(" "))}</p>` : ""}
+            <div>
+              <p class="panel-label mb-1">Instructions</p>
+              <ul class="list-disc pl-5 space-y-1 text-[13.5px] text-pw-ink leading-relaxed">${(ex.cues || []).map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
+            </div>
+            <p class="text-[12.5px] text-pw-ink-2"><span class="panel-label">Default dose</span> ${escapeHtml(formatSetsReps(dosing.sets, dosing.reps))} · Hold ${escapeHtml(formatHold(dosing.hold))} · ${escapeHtml(dosing.freq)}</p>
+            ${(ex.tags || []).length ? `<div><p class="panel-label mb-1">Tags</p><div class="flex flex-wrap gap-1">${ex.tags.map(t => `<button type="button" class="frost-chip text-[11px] px-2 py-0.5 hover:text-blue-700" onclick="searchByTag(${escapeHtml(JSON.stringify(t))})">${escapeHtml(t)}</button>`).join("")}</div></div>` : ""}
+            ${(ex.aliases || []).length ? `<p class="text-[12px] text-pw-muted">Also called: ${escapeHtml(ex.aliases.join(", "))}</p>` : ""}
+          </div>
+          <div class="px-5 pb-5 flex justify-end gap-2">
+            <button type="button" onclick="closeExerciseDetail()" class="btn-alpine px-4 py-2 text-[13px]">Close</button>
+            <button type="button" onclick="closeExerciseDetail(); requestAddToProgram('${ex.id}')" class="btn-add px-4 py-2 text-[13px]">${safety.status === "block" ? "Override…" : "Add to program"}</button>
+          </div>
+        </div>`;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeExerciseDetail() {
+      const modal = document.getElementById("exerciseDetailModal");
+      if (modal) { modal.classList.add("hidden"); modal.classList.remove("flex"); }
+    }
+
+    function searchByTag(tag) {
+      closeExerciseDetail();
+      const input = document.getElementById("searchInput");
+      input.value = tag;
+      filterCatalog();
+      input.focus();
+    }
+
+    // --- 4d. Instructions edited for one patient ---
+    function libraryCues(item) {
+      const ex = catalogData.find(e => e.id === item.baseId);
+      return ex ? [...(ex.cues || [])] : [...(item.cues || [])];
+    }
+
+    function cuesEdited(item) {
+      if (item.baseId === "custom") return false;
+      const base = libraryCues(item);
+      const mine = item.cues || [];
+      return base.length !== mine.length || base.some((c, i) => c !== mine[i]);
+    }
+
+    function renderInstructionEditor(item) {
+      const edited = cuesEdited(item);
+      return `
+          <details class="pw-cue-editor mt-2" ${edited ? "open" : ""}>
+            <summary class="cursor-pointer text-[12px] font-semibold text-blue-700 select-none">Instructions${edited ? ` <span class="pw-tag pw-tag-info" style="margin:0 0 0 4px">Edited for this patient</span>` : " (tap to edit for this patient)"}</summary>
+            <textarea rows="${Math.max(3, (item.cues || []).length + 1)}" aria-label="Instructions for ${escapeHtml(item.name)}, one per line" onchange="updateItemCues('${item.uniqueInstanceId}', this.value)"
+                      class="pw-field w-full mt-1.5 px-2.5 py-2 text-[12.5px] leading-relaxed">${escapeHtml((item.cues || []).join("\n"))}</textarea>
+            <div class="flex items-center justify-between gap-2 mt-1">
+              <span class="text-[11px] text-pw-muted">One instruction per line. No names or other identifiers.</span>
+              ${edited ? `<button type="button" class="pw-link text-[12px]" onclick="resetItemCues('${item.uniqueInstanceId}')">Reset to library wording</button>` : ""}
+            </div>
+          </details>`;
+    }
+
+    function updateItemCues(instanceId, value) {
+      const item = currentProgram.find(i => i.uniqueInstanceId === instanceId);
+      if (!item) return;
+      const lines = String(value || "").split(/\n+/).map(l => l.trim()).filter(Boolean);
+      item.cues = lines.length ? lines : libraryCues(item);
+      renderActiveProgram();
+    }
+
+    function resetItemCues(instanceId) {
+      const item = currentProgram.find(i => i.uniqueInstanceId === instanceId);
+      if (!item) return;
+      item.cues = libraryCues(item);
+      renderActiveProgram();
+    }
+
+    // --- 4e. Phase and next step (progression) ---
+    // currentProgramState.phase: 0 = follow the notes and exercises; 1-7 = set by the clinician.
+    let protocolCriteriaText = "";
+
+    function programFocusRegion() {
+      if (!window.PWSuggest) return "";
+      const byId = {};
+      catalogData.forEach(e => { byId[e.id] = e; });
+      const text = [document.getElementById("programTitleInput").value, document.getElementById("patientNotesInput").value].join("\n");
+      return PWSuggest.detectRegions(text, currentProgram, byId)[0] || "";
+    }
+
+    function autoProgramPhase() {
+      const text = [document.getElementById("programTitleInput").value, document.getElementById("patientNotesInput").value, safetyContext.protocolText || ""].join("\n");
+      const fromText = window.PWSuggest ? PWSuggest.detectLevel(text) : 0;
+      if (fromText) return { phase: fromText, why: "read from the title, notes, or protocol" };
+      const phases = currentProgram.map(item => catalogPhase(item)).filter(Boolean);
+      if (phases.length) return { phase: Math.max(1, Math.min(7, Math.round(phases.reduce((a, b) => a + b, 0) / phases.length))), why: "estimated from the exercises" };
+      return { phase: 1, why: "no phase found yet" };
+    }
+
+    function programPhase() {
+      return currentProgramState.phase || autoProgramPhase().phase;
+    }
+
+    function defaultProgressText() {
+      return window.PWProgression ? PWProgression.defaultCriteria(programPhase(), programFocusRegion()) : "";
+    }
+
+    function renderProgression() {
+      const picker = document.getElementById("programPhasePicker");
+      if (!picker || !window.PWPhases) return;
+      const phase = programPhase();
+      picker.innerHTML = PWPhases.PHASES.map(p => `<button type="button" onclick="setProgramPhase(${p.n})" aria-pressed="${p.n === phase}" title="${escapeHtml(PWPhases.title(p.n))}" style="--ph:${p.color}" class="phase-filter${p.n === phase ? " active" : ""}"><span class="pw-phase-num" style="--ph:${p.color}">${p.n}</span>${escapeHtml(p.short)}</button>`).join("");
+      const auto = autoProgramPhase();
+      document.getElementById("programPhaseHint").textContent = currentProgramState.phase
+        ? "Set by you. Tap the same phase again to follow the notes and exercises."
+        : `Phase ${auto.phase}, ${auto.why}. Tap a phase to set it.`;
+      const next = PWPhases.get(phase + 1);
+      document.getElementById("progressNextLabel").textContent = next ? `To move to Phase ${next.n} (${next.name})` : "To finish and keep it up";
+      const input = document.getElementById("progressCriteriaInput");
+      if (!currentProgramState.progressEdited) input.value = defaultProgressText();
+      document.getElementById("useProtocolCriteriaBtn").classList.toggle("hidden", !protocolCriteriaText);
+    }
+
+    function setProgramPhase(n) {
+      currentProgramState.phase = currentProgramState.phase === n ? 0 : n;
+      renderProgression();
+      saveCurrentProgramLocally();
+    }
+
+    function onProgressEdit() {
+      const value = document.getElementById("progressCriteriaInput").value;
+      currentProgramState.progressEdited = value.trim() !== defaultProgressText().trim();
+      saveCurrentProgramLocally();
+    }
+
+    function onProgressChange() {
+      currentProgramState.progressShow = document.getElementById("progressShowPatient").checked;
+      saveCurrentProgramLocally();
+    }
+
+    function resetProgressCriteria() {
+      currentProgramState.progressEdited = false;
+      renderProgression();
+      saveCurrentProgramLocally();
+    }
+
+    function useProtocolCriteria() {
+      if (!protocolCriteriaText) return;
+      document.getElementById("progressCriteriaInput").value = protocolCriteriaText;
+      currentProgramState.progressEdited = true;
+      saveCurrentProgramLocally();
+    }
+
+    function progressForPatient() {
+      if (currentProgramState.progressShow === false) return { phase: 0, nextStep: "" };
+      return { phase: programPhase(), nextStep: document.getElementById("progressCriteriaInput").value.trim() };
     }
 
     // --- 5. Active Program Management ---
@@ -2055,6 +2326,7 @@
       const criteriaEl = document.getElementById("clinicianCriteriaText");
       if (phaseEl) phaseEl.textContent = "";
       if (criteriaEl) criteriaEl.textContent = "";
+      protocolCriteriaText = "";
     }
 
     // Patient handout gets precautions only. Phase windows and progression criteria stay in the builder.
@@ -2070,6 +2342,7 @@
       const criteriaEl = document.getElementById("clinicianCriteriaText");
       if (phaseEl) phaseEl.textContent = phase ? "Phase: " + phase : "";
       if (criteriaEl) criteriaEl.textContent = criteria ? "Criteria to progress: " + criteria : "";
+      protocolCriteriaText = criteria;
       if (box) box.classList.toggle("hidden", !phase && !criteria);
     }
 
@@ -2228,6 +2501,11 @@
 
     // --- ADDED: Auto-Clear Engine Utility ---
     function clearProgram() {
+      currentProgramState.phase = 0;
+      currentProgramState.progressEdited = false;
+      currentProgramState.progressShow = true;
+      const showBox = document.getElementById("progressShowPatient");
+      if (showBox) showBox.checked = true;
       currentProgram = [];
       currentProgramState.directives = [];
       safetyContext = { protocolText: "", extraText: "" };
@@ -2385,6 +2663,7 @@
     }
 
     function renderActiveProgram() {
+      if (typeof renderProgression === "function") { try { renderProgression(); } catch (e) { /* builder still renders */ } }
       const container = document.getElementById("activeProgramList");
       // Keep a reference: the placeholder is detached while the program has items.
       renderActiveProgram.emptyState = renderActiveProgram.emptyState || document.getElementById("emptyProgramState");
@@ -2449,7 +2728,7 @@
           ${item.note ? `<p class="text-[11px] text-slate-600">Spoken cues: ${escapeHtml(item.note)}</p>` : ""}
           ${safetyHtml}
 
-          <div class="grid grid-cols-1 sm:grid-cols-[auto,minmax(0,1fr)] gap-x-4 gap-y-3 items-end pt-3 border-t border-[#EEF1F6]">
+          <div class="pt-3 border-t border-[#EEF1F6]">
           <!-- Lateral Selector Chips -->
           <div>
             <span class="panel-label block mb-1">Side</span>
@@ -2464,15 +2743,6 @@
             </div>
           </div>
 
-          <!-- Dosing Preset -->
-          <div class="min-w-0">
-            <label class="panel-label block mb-1">Dose Preset</label>
-            <select data-dose-for="${item.uniqueInstanceId}" aria-label="Dose preset for ${escapeHtml(item.name)}" onchange="applyDosingPreset('${item.uniqueInstanceId}', this.value)" class="pw-field w-full px-2.5 py-2 text-[13px] font-medium">
-              ${dosingPresets.map(preset => `
-                <option value="${preset.id}" ${selectedDosePresetId(item) === preset.id ? "selected" : ""}>${preset.label}</option>
-              `).join("")}
-            </select>
-          </div>
           </div>
 
           <!-- Parameter Fields -->
@@ -2494,6 +2764,7 @@
               <input type="text" value="${escapeHtml(item.freq)}" aria-label="Frequency for ${escapeHtml(item.name)}" onchange="updateDosing('${item.uniqueInstanceId}', 'freq', this.value)" class="pw-field w-full px-1.5 py-1.5 text-center text-[13px] font-medium">
             </div>
           </div>
+          ${renderInstructionEditor(item)}
         `;
         container.appendChild(row);
       });
@@ -2529,6 +2800,14 @@
       if (clinicianPhase && clinicianPhase.textContent) snippet += `${clinicianPhase.textContent}\n`;
       if (clinicianCriteria && clinicianCriteria.textContent) snippet += `${clinicianCriteria.textContent}\n`;
       if (notes) snippet += `Therapist Notes: ${notes}\n`;
+      if (window.PWPhases) {
+        const ph = PWPhases.get(programPhase());
+        if (ph) snippet += `COMEBACK phase: ${ph.n} (${ph.name})\n`;
+        const nextStep = document.getElementById("progressCriteriaInput").value.trim();
+        if (nextStep) snippet += `Criteria to progress: ${nextStep}\n`;
+      }
+      const editedCues = currentProgram.filter(item => cuesEdited(item));
+      if (editedCues.length) snippet += `Instructions edited for this patient: ${editedCues.map(item => item.name).join(", ")}\n`;
       const overridden = currentProgram.filter(item => item.override);
       if (overridden.length > 0) {
         snippet += `CLINICIAN OVERRIDES OF SAFETY BLOCKS:\n`;
@@ -2602,8 +2881,8 @@
       if (!rendered) {
         qrContainer.innerHTML = `<div class="text-[11px] font-bold text-center leading-tight">Program too large for a QR code.<br>Open the app and enter code<br><span class="font-mono text-base">${escapeHtml(code)}</span></div>`;
         notes.push("Visit " + patientPageBase() + " and enter code " + code + ".");
-      } else if (link.dropped.includes("includeNotes")) {
-        notes.push("QR shows exercises and doses; full notes are on this sheet.");
+      } else if (link.dropped.includes("includeNotes") || link.dropped.includes("includeCues") || link.dropped.includes("includeProgress")) {
+        notes.push("QR shows exercises and doses; edited instructions and notes are on this sheet.");
       }
       if (link.removed > 0) notes.push(link.removed + " possible identifier(s) removed from the share link.");
       if (notes.length) {
@@ -2676,6 +2955,19 @@
           </ul>
         `;
         printSheet.appendChild(callout);
+      }
+
+      const printProgress = progressForPatient();
+      if (printProgress.phase && window.PWPhases) {
+        const ph = PWPhases.get(printProgress.phase);
+        const nextPh = PWPhases.get(printProgress.phase + 1);
+        const box = document.createElement("div");
+        box.className = "page-break-avoid print-callout";
+        box.innerHTML = `
+          <p class="print-callout-title">${escapeHtml(T.ui("yourPhase"))}: ${escapeHtml(T.ui("phaseN", { n: ph.n }))} · ${escapeHtml(T.ui("phaseName" + ph.n))}</p>
+          ${printProgress.nextStep ? `<p class="print-callout-item mt-1"><strong>${escapeHtml(nextPh ? T.ui("nextStepTitle", { n: nextPh.n }) : T.ui("finalStepTitle"))}</strong> ${escapeHtml(T.text(printProgress.nextStep))}</p>` : ""}
+        `;
+        printSheet.appendChild(box);
       }
 
       currentProgram.forEach((item, index) => {
@@ -3280,14 +3572,16 @@
         core: "Core",
         balance: "Balance",
         elbow_wrist: "Elbow / Wrist",
-        hand: "Hand"
+        hand: "Hand",
+        vestibular: "Vestibular",
+        "whole body": "Whole body"
       }[region] || "General";
     }
 
     function exerciseRegionKey(ex) {
       const source = ex || {};
       const aliases = { spine: "lumbar" };
-      const known = new Set(["knee", "hip", "shoulder", "lumbar", "cervical", "thoracic", "core", "ankle", "balance", "elbow_wrist", "hand", "general"]);
+      const known = new Set(["knee", "hip", "shoulder", "lumbar", "cervical", "thoracic", "core", "ankle", "balance", "elbow_wrist", "hand", "vestibular", "general"]);
       const category = aliases[String(source.category || "").toLowerCase().trim()] || String(source.category || "").toLowerCase().trim();
       if (known.has(category)) return category;
       const region = aliases[String(source.region || "").toLowerCase().trim()] || String(source.region || "").toLowerCase().trim();

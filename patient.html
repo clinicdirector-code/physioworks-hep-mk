@@ -254,6 +254,16 @@
 
     <p id="aiNotice" class="hidden rounded-xl border border-[#E4E8F1] bg-white px-4 py-3 text-[12.5px] leading-relaxed text-pw-muted" data-i18n="aiNotice"></p>
 
+    <!-- Phase and next step (optional, set by the therapist) -->
+    <div id="progressCard" class="hidden surface-card p-4 sm:p-5 space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="pw-eyebrow" style="color: var(--pw-blue)" data-i18n="yourPhase">Your phase</span>
+        <span id="progressPhaseBadge"></span>
+      </div>
+      <p id="progressNextTitle" class="text-sm font-semibold text-pw-ink"></p>
+      <p id="progressNextText" class="text-sm text-pw-ink leading-relaxed"></p>
+    </div>
+
     <!-- Clinical Directives Banner -->
     <div id="clinicalDirectivesBanner" class="precaution-box hidden p-4 sm:p-5 space-y-3">
       <h2 class="pw-eyebrow" style="color:#991B1B" data-i18n="precautions">Precautions &amp; Care Instructions</h2>
@@ -282,6 +292,7 @@
   <script src="./assets/drawing-fit.js"></script>
   <script src="./scripts/figure-fit.js"></script>
   <script src="./scripts/i18n.js"></script>
+  <script src="./scripts/phases.js"></script>
   <script>
     function codeFromLocation() {
       const queryCode = new URLSearchParams(window.location.search).get("code");
@@ -326,7 +337,8 @@
           reps: item.reps,
           hold: item.hold,
           freq: item.freq || dosing.frequency || "",
-          cues: template.cues || [],
+          cues: Array.isArray(item.cues) && item.cues.length ? item.cues : (template.cues || []),
+          cuesEdited: Array.isArray(item.cues) && item.cues.length > 0,
           photos: template.photos || [],
           category: template.category || "",
           image_status: template.image_status || ""
@@ -338,6 +350,8 @@
         title: payload.title || "",
         notes: payload.notes || "",
         directives: Array.isArray(payload.directives) ? payload.directives : [],
+        phase: Number(payload.phase) || 0,
+        nextStep: payload.nextStep || "",
         exercises,
         savedAt: new Date().toISOString()
       };
@@ -545,14 +559,16 @@
       return {
         shoulder: "Shoulder", spine: "Spine", knee: "Knee", hip: "Hip", ankle: "Ankle",
         cervical: "Neck", general: "General", lumbar: "Lumbar", thoracic: "Thoracic",
-        core: "Core", balance: "Balance", elbow_wrist: "Elbow / Wrist", hand: "Hand"
+        core: "Core", balance: "Balance", elbow_wrist: "Elbow / Wrist", hand: "Hand",
+        vestibular: "Vestibular",
+        "whole body": "Whole body"
       }[region] || "General";
     }
 
     function exerciseRegionKey(ex) {
       const source = ex || {};
       const aliases = { spine: "lumbar" };
-      const known = new Set(["knee", "hip", "shoulder", "lumbar", "cervical", "thoracic", "core", "ankle", "balance", "elbow_wrist", "hand", "general"]);
+      const known = new Set(["knee", "hip", "shoulder", "lumbar", "cervical", "thoracic", "core", "ankle", "balance", "elbow_wrist", "hand", "vestibular", "general"]);
       const category = aliases[String(source.category || "").toLowerCase().trim()] || String(source.category || "").toLowerCase().trim();
       if (known.has(category)) return category;
       const region = aliases[String(source.region || "").toLowerCase().trim()] || String(source.region || "").toLowerCase().trim();
@@ -792,6 +808,19 @@
         directiveBanner.classList.remove("hidden");
       } else {
         directiveBanner.classList.add("hidden");
+      }
+
+      const progressCard = document.getElementById("progressCard");
+      const ph = window.PWPhases && program.phase ? PWPhases.get(program.phase) : null;
+      if (progressCard) {
+        progressCard.classList.toggle("hidden", !ph);
+        if (ph) {
+          document.getElementById("progressPhaseBadge").innerHTML =
+            `<span class="pw-phase" style="--ph:${ph.color};--ph-tint:${ph.tint}"><span class="pw-phase-num" aria-hidden="true">${ph.n}</span><span class="pw-phase-name">${escapeHtml(L.ui("phaseName" + ph.n))}</span></span>`;
+          const next = PWPhases.get(ph.n + 1);
+          document.getElementById("progressNextTitle").textContent = program.nextStep ? (next ? L.ui("nextStepTitle", { n: next.n }) : L.ui("finalStepTitle")) : "";
+          document.getElementById("progressNextText").textContent = program.nextStep ? L.text(program.nextStep) : "";
+        }
       }
 
       const container = document.getElementById("exerciseCardsList");

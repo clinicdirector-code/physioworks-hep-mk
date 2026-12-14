@@ -23,7 +23,7 @@
   var REGION_LABELS = {
     knee: "knee", hip: "hip", ankle: "ankle and foot", shoulder: "shoulder",
     lumbar: "low back", core: "trunk", cervical: "neck", thoracic: "mid back",
-    elbow_wrist: "elbow and wrist", hand: "hand", balance: "balance"
+    elbow_wrist: "elbow and wrist", hand: "hand", balance: "balance", vestibular: "dizziness and balance"
   };
 
   // Joint above and joint below for each focus region.
@@ -38,7 +38,8 @@
     thoracic: { above: ["cervical"], below: ["lumbar", "shoulder"], trunk: true, balance: false },
     elbow_wrist: { above: ["shoulder"], below: ["hand"], trunk: false, balance: false },
     hand: { above: ["elbow_wrist"], below: [], trunk: false, balance: false },
-    balance: { above: ["hip"], below: ["ankle"], trunk: true, balance: false }
+    balance: { above: ["hip"], below: ["ankle"], trunk: true, balance: false },
+    vestibular: { above: [], below: ["balance"], trunk: false, balance: true }
   };
 
   var REGION_WORDS = [
@@ -50,7 +51,8 @@
     ["cervical", /\b(cervical|neck|whiplash)\b/i],
     ["thoracic", /\b(thoracic|mid back|upper back|posture)\b/i],
     ["elbow_wrist", /\b(elbow|wrist|epicondyl\w*|forearm|tennis elbow|golfer)\b/i],
-    ["hand", /\b(hand|finger|thumb|grip)\b/i]
+    ["hand", /\b(hand|finger|thumb|grip)\b/i],
+    ["vestibular", /\b(vertigo|dizz\w*|bppv|vestibular|concussion|oculomotor|gaze)\b/i]
   ];
 
   // Levels are the 7 COMEBACK phases (scripts/phases.js).
@@ -75,6 +77,13 @@
     // Bands, weights, cables, and machines are never early-phase work.
     if (/\b(band|theraband|tubing|weight|weighted|dumbbell|db|kettlebell|cable|resist\w*|machine|press|row|ball)\b/i.test(ex.name || "")) return 2;
     return 2;
+  }
+
+  // Last phase the exercise still fits (exercises.json "phase_max"), never below its first phase.
+  function exerciseTop(ex) {
+    var lv = exerciseLevel(ex);
+    var top = Number(ex && ex.phase_max) || lv;
+    return Math.max(lv, clampLevel(top));
   }
 
   var ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7 };
@@ -126,6 +135,8 @@
 
   function inRegion(ex, region) {
     if (ex.category === region) return true;
+    // An exercise can serve more than one body area (a hop works the knee, ankle, hip, and balance).
+    if (Array.isArray(ex.regions) && ex.regions.indexOf(region) !== -1) return true;
     var joints = ex.joints || [];
     return joints.length === 1 && joints[0] === region;
   }
@@ -159,7 +170,7 @@
     if (kind === "mobility") return isMobility(ex);
     if (kind === "stretch") return isStretch(ex);
     if (kind === "strength") return isStrength(ex);
-    if (kind === "balance") return ex.category === "balance" || (ex.weightBearing && /balance|single[- ]leg|stance|tandem/i.test(ex.name || ""));
+    if (kind === "balance") return ex.category === "balance" || (ex.regions || []).indexOf("balance") !== -1 || (ex.weightBearing && /balance|single[- ]leg|stance|tandem/i.test(ex.name || ""));
     return false;
   }
 
@@ -220,9 +231,10 @@
         if (!kindMatches(ex, slot.kind)) return false;
         var lv = exerciseLevel(ex);
         if (lv > level) return false;
-        // Strength and balance work should be close to the current phase; range of motion
-        // and stretching from any earlier phase still fit.
-        if ((slot.kind === "strength" || slot.kind === "balance") && lv < level - 2) return false;
+        // Every suggestion must still fit the chosen phase (phase to phase_max).
+        if (exerciseTop(ex) < level) return false;
+        // Repositioning maneuvers are only offered when the notes name BPPV.
+        if (/maneuver/i.test(ex.name || "") && !/\b(bppv|epley|semont|canal|positional vertigo)\b/i.test(text)) return false;
         return verdict(ex).status !== "block";
       });
       for (var n = 0; n < slot.count && pool.length; n++) {
@@ -251,6 +263,7 @@
       var s = 0;
       var lv = exerciseLevel(ex);
       s += lv === level ? 3 : lv === level - 1 ? 2 : 1;
+      if (ex.category === focus) s += 1;
       // The Starter 50 are the clinic's go-to exercises: prefer them at every level.
       if (ex.starter) s += level === 1 ? 2 : 1.5;
       if (verdict(ex).status === "ok") s += 2;
@@ -398,6 +411,7 @@
     detectLevel: detectLevel,
     detectRegions: detectRegions,
     exerciseLevel: exerciseLevel,
+    exerciseTop: exerciseTop,
     regionLabel: regionLabel,
     CHAIN: CHAIN,
     LEVEL_NAMES: LEVEL_NAMES,
