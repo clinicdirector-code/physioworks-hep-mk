@@ -1,6 +1,7 @@
 # AI handoff clipboard — PhysioWorks HEP Engine
-- **Last Updated:** 2026-12-08 PST
+- **Last Updated:** 2026-12-14 PST
 - **Unified Path:** `/Users/karllange/Projects/physioworks-hep`
+- **Fork branch (2026-12-14):** `claude/wizardly-ptolemy-dyx4fx` on `clinicdirector-code/physioworks-hep-mk` (clinical review round: catalog wording, 68 new exercises, COMEBACK phases 1-7, phase badges and filter, 7-phase Round Out). Not on `karllange/physioworks-hep`.
 - **Active Branch:** `grok/passcode-card` ([PR #10](https://github.com/karllange/physioworks-hep/pull/10), stacked on [PR #9](https://github.com/karllange/physioworks-hep/pull/9); passcode card padding, centered logo, and "Clinician Builder" title in `index.html`. Waits for Karl's 1-tap. Not pushed to `main`.)
 - **Working Tree:** Clean on `grok/clinician-passcode` after the year-based builder lock. PR #7's handout work is the parent branch.
 
@@ -16,6 +17,22 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 - **Feature Branch (`cursor/rcr-conflicts-and-catalog-review`):** Validated **289-exercise illustrated database** (`exercises.json`, **0 missing illustrations**, **0 blocked** protocol conflicts across 89 phases), clinical safety & contraindication engine (`hep-safety.js`, **14/14** tests passing in `tests/run.js`), cleaned `docs/asset_gaps.md` / `scripts/batch_asset_prompts.py` / `docs/asset_batches/`, and EMR-grade clinical UI polish in `index.html` and `patient.html`. Waits for Karl's 1-tap approval/merge to `main` (touches `scripts/`, `index.html`, `patient.html`).
 
 ## Completed Today
+
+### 2026-12-14
+
+- **Clinical review round (fork `clinicdirector-code/physioworks-hep-mk`, branch `claude/wizardly-ptolemy-dyx4fx`).** Source: a clinician's change list and the COMEBACK Phase Program guide (7 clinical phases). No PHI in either.
+  - **Wording from the change list.** Rewrote cues for Quad Set, SLR, patellar glides (renamed Seated Patellar Glides, towel roll, all directions), TKE, Heel Slide, LAQ (no "pull kneecap up"), Side-Lying Hip Abduction ("prevent the hips from rolling back"), Half-Kneeling Hip Flexor Stretch, Prone Press-Up, Bird Dog ("keep your hips level"), Pelvic Tilt (no "nodding"), Open Book (head follows the arm), Chin Tuck, both Levator stretches (turn toward a shoulder, chin to pocket), both horizontal abduction band exercises (palms down), Band ER at 0 (door anchor, towel roll, forearm parallel), Sleeper Stretch, Serratus Wall Slide, Wand Flexion (renamed Supine Shoulder Flexion with Dowel, palms down), Wrist Extensor Stretch, Eccentric Wrist Extension, Pronation/Supination (renamed "with Hammer or Weight"), Tendon Glides (5 positions), First Web Space Stretch renamed Finger Spread, 4-Way Ankle (band around the ball of the foot).
+  - **Flexion/Abduction/Scaption split into three.** `flexion-abduction-scapation` is now Standing Shoulder Abduction with Dumbbells (its drawing shows abduction); new `shoulder-flexion-dumbbell`; scaption is the existing `standing-scaption-full-can`. Both protocol phases that listed the combo (RCR phase 5, Shoulder Labrum phase 5) now list all three with the same dose.
+  - **Generic cues replaced.** 183 exercises still had the template "Set up for X in a comfortable position" cues. All now have specific cues written against their drawings. Clearer names where the old one was shorthand (for example "Inv Isometric" is Ankle Inversion and Eversion Isometrics, "TM Walking" is Treadmill Walking). Every old name is kept in `aliases`, so dictation and saved programs still match. 14 categories corrected (for example DB RDL hip, Nu-step knee, Ball Squeezes hand, carries core). Defaults for the rewritten non-Starter exercises follow the COMEBACK dosing by phase.
+  - **68 new exercises (catalog 289 to 357).** AROM plus band and dumbbell (or isometric for the neck) options so every motion of the shoulder, elbow, forearm, wrist, hand, hip, knee, ankle, neck, and back has range of motion and resistance work; plus the COMEBACK benchmark lifts and tests (Goblet Squat, Forward Lunge, Arnold Press, Single-Leg Squat to Box, SL hops in place, snap-downs, jog-walk, countermovement jump, SL hop, triple hop).
+  - **COMEBACK phase on every exercise.** New `phase` field (1-7) in `exercises.json`. Earliest surgeon-protocol phase where the exercise is used, with 99 set by clinical judgment where that was protocol-specific or missing; review sheet in `docs/exercise_phases.md`. New `scripts/phases.js` (names, colors, badge). Builder: numbered color badge on every library card and program card, Phase filter row (All, 1-7). Not shown to patients.
+  - **Round Out uses the 7 phases** (`scripts/program-suggest.js`): phase picker 1-7, reads "Phase 6", "phase IV", or COMEBACK names from notes, suggests nothing above the chosen phase, and strength or balance work no more than 2 phases below it.
+  - **Access codes.** Codes live only in the browser that saved them (no server), so a code typed on another phone or computer finds nothing. The patient code screen and the not-found message now say to scan the QR or open the link first (all 4 languages). The builder's Open box says the code is stored only in the browser that made it. Not fixed: cross-device lookup needs shared storage (Karl's decision).
+  - **Safety fields.** 92 profiles pinned in new `scripts/catalog_overrides_2026_12.json` (loaded by `classify_catalog.js`) so clearer names did not change a safety field by accident (for example the arm bike stayed non-weight-bearing). `node scripts/check_protocol_conflicts.js`: 0 blocked, 40 caution (was 43).
+  - **Drawings.** 68 new exercises have no drawing yet and show the labeled placeholder. 5 drawings were removed because they showed the wrong movement (Sleeper Stretch, Tendon Glides, both seated hip rotation exercises showed a shoulder band drill, Rolling Patterns showed a standing twist). Prompts for all 73 plus a Finger Spread redraw: `docs/asset_batches/batch_19_dec_2026_review.md`. Queue: `missing-illustrations-queue.json` (73 missing).
+  - **Translations.** 917 new or changed names and cues added to `i18n/es.js`, `i18n/ru.js`, `i18n/uk.js`. Drafted with AI assistance; need fluent clinician review like the rest of the packs.
+  - **Also fixed:** library cards showed time holds as "10 mins"; they use the shared hold formatter now.
+  - **Checks:** `node tests/run.js` 25/25 (3 new tests: every exercise has a phase 1-7, Round Out phases, every joint has ROM and resisted options). Browser suite 12/13; the QR test fails because this sandbox blocks the QR library CDN, as before. Spanish patient link with new exercises renders with no console errors. Gemini review script is not on this machine, so no gemini-3.5-flash pass was run.
 
 ### 2026-12-08
 
@@ -113,6 +130,10 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Pending Tasks
 
+- **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` that is wrong.
+- **73 drawings needed** (68 new, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md`.
+- **Cross-device access codes:** a code only opens in the browser that saved it. Options: a small zero-PHI key-value store for exercise ids and doses, or keep QR/link only. Karl's decision.
+- **Fork to upstream:** the December review lives only on the fork branch. It touches gated files (`index.html`, `scripts/`), so a PR to `karllange/physioworks-hep` waits for Karl's 1-tap.
 - **Translation review:** have fluent clinicians review `i18n/es.js`, `i18n/ru.js`, `i18n/uk.js` before giving translated handouts to patients.
 - **Protocol notes are clinician jargon:** loading a protocol fills "Instructions for the patient" with its precautions as written (for example "WBAT w/ AD"). Consider patient-friendly wording in `protocols.json`.
 - **Karl's 1-tap review of the brand pass (`claude/upbeat-planck-k7ogpo`):** touches `index.html`, `patient.html`, `scripts/reasoning-ui.js`, and new CSS. Not merged and no PR yet.
@@ -125,6 +146,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Next Immediate Micro-Step
 
+- `[Phone-Friendly]` Review the fork PR for `claude/wizardly-ptolemy-dyx4fx` and skim `docs/exercise_phases.md` for phases to change.
 - `[Phone-Friendly]` Review [PR #10](https://github.com/karllange/physioworks-hep/pull/10) (`grok/passcode-card`) after [PR #9](https://github.com/karllange/physioworks-hep/pull/9). 1-tap required (`index.html`). Not pushed to `main`.
 - `[Phone-Friendly]` Review [PR #9](https://github.com/karllange/physioworks-hep/pull/9) (`grok/precautions-row`) after [PR #8](https://github.com/karllange/physioworks-hep/pull/8). 1-tap required (`index.html`).
 - `[Phone-Friendly]` Review [PR #8](https://github.com/karllange/physioworks-hep/pull/8) (`grok/clinician-passcode`) after [PR #7](https://github.com/karllange/physioworks-hep/pull/7). 1-tap required (`index.html`).

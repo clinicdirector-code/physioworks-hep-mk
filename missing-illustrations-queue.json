@@ -1,7 +1,384 @@
 {
-  "generated_at": "2026-11-02",
-  "total_exercises": 290,
-  "missing_count": 0,
-  "illustrated_count": 290,
-  "by_region": {}
+  "generated_at": "2026-12-14",
+  "total_exercises": 357,
+  "missing_count": 73,
+  "illustrated_count": 284,
+  "by_region": {
+    "shoulder": 17,
+    "hand": 5,
+    "hip": 8,
+    "elbow_wrist": 12,
+    "knee": 13,
+    "ankle": 9,
+    "cervical": 5,
+    "lumbar": 3,
+    "thoracic": 1
+  },
+  "missing": [
+    {
+      "id": "shld-403",
+      "name": "Sleeper Stretch",
+      "category": "shoulder"
+    },
+    {
+      "id": "hand-101",
+      "name": "Tendon Glides",
+      "category": "hand"
+    },
+    {
+      "id": "seated-internal-rotation-external-rotation",
+      "name": "Seated Hip Internal and External Rotation",
+      "category": "hip"
+    },
+    {
+      "id": "band-resisted-seated-internal-rotation-external-rotation",
+      "name": "Seated Hip Rotation with Band",
+      "category": "hip"
+    },
+    {
+      "id": "rolling-patterns",
+      "name": "Rolling Patterns",
+      "category": "hip"
+    },
+    {
+      "id": "shoulder-table-slide-flexion",
+      "name": "Table Slide Shoulder Flexion",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-flexion-arom",
+      "name": "Standing Shoulder Flexion AROM",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-flexion-band",
+      "name": "Band Shoulder Flexion",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-flexion-dumbbell",
+      "name": "Standing Shoulder Flexion with Dumbbell",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-abduction-arom",
+      "name": "Standing Shoulder Abduction AROM",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-abduction-band",
+      "name": "Band Shoulder Abduction",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-extension-arom",
+      "name": "Standing Shoulder Extension AROM",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-sidelying-er-arom",
+      "name": "Sidelying Shoulder External Rotation AROM",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-sidelying-er-dumbbell",
+      "name": "Sidelying Shoulder External Rotation with Dumbbell",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-ir-arom-hand-behind-back",
+      "name": "Hand Behind Back Reach (Internal Rotation AROM)",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-sidelying-ir-dumbbell",
+      "name": "Sidelying Shoulder Internal Rotation with Dumbbell",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-cross-body-stretch",
+      "name": "Cross-Body Shoulder Stretch",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-band-chest-fly",
+      "name": "Band Chest Fly (Horizontal Adduction)",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-shrugs-dumbbell",
+      "name": "Shoulder Shrugs with Dumbbells",
+      "category": "shoulder"
+    },
+    {
+      "id": "shoulder-serratus-punch-dumbbell",
+      "name": "Supine Serratus Punch with Dumbbell",
+      "category": "shoulder"
+    },
+    {
+      "id": "elbow-forearm-rotation-arom",
+      "name": "Forearm Pronation and Supination AROM",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "elbow-bicep-curl-dumbbell",
+      "name": "Bicep Curl with Dumbbell",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "elbow-bicep-curl-band",
+      "name": "Band Bicep Curl",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "elbow-tricep-extension-dumbbell",
+      "name": "Overhead Tricep Extension with Dumbbell",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "elbow-tricep-pushdown-band",
+      "name": "Band Tricep Pushdown",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-flexor-stretch",
+      "name": "Wrist Flexor Stretch",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-deviation-arom",
+      "name": "Wrist Radial and Ulnar Deviation AROM",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-flexion-dumbbell",
+      "name": "Wrist Curl (Flexion) with Dumbbell",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-extension-dumbbell",
+      "name": "Wrist Extension with Dumbbell",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-flexion-band",
+      "name": "Band Wrist Flexion",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-extension-band",
+      "name": "Band Wrist Extension",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-deviation-hammer",
+      "name": "Radial and Ulnar Deviation with Hammer",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "hand-finger-extension-band",
+      "name": "Finger Extension with Rubber Band",
+      "category": "hand"
+    },
+    {
+      "id": "hand-thumb-opposition-arom",
+      "name": "Thumb Opposition AROM",
+      "category": "hand"
+    },
+    {
+      "id": "hand-putty-pinch",
+      "name": "Putty Pinch",
+      "category": "hand"
+    },
+    {
+      "id": "hand-fist-arom",
+      "name": "Make a Fist and Open (Finger AROM)",
+      "category": "hand"
+    },
+    {
+      "id": "hip-flexion-band-standing",
+      "name": "Standing Hip Flexion with Band",
+      "category": "hip"
+    },
+    {
+      "id": "hip-abduction-standing-arom",
+      "name": "Standing Hip Abduction",
+      "category": "hip"
+    },
+    {
+      "id": "hip-adduction-band-standing",
+      "name": "Standing Hip Adduction with Band",
+      "category": "hip"
+    },
+    {
+      "id": "hip-abduction-sidelying-ankle-weight",
+      "name": "Sidelying Hip Abduction with Ankle Weight",
+      "category": "hip"
+    },
+    {
+      "id": "hip-extension-prone-ankle-weight",
+      "name": "Prone Hip Extension with Ankle Weight",
+      "category": "hip"
+    },
+    {
+      "id": "knee-heel-prop",
+      "name": "Supine Heel Prop (Knee Extension Stretch)",
+      "category": "knee"
+    },
+    {
+      "id": "knee-laq-ankle-weight",
+      "name": "Long Arc Quad with Ankle Weight",
+      "category": "knee"
+    },
+    {
+      "id": "knee-extension-band-seated",
+      "name": "Seated Knee Extension with Band",
+      "category": "knee"
+    },
+    {
+      "id": "knee-hamstring-curl-band-seated",
+      "name": "Seated Hamstring Curl with Band",
+      "category": "knee"
+    },
+    {
+      "id": "knee-hamstring-curl-ankle-weight",
+      "name": "Standing Hamstring Curl with Ankle Weight",
+      "category": "knee"
+    },
+    {
+      "id": "ankle-dorsiflexion-band",
+      "name": "Band Ankle Dorsiflexion",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-plantarflexion-band",
+      "name": "Band Ankle Plantarflexion",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-inversion-band",
+      "name": "Band Ankle Inversion",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-eversion-band",
+      "name": "Band Ankle Eversion",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-inversion-eversion-arom",
+      "name": "Ankle Inversion and Eversion AROM",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-alphabet",
+      "name": "Ankle Alphabet",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-seated-calf-raise-weight",
+      "name": "Seated Calf Raise with Weight",
+      "category": "ankle"
+    },
+    {
+      "id": "ankle-towel-calf-stretch",
+      "name": "Long-Sitting Calf Stretch with Towel",
+      "category": "ankle"
+    },
+    {
+      "id": "cerv-isometric-flexion",
+      "name": "Cervical Isometric Flexion",
+      "category": "cervical"
+    },
+    {
+      "id": "cerv-isometric-extension",
+      "name": "Cervical Isometric Extension",
+      "category": "cervical"
+    },
+    {
+      "id": "cerv-isometric-sidebend",
+      "name": "Cervical Isometric Side Bend",
+      "category": "cervical"
+    },
+    {
+      "id": "cerv-isometric-rotation",
+      "name": "Cervical Isometric Rotation",
+      "category": "cervical"
+    },
+    {
+      "id": "cerv-chin-tuck-head-lift",
+      "name": "Supine Chin Tuck with Head Lift",
+      "category": "cervical"
+    },
+    {
+      "id": "lumbar-dumbbell-side-bend",
+      "name": "Standing Side Bend with Dumbbell",
+      "category": "lumbar"
+    },
+    {
+      "id": "lumbar-seated-trunk-rotation-arom",
+      "name": "Seated Trunk Rotation AROM",
+      "category": "lumbar"
+    },
+    {
+      "id": "lumbar-band-trunk-rotation",
+      "name": "Standing Band Trunk Rotation",
+      "category": "lumbar"
+    },
+    {
+      "id": "thor-seated-extension-chair",
+      "name": "Seated Thoracic Extension over Chair",
+      "category": "thoracic"
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Goblet Squat",
+      "category": "knee"
+    },
+    {
+      "id": "forward-lunge",
+      "name": "Forward Lunge",
+      "category": "knee"
+    },
+    {
+      "id": "arnold-press",
+      "name": "Arnold Press",
+      "category": "shoulder"
+    },
+    {
+      "id": "single-leg-squat-to-box",
+      "name": "Single-Leg Squat to Box",
+      "category": "knee"
+    },
+    {
+      "id": "single-leg-hops-in-place",
+      "name": "Single-Leg Hops in Place",
+      "category": "ankle"
+    },
+    {
+      "id": "deceleration-snap-downs",
+      "name": "Deceleration Snap-Downs",
+      "category": "knee"
+    },
+    {
+      "id": "jog-walk-progression",
+      "name": "Jog-Walk Progression",
+      "category": "knee"
+    },
+    {
+      "id": "countermovement-jump",
+      "name": "Countermovement Jump",
+      "category": "knee"
+    },
+    {
+      "id": "single-leg-hop-for-distance",
+      "name": "Single-Leg Hop for Distance",
+      "category": "knee"
+    },
+    {
+      "id": "triple-hop-for-distance",
+      "name": "Triple Hop for Distance",
+      "category": "knee"
+    }
+  ]
 }
