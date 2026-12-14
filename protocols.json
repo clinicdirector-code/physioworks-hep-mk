@@ -5511,6 +5511,8 @@
       "lat-pulldown",
       "trx-ys",
       "flexion-abduction-scapation",
+      "shoulder-flexion-dumbbell",
+      "standing-scaption-full-can",
       "chest-press",
       "farmer-walks",
       "suitcase-carry"
@@ -5559,6 +5561,18 @@
         "frequency": "Daily (7x/wk)"
       },
       "suitcase-carry": {
+        "sets": 2,
+        "reps": 10,
+        "hold_sec": 2,
+        "frequency": "Daily (7x/wk)"
+      },
+      "shoulder-flexion-dumbbell": {
+        "sets": 2,
+        "reps": 10,
+        "hold_sec": 2,
+        "frequency": "Daily (7x/wk)"
+      },
+      "standing-scaption-full-can": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -5934,6 +5948,8 @@
       "lat-pulldown",
       "trx-ys",
       "flexion-abduction-scapation",
+      "shoulder-flexion-dumbbell",
+      "standing-scaption-full-can",
       "chest-press",
       "farmer-walks",
       "suitcase-carry"
@@ -5982,6 +5998,18 @@
         "frequency": "Daily (7x/wk)"
       },
       "suitcase-carry": {
+        "sets": 2,
+        "reps": 10,
+        "hold_sec": 2,
+        "frequency": "Daily (7x/wk)"
+      },
+      "shoulder-flexion-dumbbell": {
+        "sets": 2,
+        "reps": 10,
+        "hold_sec": 2,
+        "frequency": "Daily (7x/wk)"
+      },
+      "standing-scaption-full-can": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
