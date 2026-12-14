@@ -13,7 +13,10 @@ const ROOT = path.join(__dirname, "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "exercises.json"), "utf8"));
 const registry = JSON.parse(fs.readFileSync(path.join(ROOT, "protocols.json"), "utf8"));
 const byName = name => {
-  const ex = catalog.find(e => e.name.toLowerCase() === name.toLowerCase());
+  // A renamed exercise keeps its old name in aliases.
+  const want = name.toLowerCase();
+  const ex = catalog.find(e => e.name.toLowerCase() === want)
+    || catalog.find(e => (e.aliases || []).some(a => String(a).toLowerCase() === want));
   if (!ex) throw new Error("catalog missing " + name);
   return ex;
 };
@@ -238,6 +241,40 @@ test("Round Out: RCR 'PROM only' never suggests blocked active shoulder work", (
 test("Round Out: banded and weighted work is never treated as early phase", () => {
   catalog.filter(ex => /\b(band|dumbbell|weighted|cable)\b/i.test(ex.name) && !ex.isometric)
     .forEach(ex => assert.ok(PWSuggest.exerciseLevel(ex) >= 2, ex.name));
+});
+
+// --- COMEBACK phases (scripts/phases.js, exercises.json "phase") -------------
+const PWPhases = require("../scripts/phases.js");
+
+test("Every catalog exercise has one COMEBACK phase from 1 to 7", () => {
+  const bad = catalog.filter(ex => !Number.isInteger(ex.phase) || ex.phase < 1 || ex.phase > 7).map(ex => ex.id);
+  assert.deepStrictEqual(bad, []);
+  assert.strictEqual(PWPhases.PHASES.length, 7);
+  for (let n = 1; n <= 7; n++) assert.ok(catalog.some(ex => ex.phase === n), "no exercise in phase " + n);
+  assert.ok(PWPhases.badge(3).includes(">3<") && PWPhases.badge(3).includes("Move well"));
+});
+
+test("Round Out reads phases 1 to 7 and never suggests a later phase", () => {
+  assert.strictEqual(PWSuggest.detectLevel("ACL reconstruction (Phase 6: Deceleration)"), 6);
+  assert.strictEqual(PWSuggest.detectLevel("Phase IV, progressive overload"), 4);
+  assert.strictEqual(PWSuggest.detectLevel("Return to sport testing"), 7);
+  assert.strictEqual(PWSuggest.detectLevel("Calm and protect, post-op week 1"), 1);
+  [2, 5].forEach(level => {
+    const r = PWSuggest.suggest({ catalog, program: [], text: "knee", focus: "knee", level });
+    assert.strictEqual(r.level, level);
+    assert.ok(r.suggestions.length >= 6, "phase " + level + " gave " + r.suggestions.length);
+    r.suggestions.forEach(s => assert.ok(s.level <= level, s.name + " is phase " + s.level));
+  });
+});
+
+test("Every joint has range of motion and resistance options", () => {
+  const has = (cat, pred) => catalog.some(ex => ex.category === cat && pred(ex));
+  const rom = ex => ["AROM", "AAROM", "PROM"].includes(ex.movementType);
+  const res = ex => ex.movementType === "Resisted";
+  ["shoulder", "elbow_wrist", "hand", "hip", "knee", "ankle", "cervical", "lumbar"].forEach(cat => {
+    assert.ok(has(cat, rom), cat + " has no range of motion exercise");
+    assert.ok(has(cat, res), cat + " has no resisted exercise");
+  });
 });
 
 test("Plan builder: 'TKA exercises for the right knee' builds a full protocol program", () => {

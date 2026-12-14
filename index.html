@@ -20,6 +20,7 @@
   <script src="./clinics.js"></script>
   <script src="./assets/drawing-fit.js"></script>
   <script src="./scripts/figure-fit.js"></script>
+  <script src="./scripts/phases.js"></script>
   <script src="./scripts/program-suggest.js"></script>
   <script src="./scripts/i18n.js"></script>
   <link rel="stylesheet" href="./styles/brand.css">
@@ -433,6 +434,10 @@
           <button onclick="setFilter('elbow_wrist')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Elbow/Wrist</button>
           <button onclick="setFilter('hand')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Hand</button>
         </div>
+        <!-- COMEBACK phase filter: every exercise carries one phase (1-7), color coded -->
+        <div class="flex flex-wrap items-center gap-1.5" id="phaseFilterContainer" role="group" aria-label="Filter by COMEBACK phase">
+          <span class="pw-eyebrow mr-1">Phase</span>
+        </div>
       </div>
 
       <!-- Catalog Cards Scroll Area -->
@@ -726,8 +731,8 @@
             <select id="roundOutFocus" onchange="renderRoundOut()" class="pw-field px-3 py-2 text-[13px] font-semibold min-w-[180px]"></select>
           </label>
           <div class="space-y-1">
-            <span class="panel-label block">Level</span>
-            <div id="roundOutLevel" class="inline-flex rounded-lg border border-[#CFD5E3] p-0.5 bg-[#F5F7FB]" role="group" aria-label="Exercise level"></div>
+            <span class="panel-label block">COMEBACK phase</span>
+            <div id="roundOutLevel" class="flex flex-wrap gap-1" role="group" aria-label="COMEBACK phase"></div>
           </div>
           <p id="roundOutDetected" class="hidden sm:block text-[12.5px] text-pw-muted pb-2"></p>
         </div>
@@ -811,6 +816,7 @@
 
     // --- 2. Reactive State ---
     let currentFilter = 'all';
+    let currentPhaseFilter = 0; // 0 = every phase
     let currentSearchTerm = '';
     let currentProgram = [];
     const currentProgramState = { directives: [] };
@@ -1025,6 +1031,7 @@
       });
       loadClinicTemplates();
       renderProtocolPresets();
+      renderPhaseFilter();
       await loadExercisesData();
       await loadProtocolRegistry();
       renderProtocolPresets();
@@ -1436,7 +1443,7 @@
       const stored = localStorage.getItem("PW_HEP_" + formattedCode);
 
       if (!stored) {
-        alert(`No program found stored under code: ${formattedCode}`);
+        alert(`No program is saved under ${formattedCode} in this browser. Access codes are stored only in the browser that created them, so a code made on another computer or phone will not open here.`);
         return;
       }
 
@@ -1477,11 +1484,34 @@
       renderCatalog();
     }
 
+    // COMEBACK phase chips: All, then 1-7 in their phase colors.
+    function renderPhaseFilter() {
+      const wrap = document.getElementById("phaseFilterContainer");
+      if (!wrap || !window.PWPhases) return;
+      const chips = [`<button type="button" onclick="setPhaseFilter(0)" aria-pressed="${currentPhaseFilter === 0}" class="phase-filter phase-filter-all${currentPhaseFilter === 0 ? " active" : ""}">All phases</button>`]
+        .concat(PWPhases.PHASES.map(p => `<button type="button" onclick="setPhaseFilter(${p.n})" aria-pressed="${currentPhaseFilter === p.n}" title="${escapeHtml(PWPhases.title(p.n))}" style="--ph:${p.color}" class="phase-filter${currentPhaseFilter === p.n ? " active" : ""}"><span class="pw-phase-num" style="--ph:${p.color}">${p.n}</span>${escapeHtml(p.short)}</button>`));
+      wrap.innerHTML = `<span class="pw-eyebrow mr-1">Phase</span>` + chips.join("");
+    }
+
+    function setPhaseFilter(n) {
+      currentPhaseFilter = Number(n) || 0;
+      renderPhaseFilter();
+      renderCatalog();
+    }
+
+    function catalogPhase(item) {
+      const id = item && (item.baseId || item.id);
+      const ex = id && typeof catalogData !== "undefined" ? catalogData.find(e => e.id === id) : null;
+      return Number((ex && ex.phase) || (item && item.phase)) || 0;
+    }
+
     function clearCatalogSearch() {
       const input = document.getElementById("searchInput");
       input.value = "";
       currentSearchTerm = "";
       currentFilter = "all";
+      currentPhaseFilter = 0;
+      renderPhaseFilter();
       document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.toggle('active', btn.getAttribute('onclick') === "setFilter('all')"));
       renderCatalog();
       input.focus();
@@ -1745,6 +1775,7 @@
       container.removeAttribute("aria-busy");
 
       const filtered = catalogData.filter(item => {
+        if (currentPhaseFilter && Number(item.phase) !== currentPhaseFilter) return false;
         const matchesCategory = (currentFilter === 'all') || 
                                 (currentFilter === 'starter' && item.starter) ||
                                 (item.category === currentFilter);
@@ -1754,7 +1785,7 @@
 
       const countLabel = document.getElementById("catalogCount");
       if (countLabel) {
-        const scoped = currentSearchTerm || currentFilter !== "all";
+        const scoped = currentSearchTerm || currentFilter !== "all" || currentPhaseFilter;
         countLabel.textContent = scoped
           ? `${filtered.length} of ${catalogData.length} exercises`
           : `${catalogData.length} exercises`;
@@ -1806,6 +1837,7 @@
             <div class="pw-thumbs flex gap-1 flex-shrink-0">${thumbs}</div>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
+                ${window.PWPhases ? PWPhases.badge(ex.phase) : ""}
                 <h3 class="text-[15px] font-semibold tracking-[-0.012em] text-pw-ink leading-snug">${escapeHtml(ex.name)}</h3>
                 ${typeBadge}
                 ${ex.starter ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STARTER</span>` : ''}
@@ -1815,7 +1847,7 @@
               <div class="dose-chips">
                 <span>Sets: ${dosing.sets}</span>
                 <span>Reps: ${dosing.reps}</span>
-                <span>Hold: ${dosing.hold}s</span>
+                <span>Hold: ${escapeHtml(formatHold(dosing.hold))}</span>
               </div>
               ${safetyLine}
             </div>
@@ -2404,6 +2436,7 @@
             <div class="flex items-center space-x-2 min-w-0">
               ${item.baseId === "custom" ? "" : exerciseFigureTags(item, "w-[72px] h-[54px] flex-shrink-0")}
               <span class="text-xs font-semibold text-pw-muted font-mono tabular">${String(index + 1).padStart(2, "0")}</span>
+              ${window.PWPhases && catalogPhase(item) ? PWPhases.badge(catalogPhase(item), { compact: true }) : ""}
               <span class="text-[15px] font-semibold tracking-[-0.01em] text-pw-ink leading-snug min-w-0 sm:truncate">${escapeHtml(item.name)}</span>
             </div>
             <div class="flex items-center shrink-0">
@@ -4419,19 +4452,19 @@
         ordered.map(r => `<option value="${r}" ${r === result.focus ? "selected" : ""}>${escapeHtml(PWSuggest.regionLabel(r).replace(/^./, c => c.toUpperCase()))}</option>`).join("");
 
       const levelWrap = document.getElementById("roundOutLevel");
-      levelWrap.innerHTML = [1, 2, 3].map(l => `<button type="button" onclick="setRoundOutLevel(${l})" aria-pressed="${l === result.level}" class="px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition ${l === result.level ? "bg-white text-blue-700 shadow-sm" : "text-pw-muted hover:text-pw-ink"}">${PWSuggest.LEVEL_NAMES[l]}</button>`).join("");
+      levelWrap.innerHTML = PWPhases.PHASES.map(p => `<button type="button" onclick="setRoundOutLevel(${p.n})" aria-pressed="${p.n === result.level}" title="${escapeHtml(PWPhases.title(p.n))}" style="--ph:${p.color}" class="phase-filter${p.n === result.level ? " active" : ""}"><span class="pw-phase-num" style="--ph:${p.color}">${p.n}</span>${escapeHtml(p.short)}</button>`).join("");
 
       const detected = document.getElementById("roundOutDetected");
       const autoLevel = PWSuggest.detectLevel(text);
       detected.textContent = result.focus
-        ? (autoLevel ? `Level set from the phase in your notes or protocol.` : `No phase found in your notes, so the level is estimated.`)
+        ? (autoLevel ? `Phase ${result.level} (${result.levelName}) was read from your notes or protocol. Suggestions are phase ${result.level} or earlier.` : `No phase found in your notes, so phase ${result.level} (${result.levelName}) is estimated from the program. Suggestions are phase ${result.level} or earlier.`)
         : "";
 
       const list = document.getElementById("roundOutList");
       if (!result.focus) {
         list.innerHTML = `<div class="pw-empty"><p class="text-sm font-semibold text-pw-ink">Pick a focus area to see suggestions</p><p class="mt-1 text-xs text-pw-muted">Add an exercise, load a protocol, or mention the body area in your notes and it is chosen for you.</p></div>`;
       } else if (!result.suggestions.length) {
-        list.innerHTML = `<div class="pw-empty"><p class="text-sm font-semibold text-pw-ink">No new suggestions at this level</p><p class="mt-1 text-xs text-pw-muted">Everything that fits is already in the program or blocked by the protocol. Try another level.</p></div>`;
+        list.innerHTML = `<div class="pw-empty"><p class="text-sm font-semibold text-pw-ink">No new suggestions for this phase</p><p class="mt-1 text-xs text-pw-muted">Everything that fits is already in the program or blocked by the protocol. Try another phase.</p></div>`;
       } else {
         list.innerHTML = ROUND_OUT_GROUPS.map(([key, label]) => {
           const items = result.suggestions.filter(item => item.group === key);
@@ -4455,7 +4488,7 @@
                         <span class="block text-[12.5px] text-pw-muted mt-0.5">${escapeHtml(item.why)}</span>
                       </span>
                       ${item.caution ? `<span class="pw-tag pw-tag-warn" title="${escapeHtml(uniqueReasons(item.verdict, "warn").map(reasonText).join(" "))}">Caution</span>` : ""}
-                      <span class="pw-tag pw-tag-info shrink-0" style="margin:0">${PWSuggest.LEVEL_NAMES[item.level]}</span>
+                      <span class="shrink-0">${PWPhases.badge(item.level)}</span>
                     </label>`;
                 }).join("")}
               </div>

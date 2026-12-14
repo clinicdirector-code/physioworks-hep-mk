@@ -323,3 +323,56 @@ body {
 
 .pw-unresolved { border-color: #FCD34D; background: #FFFBEB; }
 .pw-unresolved.is-picked { border-color: var(--pw-blue-200); background: #FAFBFF; }
+
+/* COMEBACK phase badges (scripts/phases.js). Number plus name, so color is never the only cue. */
+.pw-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px 2px 2px;
+  border-radius: 999px;
+  background: var(--ph-tint, #EEF1F7);
+  color: var(--ph, #0B1433);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: 1px solid color-mix(in srgb, var(--ph, #0B1433) 22%, transparent);
+}
+.pw-phase-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--ph, #0B1433);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.pw-phase-compact { padding: 0; border: 0; background: transparent; }
+.pw-phase-compact .pw-phase-num { width: 24px; height: 24px; font-size: 13px; }
+
+/* Phase filter row in the exercise library */
+.phase-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong, #CFD5E3);
+  background: #FFFFFF;
+  color: var(--pw-ink-2, #33405C);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.phase-filter .pw-phase-num { width: 22px; height: 22px; }
+.phase-filter:hover { border-color: var(--ph, var(--pw-blue)); }
+.phase-filter.active { background: var(--ph, var(--pw-blue)); border-color: var(--ph, var(--pw-blue)); color: #FFFFFF; }
+.phase-filter.active .pw-phase-num { background: #FFFFFF; color: var(--ph, var(--pw-blue)); }
+.phase-filter:focus-visible { outline: 2px solid var(--pw-blue); outline-offset: 2px; }
+.phase-filter-all { padding: 4px 12px; }
