@@ -1,6 +1,6 @@
 # Exercises still missing a drawing
 
-284 of 357 exercises in `exercises.json` have drawings. 73 do not: 5 drawings were removed because they showed the wrong movement, and 68 exercises are new in the December 2026 review.
+284 of 570 exercises in `exercises.json` have drawings. 286 do not: 213 are from the second December review (prompts in `docs/asset_batches/batch_20_dec_2026_review_2.md`), 5 drawings were removed because they showed the wrong movement, and 68 exercises are new in the December 2026 review.
 
 Prompts for all of them are in `docs/asset_batches/batch_19_dec_2026_review.md`. The app shows a labeled placeholder card until a drawing is added.
 
@@ -81,3 +81,219 @@ Prompts for all of them are in `docs/asset_batches/batch_19_dec_2026_review.md`.
 Drawing kept for now but should be redone:
 
 - `hand-102` Finger Spread (second frame shows the old thumb web space stretch)
+
+Second December review (no drawing yet):
+
+- `supine-hamstring-stretch-strap` Supine Hamstring Stretch with Strap
+- `supine-hamstring-stretch` Supine Hamstring Stretch
+- `standing-hamstring-stretch-step` Standing Hamstring Stretch on Step
+- `doorway-pec-stretch-90` Doorway Pec Stretch at 90 Degrees
+- `doorway-pec-stretch-60` Doorway Pec Stretch at 60 Degrees
+- `doorway-pec-stretch-120` Doorway Pec Stretch at 120 Degrees
+- `corner-pec-stretch` Corner Pec Major Stretch
+- `corner-pec-minor-stretch` Corner Pec Minor Stretch
+- `supine-chest-stretch` Supine Chest Stretch with Elbows Bent
+- `prone-chest-stretch-chair` Kneeling Chest and Lat Stretch on Chair
+- `standing-l-stretch-counter` Standing L Stretch at Counter
+- `standing-biceps-stretch-wall` Standing Biceps Stretch at Wall
+- `wrist-prayer-stretch` Wrist Prayer Stretch
+- `scm-stretch` Sternocleidomastoid Stretch
+- `lower-cervical-upper-thoracic-stretch` Standing Lower Neck and Upper Back Stretch
+- `suboccipital-release-ball` Supine Suboccipital Release with Tennis Ball
+- `supine-chin-tuck` Supine Chin Tuck
+- `seated-cervical-rotation-towel` Seated Assisted Cervical Rotation with Towel
+- `supine-itb-stretch-strap` Supine IT Band Stretch with Strap
+- `standing-itb-stretch` Standing IT Band Stretch
+- `seated-piriformis-stretch` Seated Piriformis Stretch
+- `supine-piriformis-stretch-heel-to-hip` Supine Piriformis Stretch, Knee to Opposite Shoulder
+- `supine-piriformis-stretch-leg-straight` Supine Piriformis Stretch with Leg Straight
+- `standing-hip-flexor-stretch` Standing Hip Flexor Stretch
+- `half-kneeling-hip-flexor-stretch-chair` Half-Kneeling Hip Flexor Stretch with Chair
+- `half-kneeling-hip-flexor-stretch-sidebend` Half-Kneeling Hip Flexor Stretch with Side Bend
+- `supine-butterfly-stretch` Supine Butterfly Groin Stretch
+- `side-lunge-adductor-stretch` Side Lunge Adductor Stretch
+- `supine-pelvic-floor-stretch` Supine Pelvic Floor Stretch (Happy Baby)
+- `standing-quad-stretch` Standing Quadriceps Stretch
+- `standing-quad-stretch-chair` Standing Quadriceps Stretch with Chair
+- `seated-knee-extension-stretch-chair` Seated Knee Extension Stretch with Chair
+- `heel-prop-with-weight` Supine Knee Extension Stretch with Weight
+- `seated-heel-slide-towel` Long-Sitting Heel Slide with Towel
+- `standing-calf-stretch-step` Standing Calf Stretch on Step
+- `plantar-fascia-ball-roll` Plantar Fascia Roll with Small Ball
+- `seated-plantar-fascia-stretch` Seated Plantar Fascia Stretch
+- `toe-yoga` Toe Yoga
+- `seated-heel-raise` Seated Heel Raise
+- `ql-stretch-chair` Standing Quadratus Lumborum Stretch with Chair
+- `childs-pose-sidebend` Child's Pose with Side Bend
+- `cat-cow-childs-pose` Cat-Cow to Child's Pose
+- `standing-lumbar-flexion-counter` Standing Lumbar Flexion Stretch at Counter
+- `seated-flexion-stretch-ball` Seated Flexion Stretch with Ball
+- `seated-thoracic-extension-overhead-reach` Seated Thoracic Extension with Overhead Reach
+- `seated-sciatic-nerve-tensioner` Seated Sciatic Nerve Tensioner
+- `seated-slump-nerve-glide` Seated Slump Nerve Glide (Slider)
+- `supine-sciatic-nerve-glide` Supine Sciatic Nerve Glide
+- `standing-median-nerve-glide` Standing Median Nerve Glide
+- `table-lean-shoulder-flexion` Standing Shoulder and Trunk Flexion at Table
+- `standing-shoulder-er-dowel` Standing Shoulder External Rotation with Dowel
+- `supine-shoulder-er-dowel` Supine Shoulder External Rotation with Dowel
+- `wall-slide-shoulder-flexion-towel` Shoulder Flexion Wall Slide with Towel
+- `wall-walk-shoulder-flexion` Standing Shoulder Flexion Wall Walk
+- `seated-shoulder-abduction-towel-slide` Seated Shoulder Abduction Towel Slide
+- `pulley-shoulder-flexion` Seated Shoulder Flexion with Pulley
+- `supine-flexion-hands-clasped` Supine Shoulder Flexion with Hands Clasped
+- `standing-shoulder-extension-dowel` Standing Shoulder Extension with Dowel
+- `sidelying-shoulder-abduction` Sidelying Shoulder Abduction, Palm Forward
+- `iso-shoulder-flexion-wall` Isometric Shoulder Flexion at Wall
+- `iso-shoulder-extension-wall` Isometric Shoulder Extension at Wall
+- `iso-shoulder-abduction-wall` Isometric Shoulder Abduction at Wall
+- `iso-shoulder-er` Isometric Shoulder External Rotation
+- `iso-shoulder-ir` Isometric Shoulder Internal Rotation
+- `band-er-scapular-retraction` Band External Rotation with Scapular Retraction
+- `band-scapular-retraction` Band Scapular Retraction
+- `standing-band-row` Standing Band Row
+- `band-diagonal-horizontal-abduction` Band Diagonal Horizontal Abduction
+- `supine-band-horizontal-abduction` Supine Band Horizontal Abduction
+- `prone-y` Prone Y Raise
+- `prone-t` Prone T Raise (Horizontal Abduction)
+- `prone-w` Prone W Raise
+- `low-trap-setting-wall` Low Trap Setting at Wall
+- `wall-ball-circles` Standing Wall Ball Circles
+- `wall-clock-band` Wall Clock with Band
+- `band-er-reactive` Reactive Band External Rotation Hold
+- `band-ir-reactive` Reactive Band Internal Rotation Hold
+- `band-er-90-90` Standing Band External Rotation at 90 Degrees
+- `sit-to-stand` Sit to Stand
+- `squat-to-chair` Squat with Chair Touch
+- `supine-short-arc-quad` Supine Short Arc Quad
+- `hooklying-clamshell-band` Hooklying Clamshell with Band
+- `hooklying-iso-hip-flexion` Hooklying Isometric Hip Flexion
+- `supine-hip-rotation-arom` Supine Hip Internal and External Rotation
+- `sidelying-reverse-clamshell` Sidelying Reverse Clamshell
+- `bridge-ball-between-knees` Bridge with Ball Between Knees
+- `single-leg-bridge` Single-Leg Bridge
+- `marching-bridge` Marching Bridge
+- `side-stepping-counter` Side Stepping with Counter Support
+- `forward-monster-walks` Forward Monster Walks
+- `backward-monster-walks` Backward Monster Walks
+- `forward-t-balance` Forward T Balance
+- `runners-step-up` Runner's Step-Up
+- `lateral-lunge` Lateral Lunge
+- `standing-eccentric-heel-raise` Standing Eccentric Heel Raise
+- `tandem-stance` Tandem Stance
+- `tandem-stance-foam` Tandem Stance on Foam
+- `tandem-stance-foam-eyes-closed` Tandem Stance on Foam, Eyes Closed
+- `tandem-stance-eyes-closed` Tandem Stance, Eyes Closed
+- `single-leg-balance-eyes-closed` Single-Leg Balance, Eyes Closed
+- `backward-tandem-walking` Backward Tandem Walking
+- `supine-9090-toe-touch` Supine 90/90 Alternating Toe Touch
+- `supine-9090-bracing` Supine 90/90 Abdominal Bracing
+- `quadruped-arm-lift` Quadruped Alternating Arm Lift
+- `hooklying-march-and-lower` Hooklying Sequential Leg March and Lower
+- `abdominal-press-ball` Abdominal Press into Ball
+- `prone-alternating-arm-leg-lift` Prone Alternating Arm and Leg Lifts
+- `vor-x1-seated` Gaze Stabilization (VOR x1), Seated
+- `vor-x1-standing` Gaze Stabilization (VOR x1), Standing
+- `vor-x2-standing` Gaze Stabilization (VOR x2), Standing
+- `vor-walking` Walking Gaze Stabilization
+- `vor-walking-backward` Backward Walking Gaze Stabilization
+- `smooth-pursuit-horizontal` Smooth Pursuit, Horizontal
+- `smooth-pursuit-vertical` Smooth Pursuit, Vertical
+- `smooth-pursuit-diagonal` Smooth Pursuit, Diagonal
+- `smooth-pursuit-near-far` Smooth Pursuit, Near to Far
+- `saccades-horizontal` Saccades, Horizontal
+- `saccades-vertical` Saccades, Vertical
+- `saccades-diagonal` Saccades, Diagonal
+- `vor-cancellation-seated` VOR Cancellation, Seated
+- `vor-cancellation-standing` VOR Cancellation, Standing
+- `imaginary-target-head-rotation` Remembered Target with Head Turns
+- `imaginary-target-head-nod` Remembered Target with Head Nods
+- `brock-string` Brock String
+- `pencil-pushups` Pencil Push-Ups
+- `habituation-seated-fold-over` Seated Fold-Over Habituation
+- `habituation-nose-to-knee` Seated Nose to Knee Habituation
+- `habituation-head-nods` Seated Head Nods Habituation
+- `habituation-head-turns` Seated Head Turns Habituation
+- `habituation-supine-to-sidelying` Supine to Sidelying Habituation
+- `habituation-side-to-side` Sidelying to Sidelying Habituation
+- `habituation-supine-to-sit` Supine to Long Sitting Habituation
+- `self-epley` Self-Epley Maneuver
+- `liberatory-maneuver` Liberatory (Semont) Maneuver, Posterior Canal
+- `standing-head-rotation` Standing Balance with Head Turns
+- `standing-head-nods` Standing Balance with Head Nods
+- `narrow-stance-eyes-closed-head-nods` Narrow Stance, Eyes Closed, with Head Nods
+- `tandem-stance-head-nods` Tandem Stance with Head Nods
+- `half-tandem-head-nods` Half-Tandem Stance with Head Nods
+- `half-tandem-eyes-closed` Half-Tandem Stance, Eyes Closed
+- `romberg-to-tandem` Romberg to Tandem Stance Progression
+- `corner-balance-feet-together-eo` Corner Balance, Feet Together, Eyes Open
+- `corner-balance-feet-together-ec` Corner Balance, Feet Together, Eyes Closed
+- `corner-balance-feet-apart-ec-head-turns` Corner Balance, Feet Apart, Eyes Closed with Head Turns
+- `semi-tandem-corner-eo` Semi-Tandem Corner Balance, Eyes Open
+- `semi-tandem-corner-ec` Semi-Tandem Corner Balance, Eyes Closed
+- `semi-tandem-corner-head-nods` Semi-Tandem Corner Balance with Head Nods
+- `walking-head-turns` Walking with Head Turns
+- `walking-head-nods` Walking with Head Nods
+- `walking-diagonal-head-turns` Walking with Diagonal Head Turns
+- `walk-turns` Walking Turns
+- `ball-circles-eyes-follow` Standing Ball Circles with Eyes Following
+- `ball-diagonal-eyes-follow` Standing Diagonal Ball Lift with Eyes Following
+- `ball-toss-eye-tracking` Ball Toss with Eye Tracking
+- `ball-toss-walking` Ball Toss with Eye Tracking While Walking
+- `chest-pass-wall` Medicine Ball Chest Pass to Wall
+- `overhead-ball-throw` Overhead Medicine Ball Throw
+- `wall-dribble-90-90` Ball Dribbles at 90/90
+- `wall-dribble-overhead` Overhead Ball Dribbles
+- `prone-ball-drops-90-90` Prone Ball Drops at 90/90
+- `plyo-pushup-wall` Plyometric Wall Push-Up
+- `plyo-pushup` Plyometric Push-Up
+- `rotational-ball-throw` Rotational Medicine Ball Throw
+- `ball-slams` Medicine Ball Slams
+- `landmine-press` Half-Kneeling Landmine Press
+- `bottoms-up-kb-press` Bottoms-Up Kettlebell Press
+- `overhead-carry` Overhead Carry
+- `turkish-get-up` Turkish Get-Up
+- `bear-crawl` Bear Crawl
+- `interval-throwing` Interval Throwing Program
+- `wrist-roller` Wrist Roller
+- `plate-pinch` Plate Pinch Hold
+- `flexbar-twist` FlexBar Twist (Tyler Twist)
+- `rice-bucket` Rice Bucket Hand Exercises
+- `farmer-carry-grip` Grip Carry with Thick Handles
+- `quadruped-cervical-stabilization` Quadruped Neck Stabilization
+- `prone-cervical-extension-hold` Prone Neck Extension Hold
+- `band-cervical-isometrics` Band Neck Isometric Walkouts
+- `hip-hinge-dowel` Hip Hinge with Dowel
+- `kb-deadlift` Kettlebell Deadlift
+- `plank-with-reach` Plank with Arm Reach
+- `side-plank-rotation` Side Plank with Rotation
+- `pallof-press-rotation` Pallof Press with Rotation
+- `ab-wheel-rollout` Ab Wheel Rollout from Knees
+- `copenhagen-plank` Copenhagen Side Plank
+- `nordic-hamstring-curl` Nordic Hamstring Curl
+- `single-leg-db-rdl` Single-Leg Dumbbell Romanian Deadlift
+- `weighted-step-up` Weighted Step-Up
+- `hip-airplane` Hip Airplane
+- `single-leg-calf-raise` Single-Leg Calf Raise
+- `weighted-calf-raise` Weighted Calf Raise
+- `pogo-hops` Pogo Hops
+- `single-leg-pogo-hops` Single-Leg Pogo Hops
+- `jump-rope` Jump Rope
+- `lateral-line-hops` Lateral Line Hops
+- `hop-and-stick` Hop and Stick
+- `box-jump` Box Jump
+- `depth-drop` Depth Drop to Stick
+- `broad-jump` Broad Jump
+- `lateral-bounds` Lateral Bounds
+- `skater-hops` Skater Hops
+- `tuck-jumps` Tuck Jumps
+- `bounding` Bounding
+- `crossover-hop` Crossover Hop for Distance
+- `timed-6m-hop` Timed 6-Meter Single-Leg Hop
+- `single-leg-lateral-hop` Single-Leg Lateral Hop
+- `t-test-agility` T-Test Agility Drill
+- `shuttle-run` Shuttle Run
+- `sprint-decel` Sprint to Deceleration Stop
+- `contrast-squat-jump` Contrast Pair: Heavy Squat then Jump
+- `sport-specific-drills` Sport-Specific Drills
+- `single-leg-ball-catch` Single-Leg Balance with Ball Catch
+- `perturbation-foam` Single-Leg Balance with Perturbations

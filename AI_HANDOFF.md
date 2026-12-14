@@ -1,7 +1,7 @@
 # AI handoff clipboard — PhysioWorks HEP Engine
 - **Last Updated:** 2026-12-14 PST
 - **Unified Path:** `/Users/karllange/Projects/physioworks-hep`
-- **Fork branch (2026-12-14):** `claude/wizardly-ptolemy-dyx4fx` on `clinicdirector-code/physioworks-hep-mk` (clinical review round: catalog wording, 68 new exercises, COMEBACK phases 1-7, phase badges and filter, 7-phase Round Out). Not on `karllange/physioworks-hep`.
+- **Fork branch (2026-12-14):** `claude/wizardly-ptolemy-dyx4fx` on `clinicdirector-code/physioworks-hep-mk` (two clinical review rounds: 281 new exercises, Dr. Carson-based phases with ranges, tags, vestibular, progression box, editable instructions, builder layout changes). Not on `karllange/physioworks-hep`.
 - **Active Branch:** `grok/passcode-card` ([PR #10](https://github.com/karllange/physioworks-hep/pull/10), stacked on [PR #9](https://github.com/karllange/physioworks-hep/pull/9); passcode card padding, centered logo, and "Clinician Builder" title in `index.html`. Waits for Karl's 1-tap. Not pushed to `main`.)
 - **Working Tree:** Clean on `grok/clinician-passcode` after the year-based builder lock. PR #7's handout work is the parent branch.
 
@@ -18,7 +18,18 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Completed Today
 
-### 2026-12-14
+### 2026-12-14 (second round, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
+
+- **Phases now follow Dr. Carson's protocols.** For every exercise in a Dr. Carson protocol, `phase` is the earliest protocol phase it appears in (66 of the first round's judgment calls were reverted to the protocol phase, for example Supine Passive External Rotation is now phase 4, Push Ups phase 7). New `phase_max` gives the last phase each exercise fits; the phase filter and Round Out use the whole range, so phase 7 now lists 182 exercises instead of about 5.
+- **Clinic exercise list imported.** All 366 unique names in the clinician's list are in the library: names that match an existing exercise are added to its `aliases` (searchable), and variants are new exercises. 213 new exercises (catalog 357 to 570), including 42 vestibular (gaze stabilization, smooth pursuit, saccades, VOR cancellation, habituation, self-Epley and Semont maneuvers, balance with head movement) and about 50 more phase 4 to 7 exercises across shoulder, elbow, hand, neck, back, hip, knee, and ankle (plyometrics, throwing, hop tests, agility).
+- **Body areas and tags.** New `regions` (an exercise can count for several areas, for example hops count for knee, ankle, hip, and balance) and `tags` (type, equipment, position, condition such as low back pain, SI joint, rotator cuff, BPPV, and the Dr. Carson protocols that use it). Library filters use `regions`; search matches names, other names, tags, body areas, and several words at once. New Vestibular filter.
+- **Builder changes (`index.html`, `scripts/reasoning-ui.js`).** Precautions and Ingest MD Protocol moved into the Clinical Reasoning card (visible when collapsed). Dictate is a small mic button next to search. The protocol safety banner is removed; blocked exercises are hidden while browsing ("N hidden by your precautions. Show"), still shown and marked Blocked when searched by name, and still refused without an override. Clicking an exercise name or picture opens a detail view (large drawing, phase range, body areas, instructions, tags, other names). Dose preset dropdown removed from program cards. Each program card has "Instructions (tap to edit for this patient)"; edited instructions go to the handout, the share link, and the patient page, and the EMR note lists which were edited.
+- **Phase and next step.** New box in program setup: phase 1 to 7 (read from the title, notes, or protocol, or estimated from the exercises; the clinician can set it) and editable "To move to Phase N" text. Default wording comes from the COMEBACK pass criteria in plain language (`scripts/progression.js`: a leg version and a general version). "Use the protocol's criteria" copies Dr. Carson's criteria when a protocol is loaded. Shown on the handout and patient page unless unchecked; added to the EMR note.
+- **Share link format.** Optional fields for edited instructions (per exercise) and for phase and next step (`hep-safety.js`); older links decode unchanged. The QR drops these first when it gets too long; the printed sheet always has them.
+- **Round Out.** Uses `phase_max`, multi-area `regions`, a vestibular focus area, and never offers the BPPV maneuvers unless the notes name BPPV.
+- **Database plan.** `docs/database_plan.md`: recommends Netlify (GitHub-connected hosting with a preview link per PR) plus Netlify Functions and Blobs for shared access codes. Not built; Karl's decision.
+- **Translations.** 786 new strings and the new patient labels in Spanish, Russian, and Ukrainian (AI-drafted, need fluent review).
+- **Checks:** `node tests/run.js` 29/29 (new: tags and ranges on every exercise, share-link round trip, progression defaults translated, maneuvers gated). Browser suite 12/13 (QR CDN blocked in this sandbox, as before; the banner test now checks that blocked exercises are hidden). `check_protocol_conflicts.js`: 0 blocked, 44 caution (was 40: two Dr. Carson phases that limit standing now caution Single-Leg Stance and TKE, whose new aliases say "standing"). No gemini-3.5-flash pass (script not on this machine).
 
 - **Clinical review round (fork `clinicdirector-code/physioworks-hep-mk`, branch `claude/wizardly-ptolemy-dyx4fx`).** Source: a clinician's change list and the COMEBACK Phase Program guide (7 clinical phases). No PHI in either.
   - **Wording from the change list.** Rewrote cues for Quad Set, SLR, patellar glides (renamed Seated Patellar Glides, towel roll, all directions), TKE, Heel Slide, LAQ (no "pull kneecap up"), Side-Lying Hip Abduction ("prevent the hips from rolling back"), Half-Kneeling Hip Flexor Stretch, Prone Press-Up, Bird Dog ("keep your hips level"), Pelvic Tilt (no "nodding"), Open Book (head follows the arm), Chin Tuck, both Levator stretches (turn toward a shoulder, chin to pocket), both horizontal abduction band exercises (palms down), Band ER at 0 (door anchor, towel roll, forearm parallel), Sleeper Stretch, Serratus Wall Slide, Wand Flexion (renamed Supine Shoulder Flexion with Dowel, palms down), Wrist Extensor Stretch, Eccentric Wrist Extension, Pronation/Supination (renamed "with Hammer or Weight"), Tendon Glides (5 positions), First Web Space Stretch renamed Finger Spread, 4-Way Ankle (band around the ball of the foot).
@@ -130,8 +141,9 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Pending Tasks
 
-- **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` that is wrong.
-- **73 drawings needed** (68 new, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md`.
+- **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` or `phase_max` that is wrong.
+- **Database and hosting decision:** see `docs/database_plan.md` (Netlify recommended).
+- **286 drawings needed** (281 new exercises, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md` and `batch_20_dec_2026_review_2.md`.
 - **Cross-device access codes:** a code only opens in the browser that saved it. Options: a small zero-PHI key-value store for exercise ids and doses, or keep QR/link only. Karl's decision.
 - **Fork to upstream:** the December review lives only on the fork branch. It touches gated files (`index.html`, `scripts/`), so a PR to `karllange/physioworks-hep` waits for Karl's 1-tap.
 - **Translation review:** have fluent clinicians review `i18n/es.js`, `i18n/ru.js`, `i18n/uk.js` before giving translated handouts to patients.
