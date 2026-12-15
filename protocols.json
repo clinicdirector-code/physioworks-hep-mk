@@ -1903,7 +1903,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 1: Maximum Protection)",
     "phase": "0-6 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-prone-knee-extension-hang-01",
       "knee-101",
@@ -1946,7 +1946,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 2: Protection)",
     "phase": "6-10 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "nu-step",
       "knee-102",
@@ -2045,7 +2045,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 3: Functional Restoration)",
     "phase": "8-16 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-squat-01",
       "knee-forward-step-up-01",
@@ -2179,7 +2179,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 4: Progressive Overload)",
     "phase": "14-20 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "dip-bar-assisted-slantboard-squat",
       "hip-104",
@@ -2285,7 +2285,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 5: Intro to Impact)",
     "phase": "16-22 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "split-squat-isometric-holds",
       "agility-ladder",
@@ -2384,7 +2384,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 6: Deceleration)",
     "phase": "5-7 Months",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "medicine-ball-drops",
       "3-way-hurdle-hop",
@@ -2532,7 +2532,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Advanced Meniscal Repair (Phase 7: Return to Sport)",
     "phase": "Return to Sport",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "accelerated-jump-2-3"
     ],
@@ -3443,7 +3443,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Meniscectomy (Phase 1: Functional Restoration)",
     "phase": "0-4 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-101",
       "knee-104",
@@ -3521,7 +3521,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Meniscectomy (Phase 2: Progressive Overload)",
     "phase": "3-8 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "hip-104",
       "prone-quad-stretch",
@@ -3627,7 +3627,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Meniscectomy (Phase 3: Intro to Impact)",
     "phase": "4-10 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "split-squat-isometric-holds",
       "agility-ladder",
@@ -3712,7 +3712,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Meniscectomy (Phase 4: Deceleration)",
     "phase": "6-12 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "medicine-ball-drops",
       "3-way-hurdle-hop",
@@ -3860,7 +3860,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Meniscectomy (Phase 5: Return to Sport)",
     "phase": "8-16 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "accelerated-jump-2-3"
     ],
@@ -3882,7 +3882,7 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 1: Maximum Protection)",
     "phase": "0-6 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "seated-knee-bend-off-table",
       "physioball-knee-flexion",
@@ -3967,7 +3967,7 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 2: Protection)",
     "phase": "6-9 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "nu-step",
       "knee-102",
@@ -4066,7 +4066,7 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 3: Functional Restoration)",
     "phase": "7-11 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-squat-01",
       "knee-forward-step-up-01",
@@ -4200,7 +4200,7 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 4: Progressive Overload)",
     "phase": "10-16 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "tibial-rotation",
       "hip-104",
@@ -4306,7 +4306,7 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 5: Intro to Impact)",
     "phase": "14-20 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "dip-bar-assisted-slantboard-squat",
       "agility-ladder",
@@ -4405,7 +4405,7 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 6: Deceleration)",
     "phase": "5-6 Months",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "medicine-ball-drops",
       "3-way-hurdle-hop",
@@ -4553,7 +4553,7 @@
     "source": "Dr. Carson",
     "protocol_title": "MPFL Reconstruction (Phase 7: Return to Sport)",
     "phase": "Return to Sport",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "accelerated-jump-2-3"
     ],
@@ -6118,7 +6118,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 1: Maximum Protection)",
     "phase": "0-2 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-prone-knee-extension-hang-01",
       "knee-101",
@@ -6168,7 +6168,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 2: Protection)",
     "phase": "2-6 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "nu-step",
       "knee-102",
@@ -6274,7 +6274,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 3: Functional Restoration)",
     "phase": "4-8 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-squat-01",
       "knee-forward-step-up-01",
@@ -6408,7 +6408,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 4: Progressive Overload)",
     "phase": "6-12 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "dip-bar-assisted-slantboard-squat",
       "hip-102",
@@ -6521,7 +6521,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 5: Intro to Impact)",
     "phase": "10-16 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "split-squat-isometric-holds",
       "agility-ladder",
@@ -6613,7 +6613,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 6: Deceleration)",
     "phase": "4-6 Months",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "medicine-ball-drops",
       "3-way-hurdle-hop",
@@ -6761,7 +6761,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Simple Meniscal Repair (Phase 7: Return to Sport)",
     "phase": "Return to Sport",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "accelerated-jump-2-3"
     ],
@@ -6783,7 +6783,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 1: Maximum Protection)",
     "phase": "0-6 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "seated-knee-bend-off-table",
       "physioball-knee-flexion",
@@ -6868,7 +6868,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 2: Protection)",
     "phase": "6-12 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "nu-step",
       "knee-102",
@@ -6967,7 +6967,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 3: Functional Restoration)",
     "phase": "8-14 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "knee-squat-01",
       "knee-forward-step-up-01",
@@ -7101,7 +7101,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 4: Progressive Overload)",
     "phase": "12-18 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "tibial-rotation",
       "hip-104",
@@ -7214,7 +7214,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 5: Intro to Impact)",
     "phase": "14-20 Weeks",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "dip-bar-assisted-slantboard-squat",
       "agility-ladder",
@@ -7313,7 +7313,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 6: Deceleration)",
     "phase": "5-7 Months",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "medicine-ball-drops",
       "3-way-hurdle-hop",
@@ -7461,7 +7461,7 @@
     "source": "Dr. Carson",
     "protocol_title": "Tibial Plateau Fracture (Phase 7: Return to Sport)",
     "phase": "Return to Sport",
-    "region": "General",
+    "region": "Knee",
     "exercise_ids": [
       "accelerated-jump-2-3"
     ],

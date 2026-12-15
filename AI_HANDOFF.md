@@ -18,6 +18,13 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Completed Today
 
+### 2026-12-15 (eighth round, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
+
+- **Live database verified.** New personal environment "PhysioWorks HEP" allows `tqxlzokoraybawwkstyy.supabase.co`. Against the live project: save, update with the same token, refusal with another token, lookup, code-format check, and the table refusing direct reads all behave as designed. The full browser flow (print saves online, fresh phone opens the code, second computer gets "Code in use elsewhere") passes live. Test rows left in the table: PW-ZTEST1, PW-3X6FUG, and a few from automated browser runs before online sync was turned off on localhost (no patient data); clear at launch with `delete from public.programs;`. `scripts/cloud-sync.js` now skips the database on localhost and file: unless localStorage `PW_CLOUD_DEV` is "1".
+- **Keep-alive.** `docs/database_plan.md` has a tested GET address for UptimeRobot (key in the URL, returns null). Clinician to create the monitor.
+- **Patient page COMEBACK card.** "Your COMEBACK phase" with a 7-step C-O-M-E-B-A-C tracker (past, current, ahead), "Phase N of 7", the goals list, and "Learn about the 7 COMEBACK phases" (intro plus a plain-language description of each phase, current one marked "You are here"). Translated es, ru, uk.
+- **Protocols by body part.** Protocols tab groups by Knee, Shoulder, Hip, Foot and ankle, Back and pelvis, Neck, with body-part chips (counts) and each protocol tagged Dr. Carson or Clinic standard. In `protocols.json`, 33 meniscus, MPFL, and tibial plateau entries changed region from General to Knee.
+
 ### 2026-12-15 (seventh round, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
 
 - **Supabase table created.** The clinician ran `docs/supabase_setup.sql` in the SQL Editor (Success, no rows returned). No further Supabase setup is needed after the merge; the project URL and publishable key ship in `scripts/cloud-sync.js`. Free plan pauses after about a week idle (restore in the dashboard). Optional at launch: `delete from public.programs;` to clear test programs.
@@ -179,7 +186,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 ## Pending Tasks
 
 - **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` or `phase_max` that is wrong.
-- **Live check of shared codes:** print a program, look for Saved online, then type the code on a phone. SQL is done. Karl's 1-tap before this reaches `main`.
+- **UptimeRobot keep-alive:** clinician to create the monitor (address in `docs/database_plan.md`). Shared codes verified live; Karl's 1-tap before this reaches `main`.
 - **Clinician review of exercise types:** check the Type column in `docs/exercise_phases.md`; only 19 exercises are tagged eccentric, by design (eccentric focus only).
 - **Clinician review of patient goals:** `criteria_patient` in `protocols.json` rewrites Dr. Carson's criteria for patients; a clinician should confirm the wording matches each test.
 - **324 drawings needed** (319 new exercises, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md`, `batch_20_dec_2026_review_2.md`, and `batch_21_dec_2026_phase7.md`.

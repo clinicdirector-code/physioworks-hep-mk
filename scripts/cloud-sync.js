@@ -22,8 +22,20 @@
   var TIMEOUT_MS = 8000;
   var CODE_RE = /^PW-[A-Z0-9]{4,8}$/;
 
+  // Off on a local test server (localhost, file:) so automated tests never write to the live
+  // database. A developer can turn it on there with localStorage PW_CLOUD_DEV = "1".
+  function isLocal() {
+    var loc = root && root.location;
+    if (!loc) return false;
+    return loc.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(loc.hostname || "");
+  }
+
   function enabled() {
-    return !!(CONFIG.url && CONFIG.key && typeof fetch === "function");
+    if (!(CONFIG.url && CONFIG.key && typeof fetch === "function")) return false;
+    if (isLocal()) {
+      try { return !!(root.localStorage && root.localStorage.getItem("PW_CLOUD_DEV") === "1"); } catch (e) { return false; }
+    }
+    return true;
   }
 
   function rpc(name, body) {

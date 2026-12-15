@@ -43,6 +43,16 @@ Built on the fork branch. The Supabase project exists, and its URL and publishab
 
 Running the file again is safe. Never share the `service_role` key or the database password.
 
+### Keeping the free project awake
+
+Free Supabase projects pause after about a week with no activity. Until the clinic uses it daily, an outside monitor can call the database on a schedule. This address runs one small lookup and returns `null` (tested 2026-12-15, HTTP 200):
+
+```
+https://tqxlzokoraybawwkstyy.supabase.co/rest/v1/rpc/get_program?p_code=PW-KEEPAL&apikey=sb_publishable_DrAYfDoW8mop-G8Mzgs51w_QBE9wjjc
+```
+
+UptimeRobot: Add New Monitor, type HTTP(s), paste the address, and pick any interval (once a day is plenty). The monitor should show Up. This is a workaround: Supabase does not promise that pings count as activity, so check the project is not paused now and then. The paid plan never pauses.
+
 ### What to know before you do it
 
 - **Zero PHI still applies.** Store only what the share link already carries (it is scrubbed). Supabase's free plan comes with no BAA, so it must never hold patient names, dates of birth, or anything identifying. The therapist notes box is free text; the scrubber catches common patterns, but clinicians still need to keep names out of it.

@@ -121,6 +121,29 @@
       transition: width 220ms ease, background-color 220ms ease;
     }
     .progress-fill.is-complete { background: #0F766E; }
+    /* COMEBACK tracker and explainer */
+    .cb-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .cb-step { display: grid; justify-items: center; gap: 6px; }
+    .cb-bar { width: 100%; height: 6px; border-radius: 999px; background: #E4E8F1; }
+    .cb-step.is-past .cb-bar, .cb-step.is-now .cb-bar { background: var(--ph); }
+    .cb-step.is-past .cb-bar { opacity: 0.45; }
+    .cb-letter { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; color: #8A94AD; border: 2px solid #E4E8F1; background: #FFFFFF; }
+    .cb-step.is-past .cb-letter { color: var(--ph); border-color: var(--ph-tint); background: var(--ph-tint); }
+    .cb-step.is-now .cb-letter { width: 32px; height: 32px; font-size: 14px; color: #FFFFFF; background: var(--ph); border-color: var(--ph); box-shadow: 0 0 0 3px var(--ph-tint); }
+    .cb-learn { border-top: 1px solid #EEF1F6; padding-top: 10px; }
+    .cb-learn > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--pw-blue); }
+    .cb-learn > summary::-webkit-details-marker { display: none; }
+    .cb-learn > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: -3px 0 0 2px; transition: transform 150ms ease; }
+    .cb-learn[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+    .cb-learn-body { padding-top: 10px; display: grid; gap: 12px; }
+    .cb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .cb-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; border: 1px solid #EEF1F6; }
+    .cb-item.is-now { border-color: var(--ph); background: var(--ph-tint); }
+    .cb-item .cb-num { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #FFFFFF; background: var(--ph); font-weight: 800; font-size: 14px; }
+    .cb-item .cb-name { font-size: 14.5px; font-weight: 700; color: var(--pw-ink); }
+    .cb-item .cb-name b { color: var(--ph); font-weight: 800; }
+    .cb-item .cb-desc { font-size: 13.5px; line-height: 1.45; color: var(--pw-ink-2); margin-top: 2px; }
+    .cb-here { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #FFFFFF; background: var(--ph); vertical-align: 2px; }
     /* Goals to reach the next phase */
     .goal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
     .goal-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.45; color: var(--pw-ink); }
@@ -279,16 +302,25 @@
     <p id="aiNotice" class="hidden rounded-xl border border-[#E4E8F1] bg-white px-4 py-3 text-[12.5px] leading-relaxed text-pw-muted" data-i18n="aiNotice"></p>
 
     <!-- Phase and next step (optional, set by the therapist) -->
-    <div id="progressCard" class="hidden surface-card p-4 sm:p-5 space-y-2">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="pw-eyebrow" style="color: var(--pw-blue)" data-i18n="yourPhase">Your phase</span>
-        <span id="progressPhaseBadge"></span>
+    <div id="progressCard" class="hidden surface-card p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="pw-eyebrow" style="color: var(--pw-blue)" data-i18n="comebackTitle">Your COMEBACK phase</span>
+        <span id="progressStageOf" class="text-[12px] font-semibold text-pw-muted"></span>
       </div>
+      <ol id="comebackTrack" class="cb-track" aria-label="COMEBACK phases"></ol>
+      <div id="progressPhaseBadge"></div>
       <div id="progressGoals" class="hidden space-y-3 pt-1">
         <p id="progressNextTitle" class="text-[15px] font-semibold text-pw-ink flex flex-wrap items-center gap-2"></p>
         <ul id="progressGoalList" class="goal-list"></ul>
         <p class="text-[12px] text-pw-muted" data-i18n="goalsNote">Your therapist checks these with you at your visits.</p>
       </div>
+      <details id="comebackLearn" class="cb-learn">
+        <summary data-i18n="learnStages">Learn about the 7 COMEBACK phases</summary>
+        <div class="cb-learn-body">
+          <p class="text-[13.5px] text-pw-ink-2 leading-relaxed" data-i18n="comebackIntro">COMEBACK is the 7-phase plan your therapist uses to guide your recovery. Each phase builds on the one before. You move on when you meet that phase's goals, not just when time passes.</p>
+          <ol id="comebackList" class="cb-list"></ol>
+        </div>
+      </details>
     </div>
 
     <!-- Clinical Directives Banner -->
@@ -890,6 +922,7 @@
         if (ph) {
           document.getElementById("progressPhaseBadge").innerHTML =
             `<span class="pw-phase" style="--ph:${ph.color};--ph-tint:${ph.tint}"><span class="pw-phase-num" aria-hidden="true">${ph.n}</span><span class="pw-phase-name">${escapeHtml(L.ui("phaseName" + ph.n))}</span></span>`;
+          renderComeback(ph.n);
           const next = PWPhases.get(ph.n + 1);
           const goals = program.nextStep && window.PWProgression ? PWProgression.goalLines(program.nextStep, t => L.text(t)) : [];
           document.getElementById("progressGoals").classList.toggle("hidden", !goals.length);
@@ -984,6 +1017,26 @@
       const allChecked = exerciseCount > 0 && Array.from(container.querySelectorAll(".done-check")).every(c => c.checked);
       if (allChecked) recordDay(program.code, true);
       renderCelebration(program.code, allChecked, false);
+    }
+
+    // --- COMEBACK: where the patient is on the 7 phases, and what each phase means ---
+    function renderComeback(current) {
+      document.getElementById("progressStageOf").textContent = L.ui("stageOf", { n: current });
+      document.getElementById("comebackTrack").innerHTML = PWPhases.PHASES.map(p => {
+        const state = p.n < current ? "is-past" : p.n === current ? "is-now" : "";
+        const label = L.ui("phaseN", { n: p.n }) + ": " + L.ui("phaseName" + p.n);
+        return `<li class="cb-step ${state}" style="--ph:${p.color};--ph-tint:${p.tint}" title="${escapeHtml(label)}"${p.n === current ? ' aria-current="step"' : ""}>`
+          + `<span class="cb-bar" aria-hidden="true"></span><span class="cb-letter" aria-hidden="true">${escapeHtml(p.letter)}</span><span class="sr-only">${escapeHtml(label)}</span></li>`;
+      }).join("");
+      document.getElementById("comebackList").innerHTML = PWPhases.PHASES.map(p => {
+        const name = L.ui("phaseName" + p.n);
+        // In English the COMEBACK letter is the first letter of the name, so bold it.
+        const nameHtml = name.charAt(0).toUpperCase() === p.letter ? `<b>${escapeHtml(name.charAt(0))}</b>${escapeHtml(name.slice(1))}` : escapeHtml(name) + ` <b>(${escapeHtml(p.letter)})</b>`;
+        return `<li class="cb-item${p.n === current ? " is-now" : ""}" style="--ph:${p.color};--ph-tint:${p.tint}">`
+          + `<span class="cb-num" aria-hidden="true">${p.n}</span>`
+          + `<div class="min-w-0"><p class="cb-name">${nameHtml}${p.n === current ? `<span class="cb-here">${escapeHtml(L.ui("youAreHere"))}</span>` : ""}</p>`
+          + `<p class="cb-desc">${escapeHtml(L.ui("phaseDesc" + p.n))}</p></div></li>`;
+      }).join("");
     }
 
     // --- Check-off fun: a small burst on each Done, a celebration when the day is complete ---

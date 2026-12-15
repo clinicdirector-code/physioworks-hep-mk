@@ -1837,41 +1837,75 @@
       renderCatalog();
     }
 
-    // Protocols tab: every protocol grouped like the preset menu, with each phase's COMEBACK color.
+    // Protocols tab: grouped by body part, then by protocol, with each phase's COMEBACK color.
+    const BODY_PARTS = ["Knee", "Shoulder", "Hip", "Foot and ankle", "Back and pelvis", "Neck", "Other"];
+    let protocolBodyFilter = "";
+
+    function protocolBodyPart(entry) {
+      const text = [entry.protocol_title, entry.region, entry.category].join(" ");
+      if (/cervical|neck|upper quadrant/i.test(text)) return "Neck";
+      if (/spine|lumbar|back|SI joint|pelvi/i.test(text)) return "Back and pelvis";
+      if (/foot|ankle|achilles/i.test(text)) return "Foot and ankle";
+      if (/shoulder|rotator|labrum|scap/i.test(text)) return "Shoulder";
+      if (/\bhip\b/i.test(text)) return "Hip";
+      if (/knee|ACL|menisc|MPFL|patell|tibial|TKA/i.test(text)) return "Knee";
+      return "Other";
+    }
+
+    function setProtocolBodyFilter(part) {
+      protocolBodyFilter = protocolBodyFilter === part ? "" : part;
+      renderProtocolsPane();
+    }
+
     function renderProtocolsPane() {
       const pane = document.getElementById("protocolsPane");
       if (!pane) return;
-      const groups = new Map();
-      protocolRegistry.forEach(entry => {
-        const tier = protocolTier(entry);
-        if (!groups.has(tier)) groups.set(tier, []);
-        groups.get(tier).push({ key: "registry:" + entry.id, entry, label: entry.type === "surgeon" ? phaseOptionLabel(entry) : protocolOptionLabel(entry) });
-      });
-      clinicTemplates.forEach(entry => {
-        if (!groups.has(clinicTemplateGroup)) groups.set(clinicTemplateGroup, []);
-        groups.get(clinicTemplateGroup).push({ key: "template:" + entry.id, entry, label: protocolOptionLabel(entry) });
-      });
-      const procedures = [...groups.keys()].filter(n => n !== standardProtocolGroup && n !== clinicTemplateGroup).sort((a, b) => a.localeCompare(b));
-      const tiers = [...procedures, ...(groups.has(standardProtocolGroup) ? [standardProtocolGroup] : []), ...(groups.has(clinicTemplateGroup) ? [clinicTemplateGroup] : [])];
-      document.getElementById("catalogCount").textContent = `${protocolRegistry.length + clinicTemplates.length} protocols`;
+      // body part -> family -> phases
+      const parts = new Map();
+      const add = (entry, key, source, label) => {
+        const part = protocolBodyPart(entry);
+        const family = protocolFamilyOf(entry.protocol_title || entry.title || "Protocol");
+        if (!parts.has(part)) parts.set(part, new Map());
+        const fams = parts.get(part);
+        if (!fams.has(family)) fams.set(family, { source, items: [] });
+        fams.get(family).items.push({ key, entry, label });
+      };
+      protocolRegistry.forEach(entry => add(entry, "registry:" + entry.id,
+        entry.type === "surgeon" ? String(entry.source || "Surgeon") : "Clinic standard",
+        entry.type === "surgeon" ? phaseOptionLabel(entry) : protocolOptionLabel(entry)));
+      clinicTemplates.forEach(entry => add(entry, "template:" + entry.id, "Your template", protocolOptionLabel(entry)));
+      const order = BODY_PARTS.filter(p => parts.has(p));
+      const familyCount = part => parts.get(part).size;
+      document.getElementById("catalogCount").textContent = `${order.reduce((n, p) => n + familyCount(p), 0)} protocols`;
+      const chip = (label, active, fn, count) => `<button type="button" onclick="${fn}" aria-pressed="${active}" class="quick-chip shrink-0${active ? " active" : ""}">${escapeHtml(label)}${count != null ? ` <span class="opacity-70">${count}</span>` : ""}</button>`;
+      const shown = protocolBodyFilter && parts.has(protocolBodyFilter) ? [protocolBodyFilter] : order;
+      const phaseRow = it => {
+        const lvl = window.PWSuggest ? PWSuggest.detectLevel(it.entry.protocol_title || "") : 0;
+        const n = (it.entry.exercise_ids || []).length;
+        return `<div class="proto-row">
+          ${lvl && window.PWPhases ? PWPhases.badge(lvl) : ""}
+          <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-pw-ink">${escapeHtml(it.label)}</span>${n ? `<span class="block text-[11.5px] text-pw-muted">${n} exercise${n === 1 ? "" : "s"}</span>` : ""}</span>
+          <button type="button" class="btn-add px-3 py-1.5 text-[12px] shrink-0" onclick="loadProtocolFromPane('${it.key}', this)">Load</button>
+        </div>`;
+      };
       pane.innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5 pb-1" role="group" aria-label="Body part">
+          <span class="pw-eyebrow shrink-0 mr-0.5">Body part</span>
+          ${chip("All", !protocolBodyFilter, "setProtocolBodyFilter('')")}
+          ${order.map(p => chip(p, protocolBodyFilter === p, `setProtocolBodyFilter('${p}')`, familyCount(p))).join("")}
+        </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
           <p class="text-[12.5px] text-pw-muted">Load a protocol to fill the program with its exercises, precautions, and patient goals.</p>
           <button type="button" onclick="openProtocolIngestModal()" class="btn-alpine px-3 py-1.5 text-[12px]">Ingest MD Protocol</button>
-        </div>` + tiers.map(tier => {
-        const items = groups.get(tier);
-        return `<details class="proto-group"${tiers.length <= 3 ? " open" : ""}>
-          <summary><span class="font-semibold text-pw-ink">${escapeHtml(tier)}</span><span class="text-[12px] text-pw-muted">${items.length} ${items.length === 1 ? "phase" : "phases"}</span></summary>
-          <div class="proto-rows">${items.map(it => {
-            const lvl = window.PWSuggest ? PWSuggest.detectLevel(it.entry.protocol_title || "") : 0;
-            const n = (it.entry.exercise_ids || []).length;
-            return `<div class="proto-row">
-              ${lvl && window.PWPhases ? PWPhases.badge(lvl) : ""}
-              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-pw-ink">${escapeHtml(it.label)}</span>${n ? `<span class="block text-[11.5px] text-pw-muted">${n} exercise${n === 1 ? "" : "s"}</span>` : ""}</span>
-              <button type="button" class="btn-add px-3 py-1.5 text-[12px] shrink-0" onclick="loadProtocolFromPane('${it.key}', this)">Load</button>
-            </div>`;
-          }).join("")}</div>
-        </details>`;
+        </div>` + shown.map(part => {
+        const fams = [...parts.get(part).entries()].sort((a, b) => (a[1].source === "Clinic standard") - (b[1].source === "Clinic standard") || a[0].localeCompare(b[0]));
+        return `<section class="space-y-2 pt-1">
+          <h3 class="proto-part">${escapeHtml(part)}</h3>
+          ${fams.map(([family, f]) => `<details class="proto-group"${protocolBodyFilter && fams.length <= 2 ? " open" : ""}>
+            <summary><span class="min-w-0"><span class="font-semibold text-pw-ink">${escapeHtml(family)}</span> <span class="proto-source">${escapeHtml(f.source)}</span></span><span class="text-[12px] text-pw-muted shrink-0">${f.items.length} ${f.items.length === 1 ? "phase" : "phases"}</span></summary>
+            <div class="proto-rows">${f.items.map(phaseRow).join("")}</div>
+          </details>`).join("")}
+        </section>`;
       }).join("");
     }
 
