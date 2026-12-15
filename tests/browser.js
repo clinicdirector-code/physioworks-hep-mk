@@ -116,8 +116,14 @@ function watchConsole(page) {
       const card = await page.evaluate(() => document.getElementById("catalogList").innerText);
       assert.match(card, /BLOCKED/);
       assert.match(card, /Ankle pumps not allowed/);
-      const panel = await page.$eval("#safetyPanel", el => !el.classList.contains("hidden") && el.innerText);
-      assert.match(panel, /Ankle pumps not allowed/);
+      // The protocol safety banner was removed; while browsing (no search), blocked exercises are hidden.
+      const hidden = await page.evaluate(() => {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("searchInput").dispatchEvent(new Event("input"));
+        return { listed: document.getElementById("catalogList").innerText.includes("Ankle Pumps"), note: document.getElementById("hiddenBlockedNote").innerText };
+      });
+      assert.strictEqual(hidden.listed, false);
+      assert.match(hidden.note, /hidden by your precautions/);
     });
 
     await test("blocked add is refused without an override note", async () => {
