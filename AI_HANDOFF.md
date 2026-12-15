@@ -18,6 +18,13 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Completed Today
 
+### 2026-12-15 (fifth round, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
+
+- **Every exercise has a type.** New `exerciseType` in `exercises.json`: Passive ROM 11, Assisted ROM 21, Active ROM 52, Stretch 80, Resistance 293, Balance 25, Plyometric and agility 67, Gait and cardio 12, Vestibular 47. New `contraction` for every Resistance exercise: isometric 48, concentric 234, eccentric 11; 8 deceleration and landing drills are Plyometric and agility with contraction eccentric. Assigned from the movement profile, tags, and names, then hand-checked for edge cases (core marches are Resistance, bikes are Gait and cardio, tandem walking is Balance). The fields sit before `movementType`, so `classify_catalog.js --check` stays clean. Tags now include "concentric" or "eccentric" for search.
+- **Builder filters.** New Type row (All types, the 9 types) and Contraction chips (Isometric, Concentric, Eccentric), one at a time, combined with body area, phase, and search. "More filters" opens focus chips that stack: Pain management, No equipment, Band, Weights, Non-weight-bearing, Weight-bearing, Open chain, Closed chain, Impact. Library cards and the detail view show the type, such as "Resistance · Eccentric".
+- **Docs.** `docs/exercise_phases.md` Type column now shows `exerciseType` and `contraction` for review.
+- **Checks.** `tests/run.js` 33/33 (new: every exercise has a valid type, every Resistance exercise has a contraction). Browser suite 12/13 (QR test blocked by the sandbox). No exercises were added.
+
 ### 2026-12-15 (fourth round, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
 
 - **Patient goals in plain words.** Each Dr. Carson protocol phase with criteria (76 of 77; Achilles phase 1 has none) now has `criteria_patient` in `protocols.json`: one goal per line, no clinician shorthand, with headings such as "Before you start jogging:". Loading a protocol fills the "To move to" box with these goals for the chosen phase, and the goals follow the phase picker. The clinician sees the source ("From the ACL Reconstruction protocol" or "Default COMEBACK goals"), and a warning shows when edited text was written for a different phase. The "Use the protocol's criteria" button is gone; "Use the ... goals for Phase N" resets the text.
@@ -159,6 +166,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 - **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` or `phase_max` that is wrong.
 - **Database and hosting decision:** see `docs/database_plan.md`. If hosting stays on GitHub Pages, create a Supabase project (steps and SQL in the doc), then a code PR wires it in (Karl's 1-tap).
+- **Clinician review of exercise types:** check the Type column in `docs/exercise_phases.md`; only 19 exercises are tagged eccentric, by design (eccentric focus only).
 - **Clinician review of patient goals:** `criteria_patient` in `protocols.json` rewrites Dr. Carson's criteria for patients; a clinician should confirm the wording matches each test.
 - **324 drawings needed** (319 new exercises, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md`, `batch_20_dec_2026_review_2.md`, and `batch_21_dec_2026_phase7.md`.
 - **Phase 7 depth is uneven:** elbow/wrist, hand, neck, and vestibular have 4 to 5 phase 7 starters each versus 23 to 25 for hip, knee, and ankle. Clinician to add sport-specific ones as needed.

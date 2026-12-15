@@ -386,6 +386,17 @@ test("Every protocol phase with criteria has plain-language patient goals, trans
   assert.ok(count >= 70, "only " + count + " protocol phases have goals");
 });
 
+test("Every exercise has one exercise type, and every strengthening exercise has a contraction", () => {
+  const TYPES = ["Passive ROM", "Assisted ROM", "Active ROM", "Stretch", "Resistance", "Balance", "Plyometric and agility", "Gait and cardio", "Vestibular"];
+  catalog.forEach(e => {
+    assert.ok(TYPES.includes(e.exerciseType), e.id + " has type " + e.exerciseType);
+    if (e.exerciseType === "Resistance") assert.ok(["isometric", "concentric", "eccentric"].includes(e.contraction), e.id + " has no contraction");
+    if (e.contraction) assert.ok(["Resistance", "Plyometric and agility"].includes(e.exerciseType), e.id + " has a contraction but is " + e.exerciseType);
+    if (e.contraction === "isometric") assert.ok(e.isometric, e.id + " isometric mismatch");
+    if (e.exerciseType === "Passive ROM") assert.strictEqual(e.movementType, "PROM", e.id);
+  });
+});
+
 test("Goal lists split by line, or by sentence for a paragraph", () => {
   const PR = require("../scripts/progression.js");
   const lines = PR.goalLines("Before you start jogging:\nYou can hop.\n\nYou can squat.");

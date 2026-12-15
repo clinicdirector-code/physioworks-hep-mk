@@ -460,6 +460,9 @@
           <button onclick="setFilter('hand')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Hand</button>
           <button onclick="setFilter('vestibular')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Vestibular</button>
         </div>
+        <!-- Exercise type and focus filters -->
+        <div class="flex flex-wrap items-center gap-1.5" id="typeFilterContainer" role="group" aria-label="Filter by exercise type"></div>
+        <div class="hidden flex flex-wrap items-center gap-1.5" id="focusFilterContainer" role="group" aria-label="More filters"></div>
         <!-- COMEBACK phase filter: every exercise carries one phase (1-7), color coded -->
         <div class="flex flex-wrap items-center gap-1.5" id="phaseFilterContainer" role="group" aria-label="Filter by COMEBACK phase">
           <span class="pw-eyebrow mr-1">Phase</span>
@@ -860,6 +863,9 @@
     // --- 2. Reactive State ---
     let currentFilter = 'all';
     let currentPhaseFilter = 0; // 0 = every phase
+    let currentTypeFilter = ""; // "" = every type
+    const currentFocusFilters = new Set(); // all selected must match
+    let focusFiltersOpen = false;
     let showBlockedInLibrary = false;
 
     function toggleBlockedInLibrary() {
@@ -1095,6 +1101,7 @@
       loadClinicTemplates();
       renderProtocolPresets();
       renderPhaseFilter();
+      renderTypeFilters();
       await loadExercisesData();
       await loadProtocolRegistry();
       renderProtocolPresets();
@@ -1576,6 +1583,99 @@
       renderCatalog();
     }
 
+    // Exercise type (one at a time) and focus filters (any number, all must match).
+    // Each exercise has one exerciseType; strengthening exercises also have a contraction.
+    // Both are set in exercises.json, so a clinician can change any exercise there.
+    const TYPE_FILTERS = [
+      { key: "prom", label: "Passive ROM", title: "Passive range of motion: the therapist, the other arm, or a device moves the joint", test: e => e.exerciseType === "Passive ROM" },
+      { key: "aarom", label: "Assisted ROM", title: "Active assisted range of motion", test: e => e.exerciseType === "Assisted ROM" },
+      { key: "arom", label: "Active ROM", title: "Active range of motion, no added resistance", test: e => e.exerciseType === "Active ROM" },
+      { key: "stretch", label: "Stretch", title: "Stretches and flexibility", test: e => e.exerciseType === "Stretch" },
+      { key: "resisted", label: "Resistance", title: "Strengthening: body weight, band, or weights", test: e => e.exerciseType === "Resistance" },
+      { key: "balance", label: "Balance", title: "Balance and postural control", test: e => e.exerciseType === "Balance" },
+      { key: "plyo", label: "Plyometric and agility", title: "Hops, jumps, throws, cutting, and sprint work", test: e => e.exerciseType === "Plyometric and agility" },
+      { key: "gait", label: "Gait and cardio", title: "Walking, assistive devices, bike, and treadmill", test: e => e.exerciseType === "Gait and cardio" },
+      { key: "vestibular", label: "Vestibular", title: "Gaze, eye movement, habituation, and repositioning", test: e => e.exerciseType === "Vestibular" },
+      { key: "isometric", label: "Isometric", group: "contraction", title: "Strengthening holds with no joint movement", test: e => e.contraction === "isometric" },
+      { key: "concentric", label: "Concentric", group: "contraction", title: "Strengthening where the muscle shortens to lift (standard lift and lower)", test: e => e.contraction === "concentric" },
+      { key: "eccentric", label: "Eccentric", group: "contraction", title: "Eccentric focus: slow lowering, step-downs, landing, and deceleration", test: e => e.contraction === "eccentric" }
+    ];
+    const FOCUS_FILTERS = [
+      { key: "pain", label: "Pain management", test: e => (e.tags || []).includes("pain management") },
+      { key: "noequip", label: "No equipment", test: e => (e.tags || []).includes("no equipment") },
+      { key: "band", label: "Band", test: e => (e.tags || []).some(t => t === "band" || t === "rubber band") },
+      { key: "weights", label: "Weights", test: e => (e.tags || []).some(t => ["weights", "dumbbell", "kettlebell", "ankle weight", "medicine ball", "machine", "sled"].includes(t)) },
+      { key: "nwb", label: "Non-weight-bearing", test: e => !e.weightBearing },
+      { key: "wb", label: "Weight-bearing", test: e => !!e.weightBearing },
+      { key: "openchain", label: "Open chain", test: e => e.chain === "open" },
+      { key: "closedchain", label: "Closed chain", test: e => e.chain === "closed" },
+      { key: "impact", label: "Impact", test: e => !!e.impact }
+    ];
+
+    // "Resistance · Eccentric", "Active ROM", "Plyometric and agility · Eccentric"
+    function exerciseTypeLabel(ex) {
+      const t = ex.exerciseType || "";
+      const c = ex.contraction ? ex.contraction.charAt(0).toUpperCase() + ex.contraction.slice(1) : "";
+      return c ? `${t === "Plyometric and agility" ? "Plyometric" : t} · ${c}` : t;
+    }
+
+    function exerciseMatchesTypeFilters(e) {
+      if (currentTypeFilter) {
+        const t = TYPE_FILTERS.find(f => f.key === currentTypeFilter);
+        if (t && !t.test(e)) return false;
+      }
+      for (const key of currentFocusFilters) {
+        const f = FOCUS_FILTERS.find(x => x.key === key);
+        if (f && !f.test(e)) return false;
+      }
+      return true;
+    }
+
+    function renderTypeFilters() {
+      const wrap = document.getElementById("typeFilterContainer");
+      if (!wrap) return;
+      const chip = (f, active, onclick) => `<button type="button" onclick="${onclick}" aria-pressed="${active}" title="${escapeHtml(f.title || f.label)}" class="quick-chip shrink-0${active ? " active" : ""}">${escapeHtml(f.label)}</button>`;
+      const n = currentFocusFilters.size;
+      wrap.innerHTML = `<span class="pw-eyebrow shrink-0 mr-0.5">Type</span>`
+        + chip({ label: "All types", title: "Show every type" }, !currentTypeFilter, "setTypeFilter('')")
+        + TYPE_FILTERS.map((f, i) => (f.group && !(TYPE_FILTERS[i - 1] || {}).group ? `<span class="pw-eyebrow shrink-0 ml-1 mr-0.5" title="Contraction type for strengthening exercises">Contraction</span>` : "")
+          + chip(f, currentTypeFilter === f.key, `setTypeFilter('${f.key}')`)).join("")
+        + `<button type="button" onclick="toggleFocusFilters()" aria-expanded="${focusFiltersOpen}" class="quick-chip shrink-0 ml-1${n ? " active" : ""}">More filters${n ? ` (${n})` : ""} <span aria-hidden="true">${focusFiltersOpen ? "▴" : "▾"}</span></button>`;
+      const focus = document.getElementById("focusFilterContainer");
+      focus.classList.toggle("hidden", !focusFiltersOpen);
+      focus.innerHTML = FOCUS_FILTERS.map(f => chip(f, currentFocusFilters.has(f.key), `toggleFocusFilter('${f.key}')`)).join("")
+        + (n ? `<button type="button" class="pw-link text-[12px] ml-1" onclick="clearFocusFilters()">Clear</button>` : "");
+    }
+
+    function setTypeFilter(key) {
+      currentTypeFilter = currentTypeFilter === key ? "" : key;
+      renderTypeFilters();
+      renderCatalog();
+    }
+
+    function toggleFocusFilters() {
+      focusFiltersOpen = !focusFiltersOpen;
+      renderTypeFilters();
+    }
+
+    function toggleFocusFilter(key) {
+      if (currentFocusFilters.has(key)) currentFocusFilters.delete(key);
+      else {
+        // Opposites cannot both be on.
+        const pairs = { nwb: "wb", wb: "nwb", openchain: "closedchain", closedchain: "openchain" };
+        if (pairs[key]) currentFocusFilters.delete(pairs[key]);
+        currentFocusFilters.add(key);
+      }
+      renderTypeFilters();
+      renderCatalog();
+    }
+
+    function clearFocusFilters() {
+      currentFocusFilters.clear();
+      renderTypeFilters();
+      renderCatalog();
+    }
+
     // COMEBACK phase chips: All, then 1-7 in their phase colors.
     function renderPhaseFilter() {
       const wrap = document.getElementById("phaseFilterContainer");
@@ -1603,7 +1703,10 @@
       currentSearchTerm = "";
       currentFilter = "all";
       currentPhaseFilter = 0;
+      currentTypeFilter = "";
+      currentFocusFilters.clear();
       renderPhaseFilter();
+      renderTypeFilters();
       document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.toggle('active', btn.getAttribute('onclick') === "setFilter('all')"));
       renderCatalog();
       input.focus();
@@ -1881,6 +1984,7 @@
       let hiddenBlocked = 0;
       const filtered = catalogData.filter(item => {
         if (currentPhaseFilter && !exerciseFitsPhase(item, currentPhaseFilter)) return false;
+        if (!exerciseMatchesTypeFilters(item)) return false;
         const matchesCategory = (currentFilter === 'all') ||
                                 (currentFilter === 'starter' && item.starter) ||
                                 (item.category === currentFilter) ||
@@ -1902,7 +2006,7 @@
       }
       const countLabel = document.getElementById("catalogCount");
       if (countLabel) {
-        const scoped = currentSearchTerm || currentFilter !== "all" || currentPhaseFilter;
+        const scoped = currentSearchTerm || currentFilter !== "all" || currentPhaseFilter || currentTypeFilter || currentFocusFilters.size;
         countLabel.textContent = currentPhaseFilter
           ? `${filtered.length} fit phase ${currentPhaseFilter} · ${startHere} start there`
           : scoped
@@ -1951,7 +2055,7 @@
             ? `<p class="text-[11px] text-amber-800 mt-1">${escapeHtml(reasonText(warnReasons[0]))}</p>`
             : "";
         // One plain type label per card (the old card showed both "STRENGTH" and "RESISTED").
-        const typeLabel = { Resisted: ex.isometric ? "Isometric" : "Strength", Stretch: "Stretch", AROM: "Active ROM", AAROM: "Assisted ROM", PROM: "Passive ROM" }[ex.movementType] || "";
+        const typeLabel = exerciseTypeLabel(ex);
         const typeBadge = typeLabel ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">${escapeHtml(typeLabel.toUpperCase())}</span>` : "";
         const thumbs = exerciseFigureTags(ex, "w-[96px] h-[72px] sm:w-[128px] sm:h-[96px] flex-shrink-0");
         const card = document.createElement("div");
@@ -2045,7 +2149,7 @@
             <div class="min-w-0 space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">${window.PWPhases ? PWPhases.badge(ex.phase) : ""}<span class="text-[12px] text-pw-muted font-medium">${escapeHtml(phaseRangeText(ex))}</span></div>
               <h2 class="text-lg font-semibold text-pw-ink leading-snug">${escapeHtml(ex.name)}</h2>
-              <p class="text-[12.5px] text-pw-muted">${escapeHtml(areas.join(", "))} · ${escapeHtml(ex.movementType || "")}</p>
+              <p class="text-[12.5px] text-pw-muted">${escapeHtml(areas.join(", "))} · ${escapeHtml(exerciseTypeLabel(ex) || ex.movementType || "")}</p>
             </div>
             <button type="button" onclick="closeExerciseDetail()" class="pw-icon-btn -mr-1" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
           </div>
