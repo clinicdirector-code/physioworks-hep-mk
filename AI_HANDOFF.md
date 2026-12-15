@@ -18,6 +18,15 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Completed Today
 
+### 2026-12-15 (fourth round, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
+
+- **Patient goals in plain words.** Each Dr. Carson protocol phase with criteria (76 of 77; Achilles phase 1 has none) now has `criteria_patient` in `protocols.json`: one goal per line, no clinician shorthand, with headings such as "Before you start jogging:". Loading a protocol fills the "To move to" box with these goals for the chosen phase, and the goals follow the phase picker. The clinician sees the source ("From the ACL Reconstruction protocol" or "Default COMEBACK goals"), and a warning shows when edited text was written for a different phase. The "Use the protocol's criteria" button is gone; "Use the ... goals for Phase N" resets the text.
+- **Phase mapping fix.** `PWSuggest.detectLevel` now maps a named protocol phase by its name, not its number: Meniscectomy phases 1 to 5 are COMEBACK 3 to 7, TKA phases 1 to 4 are 2 to 5, Rotator Cuff Repair and Shoulder Labrum "Deceleration" and "Return to Sport" are 6 and 7. Before this, those programs showed the wrong phase badge and next-phase text.
+- **Patient page.** The phase card shows "Your goals to reach Phase N" with the next phase's colored chip and the goals as a checklist, plus "Your therapist checks these with you at your visits." Each Done tap gives a small burst of bubbles and a button pop (and a short vibration on phones that allow it). Finishing every exercise shows an "All done for today!" card under the last exercise with a confetti shower, a day streak, and a 7-day row. Done days are stored on the phone only (dates per access code, no health data). Motion is skipped when the phone asks for reduced motion. The printed handout lists the goals with check boxes.
+- **Translations.** 7 new UI strings and 125 goal lines in es, ru, uk.
+- **Database plan.** `docs/database_plan.md` has a new section for staying on GitHub Pages: Supabase setup steps and SQL (programs table with RLS on and no policies, `get_program` and `save_program` functions). Nothing is built; needs a Supabase project and Karl's 1-tap for the code change.
+- **Checks.** `tests/run.js` 32/32 (new: named phase mapping, every protocol phase has translated patient goals with no shorthand, goal splitting). Browser suite 12/13 (QR test blocked by the sandbox, as before). Gemini review not available here.
+
 ### 2026-12-15 (third round, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
 
 - **Phase 7 across every body area.** 38 new phase 7 exercises (catalog 570 to 608): shoulder (pull-ups, 90/90 plyo throws, reverse catch, overhead sport swing progression, one-arm overhead throw), elbow and wrist (wrist flick throws, leverage bar rotations, swing implement progression, forearm snap passes), hand (reactive one-hand catch, catch and squeeze, supported hang, finger band snaps, max towel wring), neck (partner perturbation, heavy band 4-way, reaction drill, quadruped reach), back and core (trap bar deadlift, max rotational throw, landmine rotation, carry medley, hanging knee raise), hip, knee, and ankle (single-leg box jump, lateral bound to sprint, single-leg broad jump, heavy hip thrust, depth jump, multidirectional and repeated lateral hops, acceleration starts, perturbed landings, single-leg sport task), and vestibular (catch while turning, head turns while running, cutting to visual targets, backpedal with head turns, dribble and scan). 56 exercises now start in phase 7 (was 18) and 144 fit phase 7. Stretch `phase_max` narrowed to the later of the Dr. Carson phase or start plus 3 (76 exercises), so the phase 7 list is no longer padded with early stretches.
@@ -149,7 +158,8 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 ## Pending Tasks
 
 - **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` or `phase_max` that is wrong.
-- **Database and hosting decision:** see `docs/database_plan.md` (Netlify recommended).
+- **Database and hosting decision:** see `docs/database_plan.md`. If hosting stays on GitHub Pages, create a Supabase project (steps and SQL in the doc), then a code PR wires it in (Karl's 1-tap).
+- **Clinician review of patient goals:** `criteria_patient` in `protocols.json` rewrites Dr. Carson's criteria for patients; a clinician should confirm the wording matches each test.
 - **324 drawings needed** (319 new exercises, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md`, `batch_20_dec_2026_review_2.md`, and `batch_21_dec_2026_phase7.md`.
 - **Phase 7 depth is uneven:** elbow/wrist, hand, neck, and vestibular have 4 to 5 phase 7 starters each versus 23 to 25 for hip, knee, and ankle. Clinician to add sport-specific ones as needed.
 - **Translations for round 3** (148 strings in es, ru, uk) are machine-quality and need fluent review like the rest.

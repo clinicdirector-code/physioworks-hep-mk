@@ -100,6 +100,13 @@
   // Reads "Phase 3", "phase IV", or a COMEBACK phase name from clinical text. 0 when none is found.
   function detectLevel(text) {
     var t = String(text || "").toLowerCase();
+    // A named protocol phase ("Phase 2: Progressive Overload") wins over its number,
+    // because some protocols number their phases differently from COMEBACK.
+    var named = t.match(/\bphase\s*(?:[1-7]|vii|vi|iv|v|iii|ii|i)\s*:\s*([^)\n]+)/);
+    if (named) {
+      if (/high level adult/.test(named[1])) return 5;
+      for (var j = 0; j < PHASE_WORDS.length; j++) if (PHASE_WORDS[j][1].test(named[1])) return PHASE_WORDS[j][0];
+    }
     var m = t.match(/\bphase\s*([1-7]|vii|vi|iv|v|iii|ii|i)\b/);
     if (m) return clampLevel(ROMAN[m[1]] || Number(m[1]));
     for (var k = 0; k < PHASE_WORDS.length; k++) if (PHASE_WORDS[k][1].test(t)) return PHASE_WORDS[k][0];

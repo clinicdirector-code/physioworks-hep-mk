@@ -351,6 +351,50 @@ test("Progression defaults exist for every phase and are translated", () => {
   });
 });
 
+test("Named protocol phases map to COMEBACK by name, not by the protocol's own number", () => {
+  assert.strictEqual(PWSuggest.detectLevel("Meniscectomy (Phase 1: Functional Restoration)"), 3);
+  assert.strictEqual(PWSuggest.detectLevel("Meniscectomy (Phase 2: Progressive Overload)"), 4);
+  assert.strictEqual(PWSuggest.detectLevel("Rotator Cuff Repair (Phase 5: Deceleration)"), 6);
+  assert.strictEqual(PWSuggest.detectLevel("TKA (Phase 4: High Level Adult)"), 5);
+  assert.strictEqual(PWSuggest.detectLevel("Rotator Cuff Repair (Phase 2: Supraspinatus Precautions:)"), 2);
+  assert.strictEqual(PWSuggest.detectLevel("Rotator Cuff Progressive Strengthening (Phase 3)"), 3);
+});
+
+test("Every protocol phase with criteria has plain-language patient goals, translated", () => {
+  const protocols = require("../protocols.json");
+  const PR = require("../scripts/progression.js");
+  const vm = require("vm");
+  const sandbox = { window: {}, document: { querySelector: () => null, head: { appendChild() {} } }, Promise };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "scripts", "i18n.js"), "utf8"), sandbox);
+  ["es", "ru", "uk"].forEach(code => vm.runInContext(fs.readFileSync(path.join(ROOT, "i18n", code + ".js"), "utf8"), sandbox));
+  let count = 0;
+  protocols.forEach(e => {
+    const crit = String(e.criteria || "").trim();
+    if (!crit || /^N\/A/.test(crit)) return;
+    assert.ok(e.criteria_patient, e.id + " has no patient goals");
+    count++;
+    const goals = PR.goalLines(e.criteria_patient);
+    assert.ok(goals.filter(g => !g.heading).length >= 2, e.id + " has fewer than 2 goals");
+    goals.forEach(g => {
+      assert.ok(!/\u2014/.test(g.text), e.id + " has an em dash");
+      assert.ok(!/\b(SLR|SLS|LOB|AROM|PROM|LSI|RFD|UE|AD|ADLs?)\b/.test(g.text), e.id + " has clinician shorthand: " + g.text);
+      ["es", "ru", "uk"].forEach(code => assert.ok(sandbox.PWI18N.hasText(code, g.text), code + " missing goal: " + g.text));
+    });
+  });
+  assert.ok(count >= 70, "only " + count + " protocol phases have goals");
+});
+
+test("Goal lists split by line, or by sentence for a paragraph", () => {
+  const PR = require("../scripts/progression.js");
+  const lines = PR.goalLines("Before you start jogging:\nYou can hop.\n\nYou can squat.");
+  assert.deepStrictEqual(lines.map(g => g.heading), [true, false, false]);
+  const para = PR.goalLines(PR.defaultCriteria(3, "knee"));
+  assert.ok(para.length >= 3 && para.every(g => !g.heading && /\.$/.test(g.text)));
+  assert.deepStrictEqual(PR.goalLines("  "), []);
+});
+
 test("Round Out never suggests BPPV maneuvers unless the notes name BPPV", () => {
   const plain = PWSuggest.suggest({ catalog, program: [], text: "dizziness", focus: "vestibular", level: 1 });
   assert.ok(plain.suggestions.length >= 5);

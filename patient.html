@@ -121,6 +121,30 @@
       transition: width 220ms ease, background-color 220ms ease;
     }
     .progress-fill.is-complete { background: #0F766E; }
+    /* Goals to reach the next phase */
+    .goal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .goal-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.45; color: var(--pw-ink); }
+    .goal-list li .goal-dot { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; border: 2px solid var(--goal, var(--pw-blue)); position: relative; }
+    .goal-list li .goal-dot::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--goal, var(--pw-blue)); opacity: 0.35; }
+    .goal-list li.is-heading { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pw-muted); margin-top: 6px; }
+    .next-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--ph); background: var(--ph-tint); }
+    .next-chip .pw-phase-num { width: 20px; height: 20px; font-size: 11px; }
+    /* Check-off fun */
+    .done-toggle.pop { animation: pw-pop 360ms cubic-bezier(.3,1.6,.5,1); }
+    @keyframes pw-pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+    .pw-burst { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 60; border-radius: 50%; will-change: transform, opacity; }
+    .pw-burst.is-bubble { background: transparent; border: 2px solid currentColor; }
+    .pw-burst.is-confetti { border-radius: 2px; }
+    #celebrateCard { border-color: #99D5CC; background: linear-gradient(180deg, #F0FBF8 0%, #FFFFFF 100%); }
+    #celebrateCard.is-new { animation: pw-rise 520ms cubic-bezier(.2,1.2,.4,1); }
+    @keyframes pw-rise { 0% { transform: translateY(10px) scale(.97); opacity: 0; } 100% { transform: none; opacity: 1; } }
+    .celebrate-badge { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: #0F766E; color: #FFFFFF; flex: 0 0 52px; }
+    .week-row { display: flex; gap: 8px; }
+    .week-day { display: grid; justify-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--pw-muted); }
+    .week-day .wd-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #CFE7E2; display: grid; place-items: center; color: #FFFFFF; }
+    .week-day.is-done .wd-dot { background: #0F766E; border-color: #0F766E; }
+    .week-day.is-today { color: var(--pw-ink); }
+    @media (prefers-reduced-motion: reduce) { .done-toggle.pop, #celebrateCard.is-new { animation: none; } }
     .done-toggle {
       display: inline-flex;
       align-items: center;
@@ -260,8 +284,11 @@
         <span class="pw-eyebrow" style="color: var(--pw-blue)" data-i18n="yourPhase">Your phase</span>
         <span id="progressPhaseBadge"></span>
       </div>
-      <p id="progressNextTitle" class="text-sm font-semibold text-pw-ink"></p>
-      <p id="progressNextText" class="text-sm text-pw-ink leading-relaxed"></p>
+      <div id="progressGoals" class="hidden space-y-3 pt-1">
+        <p id="progressNextTitle" class="text-[15px] font-semibold text-pw-ink flex flex-wrap items-center gap-2"></p>
+        <ul id="progressGoalList" class="goal-list"></ul>
+        <p class="text-[12px] text-pw-muted" data-i18n="goalsNote">Your therapist checks these with you at your visits.</p>
+      </div>
     </div>
 
     <!-- Clinical Directives Banner -->
@@ -273,6 +300,20 @@
     <!-- Exercise Cards Container -->
     <div id="exerciseCardsList" class="space-y-4">
       <!-- Populated dynamically via JS -->
+    </div>
+
+    <div id="celebrateCard" class="hidden surface-card p-4 sm:p-5 space-y-4" role="status" aria-live="polite">
+      <div class="flex items-center gap-3">
+        <span class="celebrate-badge" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1L3.2 9.3l6.1-.9z"/></svg></span>
+        <div class="min-w-0">
+          <p class="font-display text-[19px] font-bold tracking-[-0.01em] text-pw-ink" data-i18n="allDoneTitle">All done for today!</p>
+          <p id="celebrateText" class="text-sm text-pw-ink-2"></p>
+        </div>
+      </div>
+      <div>
+        <p class="pw-eyebrow mb-2" data-i18n="thisWeek">This week</p>
+        <div id="weekRow" class="week-row"></div>
+      </div>
     </div>
 
   </main>
@@ -293,6 +334,7 @@
   <script src="./scripts/figure-fit.js"></script>
   <script src="./scripts/i18n.js"></script>
   <script src="./scripts/phases.js"></script>
+  <script src="./scripts/progression.js"></script>
   <script>
     function codeFromLocation() {
       const queryCode = new URLSearchParams(window.location.search).get("code");
@@ -818,8 +860,15 @@
           document.getElementById("progressPhaseBadge").innerHTML =
             `<span class="pw-phase" style="--ph:${ph.color};--ph-tint:${ph.tint}"><span class="pw-phase-num" aria-hidden="true">${ph.n}</span><span class="pw-phase-name">${escapeHtml(L.ui("phaseName" + ph.n))}</span></span>`;
           const next = PWPhases.get(ph.n + 1);
-          document.getElementById("progressNextTitle").textContent = program.nextStep ? (next ? L.ui("nextStepTitle", { n: next.n }) : L.ui("finalStepTitle")) : "";
-          document.getElementById("progressNextText").textContent = program.nextStep ? L.text(program.nextStep) : "";
+          const goals = program.nextStep && window.PWProgression ? PWProgression.goalLines(program.nextStep, t => L.text(t)) : [];
+          document.getElementById("progressGoals").classList.toggle("hidden", !goals.length);
+          const goalColor = (next || ph).color;
+          document.getElementById("progressNextTitle").innerHTML = next
+            ? `<span>${escapeHtml(L.ui("goalsTitle", { n: next.n }))}</span><span class="next-chip" style="--ph:${next.color};--ph-tint:${next.tint}"><span class="pw-phase-num" style="--ph:${next.color}">${next.n}</span>${escapeHtml(L.ui("phaseName" + next.n))}</span>`
+            : `<span>${escapeHtml(L.ui("finalGoalsTitle"))}</span>`;
+          document.getElementById("progressGoalList").innerHTML = goals.map(g => g.heading
+            ? `<li class="is-heading">${escapeHtml(g.text)}</li>`
+            : `<li style="--goal:${goalColor}"><span class="goal-dot" aria-hidden="true"></span><span>${escapeHtml(g.text)}</span></li>`).join("");
         }
       }
 
@@ -888,13 +937,157 @@
         if (checkbox) {
           checkbox.addEventListener("change", () => {
             card.classList.toggle("is-complete", checkbox.checked);
+            const wasAllDone = allDoneNow(container);
             updateSessionProgress();
-            writeHepDoneChecks(program.code, Array.from(container.querySelectorAll(".done-check")).map(c => c.checked));
+            const checks = Array.from(container.querySelectorAll(".done-check")).map(c => c.checked);
+            writeHepDoneChecks(program.code, checks);
+            if (checkbox.checked) celebrateCheck(checkbox.closest(".done-toggle"));
+            const nowAllDone = checks.length > 0 && checks.every(Boolean);
+            if (nowAllDone !== wasAllDone) recordDay(program.code, nowAllDone);
+            renderCelebration(program.code, nowAllDone, nowAllDone && !wasAllDone);
           });
         }
         container.appendChild(card);
       });
       updateSessionProgress();
+      const allChecked = exerciseCount > 0 && Array.from(container.querySelectorAll(".done-check")).every(c => c.checked);
+      if (allChecked) recordDay(program.code, true);
+      renderCelebration(program.code, allChecked, false);
+    }
+
+    // --- Check-off fun: a small burst on each Done, a celebration when the day is complete ---
+    // Days completed are kept on this device only (dates, no health data).
+    const BURST_COLORS = ["#0527AA", "#0F766E", "#F59E0B", "#E11D48", "#38BDF8", "#84CC16", "#8B5CF6"];
+    const reduceMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function allDoneNow(container) {
+      // Called before updateSessionProgress(), so the bar still shows the previous state.
+      const fill = document.getElementById("sessionProgressFill");
+      return !!(fill && fill.classList.contains("is-complete"));
+    }
+
+    function spawnParticle(x, y, opts) {
+      const el = document.createElement("span");
+      const size = opts.size;
+      el.className = "pw-burst " + (opts.kind === "bubble" ? "is-bubble" : opts.kind === "confetti" ? "is-confetti" : "");
+      el.style.width = size + "px";
+      el.style.height = (opts.kind === "confetti" ? size * 0.45 : size) + "px";
+      el.style.color = opts.color;
+      if (opts.kind !== "bubble") el.style.background = opts.color;
+      document.body.appendChild(el);
+      const anim = el.animate([
+        { transform: `translate(${x}px, ${y}px) rotate(0deg) scale(1)`, opacity: 1 },
+        { transform: `translate(${x + opts.dx}px, ${y + opts.dy}px) rotate(${opts.spin}deg) scale(${opts.endScale})`, opacity: 0 }
+      ], { duration: opts.duration, easing: opts.easing, delay: opts.delay || 0, fill: "forwards" });
+      anim.onfinish = () => el.remove();
+      setTimeout(() => el.remove(), opts.duration + (opts.delay || 0) + 200);
+    }
+
+    function celebrateCheck(target) {
+      if (target) {
+        target.classList.remove("pop");
+        void target.offsetWidth;
+        target.classList.add("pop");
+      }
+      if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) { /* not allowed */ } }
+      if (!target || reduceMotion() || !Element.prototype.animate) return;
+      const r = target.getBoundingClientRect();
+      const cx = r.left + 16, cy = r.top + r.height / 2;
+      for (let i = 0; i < 16; i++) {
+        const angle = (Math.PI * 2 * i) / 16 + Math.random() * 0.4;
+        const dist = 34 + Math.random() * 38;
+        const bubble = i % 3 === 0;
+        spawnParticle(cx, cy, {
+          kind: bubble ? "bubble" : "dot",
+          size: bubble ? 9 + Math.random() * 8 : 5 + Math.random() * 4,
+          color: BURST_COLORS[i % BURST_COLORS.length],
+          dx: Math.cos(angle) * dist, dy: Math.sin(angle) * dist - (bubble ? 18 : 0),
+          spin: 0, endScale: bubble ? 1.5 : 0.4,
+          duration: 520 + Math.random() * 260, easing: "cubic-bezier(.15,.7,.3,1)"
+        });
+      }
+    }
+
+    function confettiShower() {
+      if (navigator.vibrate) { try { navigator.vibrate([18, 40, 18]); } catch (e) { /* not allowed */ } }
+      if (reduceMotion() || !Element.prototype.animate) return;
+      const w = window.innerWidth, h = window.innerHeight;
+      for (let i = 0; i < 90; i++) {
+        spawnParticle(Math.random() * w, -20 - Math.random() * 60, {
+          kind: i % 5 === 0 ? "bubble" : "confetti",
+          size: 8 + Math.random() * 8,
+          color: BURST_COLORS[i % BURST_COLORS.length],
+          dx: (Math.random() - 0.5) * 160, dy: h * (0.7 + Math.random() * 0.4),
+          spin: (Math.random() - 0.5) * 900, endScale: 0.9,
+          duration: 1400 + Math.random() * 900, delay: Math.random() * 350,
+          easing: "cubic-bezier(.25,.6,.45,1)"
+        });
+      }
+    }
+
+    function daysKey(code) {
+      const c = String(code || "").trim().toUpperCase();
+      return c ? "hep_days_" + c : "";
+    }
+
+    function readDays(code) {
+      const key = daysKey(code);
+      if (!key) return [];
+      try {
+        const v = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(v) ? v.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)) : [];
+      } catch (e) { return []; }
+    }
+
+    function recordDay(code, done) {
+      const key = daysKey(code);
+      if (!key) return;
+      const today = hepLocalDateStamp();
+      let days = readDays(code).filter(d => d !== today);
+      if (done) days.push(today);
+      days = days.sort().slice(-60);
+      try { localStorage.setItem(key, JSON.stringify(days)); } catch (e) { /* private mode */ }
+    }
+
+    function dateStamp(d) {
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function streakCount(days) {
+      const set = new Set(days);
+      let n = 0;
+      const d = new Date();
+      while (set.has(dateStamp(d))) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    }
+
+    function renderCelebration(code, allDone, isNew) {
+      const card = document.getElementById("celebrateCard");
+      if (!card) return;
+      card.classList.toggle("hidden", !allDone);
+      if (!allDone) return;
+      const days = readDays(code);
+      const streak = streakCount(days);
+      document.getElementById("celebrateText").textContent = streak > 1 ? L.ui("streakDays", { n: streak }) : L.ui("streakFirst");
+      const set = new Set(days);
+      let fmt;
+      try { fmt = new Intl.DateTimeFormat(patientLang || "en", { weekday: "narrow" }); } catch (e) { fmt = null; }
+      const row = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const done = set.has(dateStamp(d));
+        const label = fmt ? fmt.format(d) : "";
+        row.push(`<span class="week-day${done ? " is-done" : ""}${i === 0 ? " is-today" : ""}"><span class="wd-dot">${done ? '<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>' : ""}</span>${escapeHtml(label)}</span>`);
+      }
+      document.getElementById("weekRow").innerHTML = row.join("");
+      if (isNew) {
+        card.classList.remove("is-new");
+        void card.offsetWidth;
+        card.classList.add("is-new");
+        confettiShower();
+        setTimeout(() => card.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "nearest" }), 250);
+      }
     }
   </script>
 </body>

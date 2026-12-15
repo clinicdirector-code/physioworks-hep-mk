@@ -86,6 +86,11 @@
       .print-callout { padding: 0.05in 0.1in; border: 2px solid #111827; border-radius: 8px; }
       .print-callout-title { font-size: 9pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #111827; }
       .print-callout-item { font-size: 11pt; font-weight: 600; color: #000; }
+      .print-goal-list { margin: 0.03in 0 0 0; padding-left: 0.2in; list-style: none; }
+      .print-goal-list li { position: relative; font-size: 10.5pt; color: #000; line-height: 1.35; }
+      .print-goal-list li::before { content: ""; position: absolute; left: -0.16in; top: 0.05in; width: 0.09in; height: 0.09in; border: 1.5px solid #111827; border-radius: 2px; }
+      .print-goal-list li.is-heading { font-weight: 700; margin-top: 0.04in; }
+      .print-goal-list li.is-heading::before { display: none; }
       .print-shadow-none, .alpine-panel, .btn-alpine, #catalogList > div { box-shadow: none !important; background: #fff !important; background-image: none !important; }
       .speed-lines { display: none !important; }
     }
@@ -540,11 +545,12 @@
             <p id="programPhaseHint" class="text-[11.5px] text-pw-muted"></p>
             <label class="block space-y-1">
               <span id="progressNextLabel" class="text-[12px] font-semibold text-pw-ink">To move to the next phase</span>
-              <textarea id="progressCriteriaInput" rows="3" oninput="onProgressEdit()" class="pw-field w-full px-3 py-2 text-[13px] leading-relaxed"></textarea>
+              <textarea id="progressCriteriaInput" rows="5" oninput="onProgressEdit()" class="pw-field w-full px-3 py-2 text-[13px] leading-relaxed"></textarea>
             </label>
+            <p id="progressSourceHint" class="text-[11.5px] text-pw-muted"></p>
+            <p id="progressStaleWarn" class="hidden rounded-md bg-amber-50 border border-amber-200 px-2.5 py-1.5 text-[12px] text-amber-900"></p>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="resetProgressCriteria()" class="btn-alpine px-3 py-1.5 text-[12px]">Use default wording</button>
-              <button type="button" id="useProtocolCriteriaBtn" onclick="useProtocolCriteria()" class="hidden btn-alpine px-3 py-1.5 text-[12px]">Use the protocol's criteria</button>
+              <button type="button" id="resetProgressBtn" onclick="resetProgressCriteria()" class="btn-alpine px-3 py-1.5 text-[12px]">Use default wording</button>
             </div>
           </div>
           <div id="safetyPanel" class="hidden" aria-live="polite"></div>
@@ -1494,6 +1500,8 @@
         directives: [...currentProgramState.directives],
         phase: currentProgramState.phase || 0,
         progressEdited: !!currentProgramState.progressEdited,
+        progressEditedPhase: currentProgramState.progressEditedPhase || 0,
+        protocolFamily: protocolFamily || "",
         progressShow: currentProgramState.progressShow !== false,
         progressText: document.getElementById("progressCriteriaInput") ? document.getElementById("progressCriteriaInput").value : "",
         lang: patientLanguage(),
@@ -1536,6 +1544,8 @@
       currentProgramState.directives = Array.isArray(data.directives) ? [...data.directives] : [];
       currentProgramState.phase = Number(data.phase) || 0;
       currentProgramState.progressEdited = !!data.progressEdited;
+      currentProgramState.progressEditedPhase = Number(data.progressEditedPhase) || 0;
+      protocolFamily = String(data.protocolFamily || "");
       currentProgramState.progressShow = data.progressShow !== false;
       document.getElementById("progressShowPatient").checked = currentProgramState.progressShow;
       if (currentProgramState.progressEdited) document.getElementById("progressCriteriaInput").value = data.progressText || "";
@@ -2161,7 +2171,21 @@
 
     // --- 4e. Phase and next step (progression) ---
     // currentProgramState.phase: 0 = follow the notes and exercises; 1-7 = set by the clinician.
-    let protocolCriteriaText = "";
+    // Protocol family ("ACL Reconstruction") when a Dr. Carson protocol is loaded, so the
+    // patient goals can follow the phase picker.
+    let protocolFamily = "";
+
+    function protocolFamilyOf(title) {
+      return String(title || "").split("(")[0].trim();
+    }
+
+    // Plain-language goals from the loaded protocol for a COMEBACK phase, or "".
+    function protocolGoalsFor(phase) {
+      if (!protocolFamily || !Array.isArray(protocolRegistry) || !window.PWSuggest) return "";
+      const hit = protocolRegistry.find(e => protocolFamilyOf(e.protocol_title) === protocolFamily
+        && e.criteria_patient && PWSuggest.detectLevel(e.protocol_title) === phase);
+      return hit ? hit.criteria_patient : "";
+    }
 
     function programFocusRegion() {
       if (!window.PWSuggest) return "";
@@ -2185,6 +2209,8 @@
     }
 
     function defaultProgressText() {
+      const fromProtocol = protocolGoalsFor(programPhase());
+      if (fromProtocol) return fromProtocol;
       return window.PWProgression ? PWProgression.defaultCriteria(programPhase(), programFocusRegion()) : "";
     }
 
@@ -2201,7 +2227,18 @@
       document.getElementById("progressNextLabel").textContent = next ? `To move to Phase ${next.n} (${next.name})` : "To finish and keep it up";
       const input = document.getElementById("progressCriteriaInput");
       if (!currentProgramState.progressEdited) input.value = defaultProgressText();
-      document.getElementById("useProtocolCriteriaBtn").classList.toggle("hidden", !protocolCriteriaText);
+      const fromProtocol = !!protocolGoalsFor(phase);
+      document.getElementById("progressSourceHint").textContent = currentProgramState.progressEdited
+        ? "Edited by you. One goal per line; the patient sees them as a checklist."
+        : (fromProtocol
+          ? `From the ${protocolFamily} protocol, in plain words for the patient. One goal per line; edit freely.`
+          : "Default COMEBACK goals in plain words. One goal per line; edit freely.");
+      document.getElementById("resetProgressBtn").textContent = fromProtocol ? `Use the ${protocolFamily} goals for Phase ${phase}` : `Use default wording for Phase ${phase}`;
+      const stale = document.getElementById("progressStaleWarn");
+      const editedFor = currentProgramState.progressEditedPhase || 0;
+      const isStale = !!currentProgramState.progressEdited && editedFor && editedFor !== phase;
+      stale.classList.toggle("hidden", !isStale);
+      if (isStale) stale.textContent = `This text was written for Phase ${editedFor}, but the program is now Phase ${phase}. Update it, or tap the button below to replace it.`;
     }
 
     function setProgramPhase(n) {
@@ -2213,6 +2250,8 @@
     function onProgressEdit() {
       const value = document.getElementById("progressCriteriaInput").value;
       currentProgramState.progressEdited = value.trim() !== defaultProgressText().trim();
+      currentProgramState.progressEditedPhase = currentProgramState.progressEdited ? programPhase() : 0;
+      renderProgression();
       saveCurrentProgramLocally();
     }
 
@@ -2223,14 +2262,8 @@
 
     function resetProgressCriteria() {
       currentProgramState.progressEdited = false;
+      currentProgramState.progressEditedPhase = 0;
       renderProgression();
-      saveCurrentProgramLocally();
-    }
-
-    function useProtocolCriteria() {
-      if (!protocolCriteriaText) return;
-      document.getElementById("progressCriteriaInput").value = protocolCriteriaText;
-      currentProgramState.progressEdited = true;
       saveCurrentProgramLocally();
     }
 
@@ -2434,7 +2467,7 @@
       const criteriaEl = document.getElementById("clinicianCriteriaText");
       if (phaseEl) phaseEl.textContent = "";
       if (criteriaEl) criteriaEl.textContent = "";
-      protocolCriteriaText = "";
+      protocolFamily = "";
     }
 
     // Patient handout gets precautions only. Phase windows and progression criteria stay in the builder.
@@ -2450,7 +2483,10 @@
       const criteriaEl = document.getElementById("clinicianCriteriaText");
       if (phaseEl) phaseEl.textContent = phase ? "Phase: " + phase : "";
       if (criteriaEl) criteriaEl.textContent = criteria ? "Criteria to progress: " + criteria : "";
-      protocolCriteriaText = criteria;
+      const family = protocolFamilyOf(entry && entry.protocol_title);
+      protocolFamily = family && Array.isArray(protocolRegistry) && protocolRegistry.some(e => e.criteria_patient && protocolFamilyOf(e.protocol_title) === family) ? family : "";
+      if (!onlyIfEmpty || !currentProgramState.progressEdited) { currentProgramState.progressEdited = false; currentProgramState.progressEditedPhase = 0; }
+      if (typeof renderProgression === "function") renderProgression();
       if (box) box.classList.toggle("hidden", !phase && !criteria);
     }
 
@@ -2914,7 +2950,7 @@
         const ph = PWPhases.get(programPhase());
         if (ph) snippet += `COMEBACK phase: ${ph.n} (${ph.name})\n`;
         const nextStep = document.getElementById("progressCriteriaInput").value.trim();
-        if (nextStep) snippet += `Criteria to progress: ${nextStep}\n`;
+        if (nextStep) snippet += `Criteria to progress: ${nextStep.replace(/:\s*\n+\s*/g, ": ").replace(/\s*\n+\s*/g, "; ")}\n`;
       }
       const editedCues = currentProgram.filter(item => cuesEdited(item));
       if (editedCues.length) snippet += `Instructions edited for this patient: ${editedCues.map(item => item.name).join(", ")}\n`;
@@ -3075,7 +3111,8 @@
         box.className = "page-break-avoid print-callout";
         box.innerHTML = `
           <p class="print-callout-title">${escapeHtml(T.ui("yourPhase"))}: ${escapeHtml(T.ui("phaseN", { n: ph.n }))} · ${escapeHtml(T.ui("phaseName" + ph.n))}</p>
-          ${printProgress.nextStep ? `<p class="print-callout-item mt-1"><strong>${escapeHtml(nextPh ? T.ui("nextStepTitle", { n: nextPh.n }) : T.ui("finalStepTitle"))}</strong> ${escapeHtml(T.text(printProgress.nextStep))}</p>` : ""}
+          ${printProgress.nextStep ? `<p class="print-callout-item mt-1"><strong>${escapeHtml(nextPh ? T.ui("goalsTitle", { n: nextPh.n }) : T.ui("finalGoalsTitle"))}</strong></p>
+          <ul class="print-goal-list">${PWProgression.goalLines(printProgress.nextStep, t => T.text(t)).map(g => g.heading ? `<li class="is-heading">${escapeHtml(g.text)}</li>` : `<li>${escapeHtml(g.text)}</li>`).join("")}</ul>` : ""}
         `;
         printSheet.appendChild(box);
       }

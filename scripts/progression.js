@@ -51,5 +51,23 @@
     return allDefaults().indexOf(t) !== -1;
   }
 
-  return { defaultCriteria: defaultCriteria, allDefaults: allDefaults, isDefault: isDefault, group: group };
+  // Split "to move on" text into goals for a checklist. One goal per line; a single
+  // paragraph is split into sentences. A line ending in ":" is a heading.
+  // translate(text) returns the patient's language (whole text first, then line by line).
+  function goalLines(text, translate) {
+    var tr = typeof translate === "function" ? translate : function (x) { return x; };
+    var raw = String(text || "").trim();
+    if (!raw) return [];
+    var parts;
+    if (raw.indexOf("\n") !== -1) {
+      parts = raw.split(/\n+/).map(function (l) { return tr(l.trim()); });
+    } else {
+      parts = String(tr(raw)).split(/(?<=[.!?\u3002])\s+(?=\S)/);
+    }
+    return parts.map(function (l) { return String(l).trim(); }).filter(Boolean).map(function (l) {
+      return { text: l, heading: /:$/.test(l) };
+    });
+  }
+
+  return { defaultCriteria: defaultCriteria, allDefaults: allDefaults, isDefault: isDefault, group: group, goalLines: goalLines };
 });
