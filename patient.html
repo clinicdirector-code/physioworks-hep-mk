@@ -237,9 +237,9 @@
       <p class="text-sm text-pw-muted mt-2 max-w-[300px] mx-auto leading-relaxed" data-i18n="enterHelp">Enter the access code printed at the top of your exercise handout.</p>
       <div class="flex max-w-sm mx-auto gap-2 mt-6">
         <label for="manualCodeInput" class="sr-only">Access code</label>
-        <input type="text" id="manualCodeInput" placeholder="PW-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"
+        <input type="text" id="manualCodeInput" placeholder="PW-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"
                class="flex-1 min-w-0 px-4 py-3 text-center text-base font-mono font-bold tracking-[0.12em] uppercase bg-white border border-[#CFD5E3] rounded-xl text-pw-ink focus:outline-none focus:ring-4 focus:ring-blue-700/10 focus:border-blue-700">
-        <button onclick="submitManualCode()" class="btn-signal px-6 py-3 text-sm rounded-xl transition" data-i18n="view">View</button>
+        <button id="manualCodeBtn" onclick="submitManualCode()" class="btn-signal px-6 py-3 text-sm rounded-xl transition" data-i18n="view">View</button>
       </div>
       <p class="text-xs text-pw-muted mt-6" data-i18n="enterFooter">Questions about an exercise? Ask your physical therapist at your next visit.</p>
     </div>
@@ -335,6 +335,7 @@
   <script src="./scripts/i18n.js"></script>
   <script src="./scripts/phases.js"></script>
   <script src="./scripts/progression.js"></script>
+  <script src="./scripts/cloud-sync.js"></script>
   <script>
     function codeFromLocation() {
       const queryCode = new URLSearchParams(window.location.search).get("code");
@@ -422,6 +423,7 @@
         try {
           const program = await programFromPayload(payloadFromCompact(compact));
           if (!program.code) program.code = codeFromLocation();
+          program.compact = compact;
           if (program.code) localStorage.setItem("PW_HEP_" + program.code, JSON.stringify(program));
           renderProgram(program);
           return;
@@ -721,13 +723,42 @@
       if (lastProgram) renderProgram(lastProgram, { keepChecks: true });
     }
 
+    // A code not on this phone yet is looked up online (scripts/cloud-sync.js).
+    // A code already on the phone opens right away, then quietly picks up a newer online copy.
+    async function programFromCloud(code, compact) {
+      const program = await programFromPayload(payloadFromCompact(compact));
+      program.code = program.code || code;
+      program.compact = compact;
+      localStorage.setItem("PW_HEP_" + program.code, JSON.stringify(program));
+      return program;
+    }
+
     function loadProgram(code) {
       const raw = localStorage.getItem("PW_HEP_" + code);
-      if (!raw) {
-        alert(L.ui("notFound", { code }));
+      const cloud = window.PWCloud && PWCloud.enabled() && PWCloud.CODE_RE.test(code);
+      if (raw) {
+        const local = JSON.parse(raw);
+        renderProgram(local);
+        if (cloud) {
+          PWCloud.load(code).then(async compact => {
+            if (!compact || compact === local.compact) return;
+            const fresh = await programFromCloud(code, compact);
+            renderProgram(fresh);
+          }).catch(() => { /* offline: keep the saved copy */ });
+        }
         return;
       }
-      renderProgram(JSON.parse(raw));
+      if (!cloud) { alert(L.ui("notFound", { code })); return; }
+      const btn = document.getElementById("manualCodeBtn");
+      if (btn) btn.disabled = true;
+      PWCloud.load(code).then(async compact => {
+        if (btn) btn.disabled = false;
+        if (!compact) { alert(L.ui("notFoundOnline", { code })); return; }
+        renderProgram(await programFromCloud(code, compact));
+      }).catch(() => {
+        if (btn) btn.disabled = false;
+        alert(L.ui("cloudOffline", { code }));
+      });
     }
 
     function renderClinicFooter(clinicKey) {

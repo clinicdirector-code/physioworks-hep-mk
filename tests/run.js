@@ -397,6 +397,14 @@ test("Every exercise has one exercise type, and every strengthening exercise has
   });
 });
 
+test("Shared codes: only well-formed codes reach the online database", async () => {
+  const C = require("../scripts/cloud-sync.js");
+  assert.ok(C.CODE_RE.test("PW-AB12") && C.CODE_RE.test("PW-AB12CD"));
+  assert.ok(!C.CODE_RE.test("PW-AB") && !C.CODE_RE.test("ab12cd") && !C.CODE_RE.test("PW-AB12CD34X"));
+  assert.ok(/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(C.CONFIG.url));
+  assert.ok(/^sb_publishable_/.test(C.CONFIG.key), "only the public key belongs in the repo");
+});
+
 test("Goal lists split by line, or by sentence for a paragraph", () => {
   const PR = require("../scripts/progression.js");
   const lines = PR.goalLines("Before you start jogging:\nYou can hop.\n\nYou can squat.");

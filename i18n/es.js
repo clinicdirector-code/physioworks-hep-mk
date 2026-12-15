@@ -12,6 +12,8 @@ PWI18N.register("es", {
 "streakDays": "Buen trabajo. Ya lleva {n} días seguidos.",
 "streakFirst": "Buen trabajo. Vuelva mañana para empezar una racha.",
 "thisWeek": "Esta semana",
+"notFoundOnline": "No se encontró ningún programa con el código {code}. Revise el código de su hoja, o escanee su código QR.",
+"cloudOffline": "No se pudo buscar el código {code}. Revise su conexión a internet e inténtelo de nuevo, o escanee el código QR de su hoja.",
 "phaseName1": "Calmar y proteger",
 "phaseName2": "Empezar a cargar",
 "phaseName3": "Moverse bien",

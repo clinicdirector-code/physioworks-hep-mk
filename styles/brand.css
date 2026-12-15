@@ -396,3 +396,33 @@ body {
 
 /* Library card already in the program */
 .pw-lib-card.is-added { box-shadow: inset 3px 0 0 var(--pw-blue); }
+
+/* Online status next to the access code */
+.cloud-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; white-space: nowrap; color: var(--pw-muted, #5B6785); }
+.cloud-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.cloud-status.is-ok { color: #0F766E; }
+.cloud-status.is-warn { color: #B45309; }
+.cloud-status.is-busy { color: var(--pw-blue, #0527AA); }
+
+/* Library tabs and folding filters */
+.lib-tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: #EEF1F8; }
+.lib-tab { padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 700; color: var(--pw-muted, #5B6785); }
+.lib-tab:hover { color: var(--pw-ink, #0B1533); }
+.lib-tab.active { background: #FFFFFF; color: var(--pw-ink, #0B1533); box-shadow: 0 1px 2px rgba(11, 21, 51, 0.12); }
+.lib-tab:focus-visible { outline: 2px solid var(--pw-blue); outline-offset: 2px; }
+.filters-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-strong, #CFD5E3); background: #FFFFFF; font-size: 12.5px; font-weight: 700; color: var(--pw-ink, #0B1533); }
+.filters-toggle:hover { border-color: var(--pw-blue); }
+.filters-toggle .filters-caret { transition: transform 150ms ease; }
+.filters-toggle.is-open .filters-caret { transform: rotate(180deg); }
+.filters-count { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--pw-blue); color: #FFFFFF; font-size: 11px; line-height: 18px; text-align: center; }
+.active-filter-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px 4px 10px; border-radius: 999px; background: var(--pw-blue-50, #EEF2FF); color: var(--pw-blue, #0527AA); font-size: 12px; font-weight: 600; }
+.active-filter-chip:hover { background: #DFE6FF; }
+.proto-group { border: 1px solid #E4E8F1; border-radius: 10px; background: #FFFFFF; }
+.proto-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; cursor: pointer; list-style: none; }
+.proto-group > summary::-webkit-details-marker { display: none; }
+.proto-group > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid #8A94AD; border-bottom: 2px solid #8A94AD; transform: rotate(45deg); margin-left: 4px; transition: transform 150ms ease; }
+.proto-group[open] > summary::after { transform: rotate(-135deg); }
+.proto-rows { border-top: 1px solid #EEF1F6; }
+.proto-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; }
+.proto-row + .proto-row { border-top: 1px solid #F2F4F8; }
+.proto-row > .pw-phase { flex: 0 0 150px; }

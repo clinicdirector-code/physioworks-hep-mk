@@ -18,6 +18,13 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Completed Today
 
+### 2026-12-15 (sixth round, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
+
+- **Shared access codes (Supabase).** New `scripts/cloud-sync.js` (project URL and publishable key, both public by design) and `docs/supabase_setup.sql` (programs table with RLS on and no policies, `get_program`, and `save_program` with a per-code edit token so only the computer that first saved a code can update it). The builder saves the scrubbed share payload when printing or opening Patient view, after `confirmSafeToShare`. A status next to the code shows Saved online, Changed (print or view to update), Code in use elsewhere, or Not saved online. The builder Open box and the patient code box look a code up online when it is not in the browser; a code already on the phone refreshes from the online copy in the background. New codes are 6 characters. **Pending:** the clinician has created the Supabase project but has not run the SQL yet, so online save and lookup fail until `docs/supabase_setup.sql` is run. Not tested against the live project: this sandbox blocks `*.supabase.co`; flows were tested against a fake that follows the same SQL rules.
+- **Library panel cleanup.** Exercises and Protocols tabs. Filters (Common, Area, Type, Contraction, More, Phase) fold behind a Filters button, closed by default and remembered per browser; active filters show as removable chips with Clear all. The Protocols tab lists every protocol by group with each phase's COMEBACK badge, exercise count, and Load; Ingest MD Protocol is there too. The Program panel's preset menu is unchanged.
+- **Em dashes removed from UI text** in protocol group names ("Dr. Carson: ACL Reconstruction"), the clinician notes label, and the dictation title.
+- **Checks.** `tests/run.js` 34/34. Browser suite 12/13 (QR test blocked by the sandbox, as before).
+
 ### 2026-12-15 (fifth round, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
 
 - **Every exercise has a type.** New `exerciseType` in `exercises.json`: Passive ROM 11, Assisted ROM 21, Active ROM 52, Stretch 80, Resistance 293, Balance 25, Plyometric and agility 67, Gait and cardio 12, Vestibular 47. New `contraction` for every Resistance exercise: isometric 48, concentric 234, eccentric 11; 8 deceleration and landing drills are Plyometric and agility with contraction eccentric. Assigned from the movement profile, tags, and names, then hand-checked for edge cases (core marches are Resistance, bikes are Gait and cardio, tandem walking is Balance). The fields sit before `movementType`, so `classify_catalog.js --check` stays clean. Tags now include "concentric" or "eccentric" for search.
@@ -165,7 +172,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 ## Pending Tasks
 
 - **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` or `phase_max` that is wrong.
-- **Database and hosting decision:** see `docs/database_plan.md`. If hosting stays on GitHub Pages, create a Supabase project (steps and SQL in the doc), then a code PR wires it in (Karl's 1-tap).
+- **Run `docs/supabase_setup.sql` in the Supabase SQL Editor** (project created, SQL not run yet). Then test Saved online and a code typed on a fresh phone. Karl's 1-tap before this reaches `main`.
 - **Clinician review of exercise types:** check the Type column in `docs/exercise_phases.md`; only 19 exercises are tagged eccentric, by design (eccentric focus only).
 - **Clinician review of patient goals:** `criteria_patient` in `protocols.json` rewrites Dr. Carson's criteria for patients; a clinician should confirm the wording matches each test.
 - **324 drawings needed** (319 new exercises, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md`, `batch_20_dec_2026_review_2.md`, and `batch_21_dec_2026_phase7.md`.

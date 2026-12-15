@@ -1,0 +1,77 @@
+/*
+ * Shared access codes (Supabase). Lets a code open on any phone or computer.
+ *
+ * Stores only the compact share payload, the same scrubbed text the share link and QR
+ * already carry (exercise ids, doses, edited instructions, phase, next step, scrubbed notes).
+ * No patient fields. See docs/database_plan.md and docs/supabase_setup.sql.
+ *
+ * The publishable key is meant to be public. It can only call get_program and save_program;
+ * the table itself has row level security on and no policies.
+ *
+ * Works in the browser (window.PWCloud) and in Node (module.exports) for tests.
+ */
+(function (root, factory) {
+  var api = factory(root);
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.PWCloud = api;
+})(typeof window !== "undefined" ? window : this, function (root) {
+  var CONFIG = {
+    url: "https://tqxlzokoraybawwkstyy.supabase.co",
+    key: "sb_publishable_DrAYfDoW8mop-G8Mzgs51w_QBE9wjjc"
+  };
+  var TIMEOUT_MS = 8000;
+  var CODE_RE = /^PW-[A-Z0-9]{4,8}$/;
+
+  function enabled() {
+    return !!(CONFIG.url && CONFIG.key && typeof fetch === "function");
+  }
+
+  function rpc(name, body) {
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;
+    return fetch(CONFIG.url.replace(/\/$/, "") + "/rest/v1/rpc/" + name, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: CONFIG.key },
+      body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      if (timer) clearTimeout(timer);
+      if (!res.ok) return res.text().then(function (t) { throw new Error("cloud " + res.status + ": " + t.slice(0, 200)); });
+      return res.json();
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  // Random secret per code, kept on the device that made it. Only that device can update the saved copy.
+  function editToken(code) {
+    var key = "PW_CLOUD_TOKEN_" + code;
+    var store = root && root.localStorage;
+    var t = store ? store.getItem(key) : "";
+    if (t) return t;
+    var bytes = new Uint8Array(18);
+    if (root && root.crypto && root.crypto.getRandomValues) root.crypto.getRandomValues(bytes);
+    else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    t = Array.prototype.map.call(bytes, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    if (store) { try { store.setItem(key, t); } catch (e) { /* private mode */ } }
+    return t;
+  }
+
+  // Resolves "saved", "taken" (another device owns this code), or "off". Rejects on network errors.
+  function save(code, payload) {
+    code = String(code || "").toUpperCase();
+    if (!enabled() || !CODE_RE.test(code) || !payload) return Promise.resolve("off");
+    return rpc("save_program", { p_code: code, p_payload: String(payload), p_token: editToken(code) })
+      .then(function (ok) { return ok === true ? "saved" : "taken"; });
+  }
+
+  // Resolves the stored payload string, or "" when the code is not saved online.
+  function load(code) {
+    code = String(code || "").toUpperCase();
+    if (!enabled() || !CODE_RE.test(code)) return Promise.resolve("");
+    return rpc("get_program", { p_code: code }).then(function (v) { return typeof v === "string" ? v : ""; });
+  }
+
+  return { save: save, load: load, enabled: enabled, CONFIG: CONFIG, CODE_RE: CODE_RE };
+});

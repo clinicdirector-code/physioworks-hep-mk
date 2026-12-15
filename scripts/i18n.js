@@ -61,6 +61,8 @@
     streakDays: "Nice work. That makes {n} days in a row.",
     streakFirst: "Nice work. Come back tomorrow to start a streak.",
     thisWeek: "This week",
+    notFoundOnline: "No program was found for {code}. Check the code on your handout, or scan its QR code.",
+    cloudOffline: "Could not look up {code}. Check your internet connection and try again, or scan the QR code on your handout.",
     phaseName1: "Calm and protect",
     phaseName2: "Open up loading",
     phaseName3: "Move well",

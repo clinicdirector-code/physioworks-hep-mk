@@ -22,6 +22,7 @@
   <script src="./scripts/figure-fit.js"></script>
   <script src="./scripts/phases.js"></script>
   <script src="./scripts/progression.js"></script>
+  <script src="./scripts/cloud-sync.js"></script>
   <script src="./scripts/program-suggest.js"></script>
   <script src="./scripts/i18n.js"></script>
   <link rel="stylesheet" href="./styles/brand.css">
@@ -340,13 +341,14 @@
       <div class="flex items-center gap-2 sm:gap-3 ml-auto">
         <div class="header-tool flex items-center gap-1 p-1">
           <label for="lookupCodeInput" class="text-[11px] font-semibold pl-2 pr-1 uppercase tracking-wider">Open</label>
-          <input type="text" id="lookupCodeInput" placeholder="PW-XXXX" autocomplete="off" spellcheck="false"
+          <input type="text" id="lookupCodeInput" placeholder="PW-XXXXXX" autocomplete="off" spellcheck="false"
                  class="w-[5.75rem] px-2 py-1.5 text-xs font-mono font-semibold uppercase bg-white border border-[#CFD5E3] rounded-md text-pw-ink focus:outline-none focus:ring-2 focus:ring-blue-700/20 focus:border-blue-700 text-center">
           <button onclick="loadProgramByCode()" class="btn-metal px-3 py-1.5 text-xs transition">Load</button>
         </div>
         <div class="hidden md:flex items-center gap-2 pl-1">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-pw-muted">Active</span>
           <span id="headerCodeBadge" class="px-2 py-1 rounded-md text-xs font-mono font-bold text-blue-700 bg-blue-50 border border-blue-100">PW-NEW</span>
+          <span id="cloudStatus" class="hidden cloud-status" role="status"></span>
         </div>
         <button type="button" id="clinicianLockBtn" onclick="lockClinicianGate()" class="btn-alpine text-xs px-3.5 py-2 transition" title="Lock the builder on this computer">Lock</button>
         <button onclick="resetProgram()" class="btn-alpine text-xs px-3.5 py-2 transition">New Program</button>
@@ -386,10 +388,14 @@
     <div id="reasoningEngineMount" class="min-w-0 min-[900px]:col-span-2"></div>
 
     <section class="alpine-panel flex flex-col gap-3 p-4 sm:p-5 min-w-0 min-[900px]:sticky min-[900px]:top-[84px] min-[900px]:self-start min-[900px]:h-[calc(100vh-104px)]">
-      <div class="flex items-baseline justify-between gap-3">
-        <h2 class="pw-title">Exercise Library</h2>
+      <div class="flex items-center justify-between gap-3">
+        <div class="lib-tabs" role="tablist" aria-label="Library">
+          <button type="button" role="tab" id="libTabExercises" aria-selected="true" aria-controls="exercisesPane" onclick="setLibraryTab('exercises')" class="lib-tab active">Exercises</button>
+          <button type="button" role="tab" id="libTabProtocols" aria-selected="false" aria-controls="protocolsPane" onclick="setLibraryTab('protocols')" class="lib-tab">Protocols</button>
+        </div>
         <span id="catalogCount" class="pw-eyebrow tabular" aria-live="polite"></span>
       </div>
+      <div id="exercisesPane" role="tabpanel" aria-labelledby="libTabExercises" class="flex flex-col gap-3 flex-1 min-h-0">
       <p id="hiddenBlockedNote" class="hidden -mt-1 text-[12px] text-pw-muted"></p>
       <div class="space-y-3">
         <div class="flex items-center gap-2">
@@ -424,8 +430,18 @@
             <span>Ingest MD Protocol</span>
           </button>
         </div>
+        <!-- Filters fold away behind one button; active ones show as removable chips -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="filtersToggle" onclick="toggleLibraryFilters()" aria-expanded="false" aria-controls="libraryFiltersPanel" class="filters-toggle">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg>
+            <span>Filters</span><span id="filtersCount" class="filters-count hidden"></span>
+            <svg class="filters-caret w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>
+          </button>
+          <div id="activeFilterChips" class="contents"></div>
+        </div>
+        <div id="libraryFiltersPanel" class="hidden space-y-3 rounded-lg border border-[#E4E8F1] bg-[#FAFBFE] p-3">
         <!-- Quick searches by condition (tags) -->
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 -mx-0.5 px-0.5" id="quickSearchChips" role="group" aria-label="Common searches">
+        <div class="flex flex-wrap items-center gap-1.5" id="quickSearchChips" role="group" aria-label="Common searches">
           <span class="pw-eyebrow shrink-0 mr-0.5">Common</span>
           <button type="button" onclick="quickSearch('low back pain')" data-quick="low back pain" class="quick-chip shrink-0">Low back pain</button>
           <button type="button" onclick="quickSearch('neck pain')" data-quick="neck pain" class="quick-chip shrink-0">Neck pain</button>
@@ -444,7 +460,8 @@
           <button type="button" onclick="quickSearch('return to sport')" data-quick="return to sport" class="quick-chip shrink-0">Return to sport</button>
         </div>
         <!-- Filter Chips: Full Clinic Body Map -->
-        <div class="flex flex-wrap gap-1.5" id="filterPillsContainer">
+        <div class="flex flex-wrap items-center gap-1.5" id="filterPillsContainer">
+          <span class="pw-eyebrow shrink-0 mr-0.5">Area</span>
           <button onclick="setFilter('all')" class="filter-pill active px-3.5 py-1.5 text-[13px] transition">All</button>
           <button onclick="setFilter('starter')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Starter 50</button>
           <button onclick="setFilter('knee')" class="filter-pill px-3.5 py-1.5 text-[13px] transition">Knee</button>
@@ -467,6 +484,7 @@
         <div class="flex flex-wrap items-center gap-1.5" id="phaseFilterContainer" role="group" aria-label="Filter by COMEBACK phase">
           <span class="pw-eyebrow mr-1">Phase</span>
         </div>
+        </div>
       </div>
 
       <!-- Catalog Cards Scroll Area -->
@@ -478,6 +496,8 @@
           <div class="pw-skeleton-card" aria-hidden="true"><span class="pw-skel w-16 h-12"></span><span class="pw-skel w-16 h-12"></span><span class="flex-1 space-y-2"><span class="pw-skel block h-3.5 w-2/5"></span><span class="pw-skel block h-3 w-3/5"></span></span></div>
           <span class="sr-only">Loading exercise library</span>
       </div>
+      </div>
+      <div id="protocolsPane" role="tabpanel" aria-labelledby="libTabProtocols" class="hidden flex-1 min-h-0 overflow-y-auto -mr-2 pr-2 space-y-2"></div>
     </section>
 
     <section class="alpine-panel flex flex-col min-w-0 min-[900px]:self-start">
@@ -530,7 +550,7 @@
           </div>
 
           <div id="clinicianProtocolMeta" class="hidden rounded-lg border border-[#E4E8F1] bg-[#F7F9FC] px-3 py-2 text-[12.5px] leading-relaxed text-pw-ink-2 space-y-1">
-            <p class="panel-label">Clinician notes — not on the handout</p>
+            <p class="panel-label">Clinician notes (not on the handout)</p>
             <p id="clinicianPhaseText"></p>
             <p id="clinicianCriteriaText"></p>
           </div>
@@ -1102,6 +1122,7 @@
       renderProtocolPresets();
       renderPhaseFilter();
       renderTypeFilters();
+      try { if (localStorage.getItem("PW_FILTERS_OPEN") === "1") toggleLibraryFilters(true); } catch (e) { /* private mode */ }
       await loadExercisesData();
       await loadProtocolRegistry();
       renderProtocolPresets();
@@ -1486,7 +1507,8 @@
     function generateCodeString() {
       const chars = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
       let code = "PW-";
-      for (let i = 0; i < 4; i++) {
+      // 6 characters: about 887 million codes, so they cannot be guessed by trying them in order.
+      for (let i = 0; i < 6; i++) {
         code += chars.charAt(Math.floor(Math.random() * chars.length));
       }
       return code;
@@ -1495,6 +1517,84 @@
     function generateFreshCode() {
       currentAccessCode = generateCodeString();
       document.getElementById("headerCodeBadge").textContent = currentAccessCode;
+      setCloudStatus("");
+    }
+
+    // --- 3b. Shared access codes (scripts/cloud-sync.js, Supabase) ---
+    // Saved online when the clinician prints or opens the patient view (after the safety checks),
+    // so a patient can type the code on any phone. Only the scrubbed share payload is stored.
+    let cloudSaved = { code: "", payload: "" };
+
+    function cloudPayload() {
+      return HEPSafety.encodeCompactProgram(scrubbedShareProgram().program);
+    }
+
+    function setCloudStatus(state) {
+      const el = document.getElementById("cloudStatus");
+      if (!el) return;
+      const map = {
+        saving: ["Saving online", "is-busy", "Saving this program so the code opens on any phone."],
+        saved: ["Saved online", "is-ok", "Patients can type this code on any phone to open the program."],
+        stale: ["Changed: print or view to update", "is-warn", "You changed the program after it was saved online. Print it or open Patient view to update the online copy."],
+        taken: ["Code in use elsewhere", "is-warn", "This code was saved from another computer. Tap Generate New Code, then print or share again."],
+        error: ["Not saved online", "is-warn", "Could not reach the online database. The QR code and link still work. Try again when online."]
+      };
+      const m = map[state];
+      el.classList.toggle("hidden", !m);
+      if (!m) { el.textContent = ""; return; }
+      el.className = "cloud-status " + m[1];
+      el.textContent = m[0];
+      el.title = m[2];
+    }
+
+    function syncProgramOnline() {
+      if (!window.PWCloud || !PWCloud.enabled() || !currentProgram.length) return Promise.resolve("off");
+      const code = currentAccessCode;
+      const payload = cloudPayload();
+      if (cloudSaved.code === code && cloudSaved.payload === payload) { setCloudStatus("saved"); return Promise.resolve("saved"); }
+      setCloudStatus("saving");
+      return PWCloud.save(code, payload).then(result => {
+        if (result === "saved") cloudSaved = { code, payload };
+        if (code === currentAccessCode) setCloudStatus(result === "off" ? "" : result);
+        return result;
+      }).catch(err => {
+        console.warn("Online save failed", err);
+        if (code === currentAccessCode) setCloudStatus("error");
+        return "error";
+      });
+    }
+
+    function markCloudStaleIfChanged() {
+      if (!cloudSaved.code || cloudSaved.code !== currentAccessCode) return;
+      try { if (cloudPayload() !== cloudSaved.payload) setCloudStatus("stale"); else setCloudStatus("saved"); } catch (e) { /* keep status */ }
+    }
+
+    // Builder Open box: a code made on another computer. Rebuild the program from the online copy.
+    function importCloudProgram(code, compact) {
+      const p = HEPSafety.decodeCompactProgram(compact);
+      const presets = clinicalDirectivePresets || [];
+      const directives = (p.directiveIds || []).map(id => presets.find(x => x.id === id)).filter(Boolean).map(x => directiveString(x)).concat(p.customDirectives || []);
+      const byId = new Map(catalogData.map(e => [e.id, e]));
+      const exercises = (p.exercises || []).map((item, i) => {
+        const t = byId.get(item.id) || {};
+        return {
+          uniqueInstanceId: "item_" + Date.now() + "_" + i,
+          baseId: t.id ? t.id : "custom",
+          name: t.name || item.name || "Exercise",
+          type: t.type || "strength",
+          side: item.side || "Bilateral",
+          sets: item.sets, reps: item.reps, hold: item.hold, freq: item.freq || "",
+          dosePreset: t.type === "stretch" ? "standard_stretch" : "standard_strength",
+          cues: Array.isArray(item.cues) && item.cues.length ? item.cues : [...(t.cues || [])],
+          photos: [...(t.photos || [])],
+          status: "active", note: ""
+        };
+      });
+      return {
+        code, clinic: p.clinic || "Silverdale", title: p.title || "", notes: p.notes || "", directives,
+        phase: Number(p.phase) || 0, progressEdited: !!p.nextStep, progressText: p.nextStep || "", progressShow: true,
+        lang: "en", safetyContext: { protocolText: "", extraText: "" }, exercises, savedAt: new Date().toISOString(), fromCloud: true
+      };
     }
 
     function saveCurrentProgramLocally() {
@@ -1521,6 +1621,7 @@
         savedAt: new Date().toISOString()
       };
       localStorage.setItem("PW_HEP_" + currentAccessCode, JSON.stringify(payload));
+      markCloudStaleIfChanged();
     }
 
     function loadProgramByCode() {
@@ -1535,11 +1636,26 @@
       const stored = localStorage.getItem("PW_HEP_" + formattedCode);
 
       if (!stored) {
+        if (window.PWCloud && PWCloud.enabled() && PWCloud.CODE_RE.test(formattedCode)) {
+          input.disabled = true;
+          PWCloud.load(formattedCode).then(compact => {
+            input.disabled = false;
+            if (!compact) { alert(`No program found for ${formattedCode}, in this browser or online.`); return; }
+            applyLoadedProgram(importCloudProgram(formattedCode, compact), input);
+          }).catch(() => {
+            input.disabled = false;
+            alert(`${formattedCode} is not saved in this browser, and the online database could not be reached. Try again when online.`);
+          });
+          return;
+        }
         alert(`No program is saved under ${formattedCode} in this browser. Access codes are stored only in the browser that created them, so a code made on another computer or phone will not open here.`);
         return;
       }
 
-      const data = JSON.parse(stored);
+      applyLoadedProgram(JSON.parse(stored), input);
+    }
+
+    function applyLoadedProgram(data, input) {
       currentAccessCode = data.code;
       document.getElementById("headerCodeBadge").textContent = currentAccessCode;
       document.getElementById("clinicSelect").value = data.clinic || "Silverdale";
@@ -1568,7 +1684,9 @@
       renderDirectiveChips();
       refreshSafety(true);
       input.value = "";
-      alert(`Loaded program: ${data.title || currentAccessCode}`);
+      setCloudStatus("");
+      if (data.fromCloud) saveCurrentProgramLocally();
+      alert(`Loaded program: ${data.title || currentAccessCode}` + (data.fromCloud ? "\n\nOpened from the online copy. Precautions you typed on the other computer are not included; check them before sharing. To change and reshare it from this computer, tap Generate New Code first." : ""));
     }
 
     // --- 4. Catalog Rendering & Filtering ---
@@ -1617,6 +1735,126 @@
       const t = ex.exerciseType || "";
       const c = ex.contraction ? ex.contraction.charAt(0).toUpperCase() + ex.contraction.slice(1) : "";
       return c ? `${t === "Plyometric and agility" ? "Plyometric" : t} · ${c}` : t;
+    }
+
+    // --- Library tabs (Exercises / Protocols) and the folding filter panel ---
+    let libraryTab = "exercises";
+
+    function setLibraryTab(tab) {
+      libraryTab = tab === "protocols" ? "protocols" : "exercises";
+      const ex = libraryTab === "exercises";
+      document.getElementById("exercisesPane").classList.toggle("hidden", !ex);
+      document.getElementById("protocolsPane").classList.toggle("hidden", ex);
+      [["libTabExercises", ex], ["libTabProtocols", !ex]].forEach(([id, on]) => {
+        const b = document.getElementById(id);
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      if (ex) renderCatalog(); else renderProtocolsPane();
+    }
+
+    function toggleLibraryFilters(force) {
+      const panel = document.getElementById("libraryFiltersPanel");
+      const open = typeof force === "boolean" ? force : panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      const btn = document.getElementById("filtersToggle");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.classList.toggle("is-open", open);
+      try { localStorage.setItem("PW_FILTERS_OPEN", open ? "1" : "0"); } catch (e) { /* private mode */ }
+    }
+
+    function clearRegionFilter() {
+      currentFilter = "all";
+      document.querySelectorAll(".filter-pill").forEach(btn => btn.classList.toggle("active", btn.getAttribute("onclick") === "setFilter('all')"));
+      renderCatalog();
+    }
+
+    // Removable chips for each active filter, so they stay visible with the panel folded.
+    function renderActiveFilterChips() {
+      const wrap = document.getElementById("activeFilterChips");
+      if (!wrap) return;
+      const chips = [];
+      if (currentFilter !== "all") {
+        const pill = document.querySelector(`.filter-pill[onclick="setFilter('${currentFilter}')"]`);
+        chips.push([pill ? pill.textContent.trim() : currentFilter, "clearRegionFilter()"]);
+      }
+      if (currentPhaseFilter) chips.push([`Phase ${currentPhaseFilter}`, "setPhaseFilter(0)"]);
+      if (currentTypeFilter) {
+        const t = TYPE_FILTERS.find(f => f.key === currentTypeFilter);
+        chips.push([t ? t.label : currentTypeFilter, `setTypeFilter('${currentTypeFilter}')`]);
+      }
+      currentFocusFilters.forEach(key => {
+        const f = FOCUS_FILTERS.find(x => x.key === key);
+        chips.push([f ? f.label : key, `toggleFocusFilter('${key}')`]);
+      });
+      wrap.innerHTML = chips.map(([label, fn]) => `<button type="button" class="active-filter-chip" onclick="${fn}" title="Remove this filter">${escapeHtml(label)}<span aria-hidden="true">×</span><span class="sr-only"> (remove)</span></button>`).join("")
+        + (chips.length > 1 ? `<button type="button" class="pw-link text-[12px]" onclick="clearAllLibraryFilters()">Clear all</button>` : "");
+      const count = document.getElementById("filtersCount");
+      count.textContent = String(chips.length);
+      count.classList.toggle("hidden", !chips.length);
+    }
+
+    function clearAllLibraryFilters() {
+      currentFilter = "all";
+      currentPhaseFilter = 0;
+      currentTypeFilter = "";
+      currentFocusFilters.clear();
+      document.querySelectorAll(".filter-pill").forEach(btn => btn.classList.toggle("active", btn.getAttribute("onclick") === "setFilter('all')"));
+      renderPhaseFilter();
+      renderTypeFilters();
+      renderCatalog();
+    }
+
+    // Protocols tab: every protocol grouped like the preset menu, with each phase's COMEBACK color.
+    function renderProtocolsPane() {
+      const pane = document.getElementById("protocolsPane");
+      if (!pane) return;
+      const groups = new Map();
+      protocolRegistry.forEach(entry => {
+        const tier = protocolTier(entry);
+        if (!groups.has(tier)) groups.set(tier, []);
+        groups.get(tier).push({ key: "registry:" + entry.id, entry, label: entry.type === "surgeon" ? phaseOptionLabel(entry) : protocolOptionLabel(entry) });
+      });
+      clinicTemplates.forEach(entry => {
+        if (!groups.has(clinicTemplateGroup)) groups.set(clinicTemplateGroup, []);
+        groups.get(clinicTemplateGroup).push({ key: "template:" + entry.id, entry, label: protocolOptionLabel(entry) });
+      });
+      const procedures = [...groups.keys()].filter(n => n !== standardProtocolGroup && n !== clinicTemplateGroup).sort((a, b) => a.localeCompare(b));
+      const tiers = [...procedures, ...(groups.has(standardProtocolGroup) ? [standardProtocolGroup] : []), ...(groups.has(clinicTemplateGroup) ? [clinicTemplateGroup] : [])];
+      document.getElementById("catalogCount").textContent = `${protocolRegistry.length + clinicTemplates.length} protocols`;
+      pane.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+          <p class="text-[12.5px] text-pw-muted">Load a protocol to fill the program with its exercises, precautions, and patient goals.</p>
+          <button type="button" onclick="openProtocolIngestModal()" class="btn-alpine px-3 py-1.5 text-[12px]">Ingest MD Protocol</button>
+        </div>` + tiers.map(tier => {
+        const items = groups.get(tier);
+        return `<details class="proto-group"${tiers.length <= 3 ? " open" : ""}>
+          <summary><span class="font-semibold text-pw-ink">${escapeHtml(tier)}</span><span class="text-[12px] text-pw-muted">${items.length} ${items.length === 1 ? "phase" : "phases"}</span></summary>
+          <div class="proto-rows">${items.map(it => {
+            const lvl = window.PWSuggest ? PWSuggest.detectLevel(it.entry.protocol_title || "") : 0;
+            const n = (it.entry.exercise_ids || []).length;
+            return `<div class="proto-row">
+              ${lvl && window.PWPhases ? PWPhases.badge(lvl) : ""}
+              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-pw-ink">${escapeHtml(it.label)}</span>${n ? `<span class="block text-[11.5px] text-pw-muted">${n} exercise${n === 1 ? "" : "s"}</span>` : ""}</span>
+              <button type="button" class="btn-add px-3 py-1.5 text-[12px] shrink-0" onclick="loadProtocolFromPane('${it.key}', this)">Load</button>
+            </div>`;
+          }).join("")}</div>
+        </details>`;
+      }).join("");
+    }
+
+    function loadProtocolFromPane(key, btn) {
+      const select = document.getElementById("protocolPresetSelect");
+      select.value = key;
+      if (select.value !== key) {
+        // Not in the menu (should not happen); load directly.
+        const id = key.split(":")[1];
+        const entry = key.startsWith("template:") ? clinicTemplates.find(e => e.id === id) : protocolRegistry.find(e => e.id === id);
+        if (entry) applyRegistryPreset(entry);
+      } else {
+        applyProtocolPreset();
+      }
+      if (btn) { btn.textContent = "Loaded"; setTimeout(() => { btn.textContent = "Load"; }, 1600); }
     }
 
     function exerciseMatchesTypeFilters(e) {
@@ -1977,6 +2215,7 @@
     }
 
     function renderCatalog() {
+      renderActiveFilterChips();
       const container = document.getElementById("catalogList");
       container.innerHTML = "";
       container.removeAttribute("aria-busy");
@@ -2004,7 +2243,7 @@
         });
         startHere = filtered.filter(e => e.phase === currentPhaseFilter).length;
       }
-      const countLabel = document.getElementById("catalogCount");
+      const countLabel = libraryTab === "exercises" ? document.getElementById("catalogCount") : null;
       if (countLabel) {
         const scoped = currentSearchTerm || currentFilter !== "all" || currentPhaseFilter || currentTypeFilter || currentFocusFilters.size;
         countLabel.textContent = currentPhaseFilter
@@ -2472,7 +2711,7 @@
 
     function surgeonGroupLabel(entry) {
       const source = String(entry.source || "Surgeon").trim();
-      return `${source} — ${procedureName(entry)}`;
+      return `${source}: ${procedureName(entry)}`;
     }
 
     function formatTimeline(phase) {
@@ -3168,6 +3407,7 @@
       if (!confirmSafeToShare("Printing")) return;
 
       saveCurrentProgramLocally();
+      syncProgramOnline();
       const T = {
         ui: (key, vars) => PWI18N.ui(lang, key, vars),
         text: value => window.PWI18N ? PWI18N.text(lang, value) : value,
@@ -5280,7 +5520,7 @@
       if ((side === "Left" || side === "Right") && surgery) titleParts.push(side);
       if (surgery) titleParts.push(surgery.name);
       let title = titleParts.join(" ");
-      if (phase) title = title ? title + " — " + phase.label : phase.label;
+      if (phase) title = title ? title + ": " + phase.label : phase.label;
 
       return {
         surgery,
@@ -5703,6 +5943,7 @@
       }
       if (!confirmSafeToShare("Patient view")) return;
       saveCurrentProgramLocally();
+      syncProgramOnline();
       window.open(patientPageUrl(currentAccessCode), "_blank");
     }
 </script>

@@ -1,6 +1,6 @@
 # Database and hosting plan
 
-Status: proposal. Nothing here is built yet. Hosting, DNS, and any server code need Karl's approval (AGENTS.md: deploy config and scripts are 1-tap changes).
+Status: shared access codes are built with Supabase on the fork branch (see "If the site stays on GitHub Pages" below). The Netlify option is not built. Hosting, DNS, and server code still need Karl's approval (AGENTS.md: deploy config and scripts are 1-tap changes).
 
 ## The problem it solves
 
@@ -28,53 +28,25 @@ The current plan is to keep hosting on GitHub Pages after the fork merges into `
 
 Do you need a database at all? Only for one thing today: typing an access code on a phone that never opened the QR code or link. The QR code and share link already carry the whole program. If patients always scan the QR or tap the link, you can skip this.
 
-### Setup steps (about 20 minutes, done by Karl or whoever owns the clinic accounts)
+### Status (2026-12-15)
 
-1. Go to supabase.com and sign up with a clinic account (not a personal one), then create an organization named PhysioWorks.
-2. New project: name it `physioworks-hep`, pick a US West region, and set a strong database password. Save that password in the clinic password manager. It never goes in the repo or in chat.
-3. Open **SQL Editor**, paste the SQL below, and click Run.
-4. Open **Project Settings > API** and copy two values: the **Project URL** and the **anon public key**. The anon key is meant to be public; it can only call the two functions below. Do not share the `service_role` key or the database password with anyone, including AI agents.
-5. Send the Project URL and anon key to whoever builds the code change (step 6). They can go in the repo.
-6. Code change (Karl's 1-tap, since it touches `index.html` and `patient.html`): the builder saves each shared program with `save_program`; the patient page calls `get_program` when a code is not on the phone yet. Codes move from 4 to 6 characters so they cannot be guessed by trying them in order. Old codes keep working from links and QR codes.
-7. Test on a phone that has never opened the program: type the code, and the program should load.
+Built on the fork branch. The Supabase project exists, and its URL and publishable key are in `scripts/cloud-sync.js`. Both are meant to be public. The builder saves a program online when the clinician prints it or opens Patient view, after the safety checks pass. The patient page looks a code up online when it is not on the phone yet. New codes are 6 characters. Old 4-character codes still open from links and QR codes.
 
-```sql
--- Programs keyed by access code. Same scrubbed payload as the share link: no patient fields.
-create table public.programs (
-  code text primary key check (code ~ '^PW-[A-Z0-9]{4,8}$'),
-  payload text not null check (length(payload) < 20000),
-  created_at timestamptz not null default now()
-);
+### The one step left: create the table (about 2 minutes)
 
--- Row level security on, and no policies: the browser cannot list or read the table directly.
-alter table public.programs enable row level security;
+1. Open the project at supabase.com.
+2. In the left sidebar, click **SQL Editor** (the icon that looks like a page with `>_` on it).
+3. Click **New query** (or the **+** button). A blank text box opens.
+4. Open `docs/supabase_setup.sql` in this repo on GitHub, click the **Copy raw file** button, and paste it into the box.
+5. Click **Run** (bottom right, or Ctrl+Enter / Cmd+Enter). It should say **Success. No rows returned**.
+6. Test: in the builder, print a program (or open Patient view), and look for **Saved online** next to the access code. Then type that code on a phone that has never opened it.
 
--- Read one program by its exact code.
-create or replace function public.get_program(p_code text)
-returns text language sql stable security definer set search_path = public as $$
-  select payload from public.programs where code = upper(p_code);
-$$;
-
--- Save a new program. An existing code is never overwritten.
-create or replace function public.save_program(p_code text, p_payload text)
-returns boolean language plpgsql security definer set search_path = public as $$
-begin
-  insert into public.programs (code, payload) values (upper(p_code), p_payload)
-  on conflict (code) do nothing;
-  return found;
-end;
-$$;
-
-revoke all on function public.get_program(text) from public;
-revoke all on function public.save_program(text, text) from public;
-grant execute on function public.get_program(text) to anon;
-grant execute on function public.save_program(text, text) to anon;
-```
+Running the file again is safe. Never share the `service_role` key or the database password.
 
 ### What to know before you do it
 
 - **Zero PHI still applies.** Store only what the share link already carries (it is scrubbed). Supabase's free plan comes with no BAA, so it must never hold patient names, dates of birth, or anything identifying. The therapist notes box is free text; the scrubber catches common patterns, but clinicians still need to keep names out of it.
-- **Anyone with the anon key can save a program.** Without patient data that is a nuisance risk, not a privacy one. Add a daily cap or sign-in later if it is ever abused.
+- **Anyone with the public key can save a new program.** Without patient data that is a nuisance risk, not a privacy one. They cannot change an existing code: the computer that first saved a code keeps a secret edit token, and only that token can update it. A code opened on another computer shows "Code in use elsewhere" when shared; tap Generate New Code there.
 - **Free projects pause when idle.** As of this writing, Supabase pauses free projects after about a week with no activity, and the first visit after that fails until someone resumes it in the dashboard. A clinic using it daily will not hit this. Check the current plan limits on Supabase's pricing page when you set it up.
 - **Programs never expire on their own.** Add a monthly cleanup (delete rows older than 12 months) once it is running.
 
