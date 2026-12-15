@@ -122,7 +122,7 @@
     }
     .progress-fill.is-complete { background: #0F766E; }
     /* COMEBACK tracker and explainer */
-    .cb-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .cb-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
     .cb-step { display: grid; justify-items: center; gap: 6px; }
     .cb-bar { width: 100%; height: 6px; border-radius: 999px; background: #E4E8F1; }
     .cb-step.is-past .cb-bar, .cb-step.is-now .cb-bar { background: var(--ph); }
@@ -315,9 +315,9 @@
         <p class="text-[12px] text-pw-muted" data-i18n="goalsNote">Your therapist checks these with you at your visits.</p>
       </div>
       <details id="comebackLearn" class="cb-learn">
-        <summary data-i18n="learnStages">Learn about the 7 COMEBACK phases</summary>
+        <summary data-i18n="learnStages">Learn what COMEBACK means</summary>
         <div class="cb-learn-body">
-          <p class="text-[13.5px] text-pw-ink-2 leading-relaxed" data-i18n="comebackIntro">COMEBACK is the 7-phase plan your therapist uses to guide your recovery. Each phase builds on the one before. You move on when you meet that phase's goals, not just when time passes.</p>
+          <p class="text-[13.5px] text-pw-ink-2 leading-relaxed" data-i18n="comebackIntro">COMEBACK is the plan your therapist uses to guide your recovery. Its 7 phases each build on the one before, and you move on when you meet a phase\'s goals, not just when time passes. The last letter, K, is for Keep it up: what you do after therapy ends.</p>
           <ol id="comebackList" class="cb-list"></ol>
         </div>
       </details>
@@ -1022,20 +1022,24 @@
     // --- COMEBACK: where the patient is on the 7 phases, and what each phase means ---
     function renderComeback(current) {
       document.getElementById("progressStageOf").textContent = L.ui("stageOf", { n: current });
-      document.getElementById("comebackTrack").innerHTML = PWPhases.PHASES.map(p => {
+      // C-O-M-E-B-A-C are the 7 therapy phases; K (Keep it up) is life after discharge.
+      const steps = PWPhases.PHASES.concat(PWPhases.KEEP ? [PWPhases.KEEP] : []);
+      const stepName = p => p.n === 8 ? L.ui("keepName") : L.ui("phaseName" + p.n);
+      const stepLabel = p => p.n === 8 ? L.ui("keepName") : L.ui("phaseN", { n: p.n }) + ": " + L.ui("phaseName" + p.n);
+      document.getElementById("comebackTrack").innerHTML = steps.map(p => {
         const state = p.n < current ? "is-past" : p.n === current ? "is-now" : "";
-        const label = L.ui("phaseN", { n: p.n }) + ": " + L.ui("phaseName" + p.n);
+        const label = stepLabel(p);
         return `<li class="cb-step ${state}" style="--ph:${p.color};--ph-tint:${p.tint}" title="${escapeHtml(label)}"${p.n === current ? ' aria-current="step"' : ""}>`
           + `<span class="cb-bar" aria-hidden="true"></span><span class="cb-letter" aria-hidden="true">${escapeHtml(p.letter)}</span><span class="sr-only">${escapeHtml(label)}</span></li>`;
       }).join("");
-      document.getElementById("comebackList").innerHTML = PWPhases.PHASES.map(p => {
-        const name = L.ui("phaseName" + p.n);
+      document.getElementById("comebackList").innerHTML = steps.map(p => {
+        const name = stepName(p);
         // In English the COMEBACK letter is the first letter of the name, so bold it.
         const nameHtml = name.charAt(0).toUpperCase() === p.letter ? `<b>${escapeHtml(name.charAt(0))}</b>${escapeHtml(name.slice(1))}` : escapeHtml(name) + ` <b>(${escapeHtml(p.letter)})</b>`;
         return `<li class="cb-item${p.n === current ? " is-now" : ""}" style="--ph:${p.color};--ph-tint:${p.tint}">`
-          + `<span class="cb-num" aria-hidden="true">${p.n}</span>`
+          + `<span class="cb-num" aria-hidden="true">${p.n === 8 ? escapeHtml(p.letter) : p.n}</span>`
           + `<div class="min-w-0"><p class="cb-name">${nameHtml}${p.n === current ? `<span class="cb-here">${escapeHtml(L.ui("youAreHere"))}</span>` : ""}</p>`
-          + `<p class="cb-desc">${escapeHtml(L.ui("phaseDesc" + p.n))}</p></div></li>`;
+          + `<p class="cb-desc">${escapeHtml(p.n === 8 ? L.ui("keepDesc") : L.ui("phaseDesc" + p.n))}</p></div></li>`;
       }).join("");
     }
 

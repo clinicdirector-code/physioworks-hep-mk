@@ -22,6 +22,10 @@
     { n: 7, letter: "C", name: "Compete", short: "Compete", clinical: "Return to sport or performance", timeline: "5-12+ months", color: "#1E293B", tint: "#E9ECF1" }
   ];
 
+  // K, "Keep it up": life after discharge. Shown to patients as the last COMEBACK letter.
+  // Not an exercise phase: catalog phases, filters, and Round Out stay 1-7.
+  var KEEP = { n: 8, letter: "K", name: "Keep it up", short: "Keep it up", clinical: "Discharge and maintenance", timeline: "After therapy", color: "#A16207", tint: "#FBF3DB" };
+
   function get(n) {
     var k = Math.round(Number(n));
     return PHASES[k - 1] || null;
@@ -48,5 +52,5 @@
       "</span>";
   }
 
-  return { PHASES: PHASES, get: get, title: title, badge: badge };
+  return { PHASES: PHASES, KEEP: KEEP, get: get, title: title, badge: badge };
 });
