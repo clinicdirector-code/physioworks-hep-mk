@@ -17,7 +17,7 @@ Every exercise in `exercises.json` has `phase` (the first COMEBACK phase it fits
 - **Dr. Carson**: the exercise is in Dr. Carson's protocols. `phase` is the earliest phase it appears in; `phase_max` is the latest (protocol phase names such as "Progressive Overload" were matched to COMEBACK phases).
 - **judgment**: not in Dr. Carson's protocols; set from the movement type and difficulty.
 - **new**: added in the December 2026 reviews, set by judgment.
-- `phase_max` is extended past the protocols where the exercise still fits: stretches through phase 7, strength work 2 phases past its start, impact work from phase 5 on through 7.
+- `phase_max` is extended past the protocols where the exercise still fits: stretches 3 phases past their start (or through the last protocol phase that uses them, if later), strength work 2 phases past its start, impact work from phase 5 on through 7.
 
 Please mark any you would place differently. Change `phase` or `phase_max` in `exercises.json`; nothing else needs to change.
 
@@ -29,10 +29,10 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Ankle Inversion and Eversion AROM | Ankle | AROM | 1 to 3 | new |
 | Ankle Pumps | Ankle | AROM | 1 to 3 | Dr. Carson |
 | Gentle Ankle Circles | Ankle | AROM | 1 to 3 | Dr. Carson |
-| Long-Sitting Calf Stretch with Towel | Ankle | Stretch | 1 to 7 | new |
+| Long-Sitting Calf Stretch with Towel | Ankle | Stretch | 1 to 4 | new |
 | Plantar Fascia Roll with Small Ball | Ankle | PROM | 1 to 2 | new |
 | Seated Heel Raise | Ankle | Resisted | 1 to 3 | new |
-| Seated Plantar Fascia Stretch | Ankle | Stretch | 1 to 7 | new |
+| Seated Plantar Fascia Stretch | Ankle | Stretch | 1 to 4 | new |
 | Short Foot | Ankle | Resisted | 1 to 3 | Dr. Carson |
 | Standing Heel Raise (Double to Single Leg) | Ankle, Knee, Balance | Resisted | 1 to 7 | Dr. Carson |
 | Toe Curling | Ankle | AROM | 1 to 3 | Dr. Carson |
@@ -45,20 +45,20 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Side Plank from Knees | Core, Low back | Resisted | 1 to 4 | Dr. Carson |
 | Supine Transversus Abdominis Bracing | Core, Low back | Resisted | 1 to 3 | Dr. Carson |
 | Forearm Pronation and Supination AROM | Elbow/Wrist | AROM | 1 to 3 | new |
-| Wrist Radial and Ulnar Deviation AROM | Elbow/Wrist | AROM | 1 to 3 | new |
 | Wrist and Hand AROM | Elbow/Wrist | AROM | 1 to 3 | Dr. Carson |
+| Wrist Radial and Ulnar Deviation AROM | Elbow/Wrist | AROM | 1 to 3 | new |
 | Ball Squeezes | Hand | Resisted | 1 to 3 | Dr. Carson |
 | Finger Spread | Hand | AROM | 1 to 3 | judgment |
 | Make a Fist and Open (Finger AROM) | Hand | AROM | 1 to 3 | new |
-| Tendon Glides | Hand | Stretch | 1 to 7 | judgment |
+| Tendon Glides | Hand | Stretch | 1 to 4 | judgment |
 | Thumb Opposition AROM | Hand | AROM | 1 to 3 | new |
 | Ball-Assisted Hip Flexion | Hip | AAROM | 1 to 2 | Dr. Carson |
-| Contract-Relax for Hip Rotation (Assisted) | Hip | Stretch | 1 to 7 | Dr. Carson |
+| Contract-Relax for Hip Rotation (Assisted) | Hip | Stretch | 1 to 4 | Dr. Carson |
 | Hip Circumduction at 30 Degrees (Assisted) | Hip | AROM | 1 to 3 | Dr. Carson |
 | Hooklying Hip Abduction and Adduction Holds | Hip | Resisted | 1 to 3 | Dr. Carson |
 | Hooklying Isometric Hip Flexion | Hip | Resisted | 1 to 3 | new |
 | Long Sitting Isometric Hip Adduction and Extension with Ball at Knees | Hip | Resisted | 1 to 3 | judgment |
-| Prone Lying | Hip | Stretch | 1 to 7 | Dr. Carson |
+| Prone Lying | Hip | Stretch | 1 to 4 | Dr. Carson |
 | Seated Hip Rotations on Stool | Hip | Resisted | 1 to 3 | Dr. Carson |
 | Side-Lying Clamshell | Hip | Resisted | 1 to 5 | Dr. Carson |
 | Stationary Bike (Upright; No Recumbent Bike) | Hip, Knee | AROM | 1 to 3 | Dr. Carson |
@@ -66,8 +66,8 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Supine Glute Bridge | Hip | Resisted | 1 to 6 | Dr. Carson |
 | Supine Gluteal Sets | Hip | Resisted | 1 to 3 | Dr. Carson |
 | Supine Hip Adduction Isometric with Ball | Hip | Resisted | 1 to 3 | judgment |
-| Supine Hip Internal Rotation | Hip | AROM | 1 to 3 | Dr. Carson |
 | Supine Hip Internal and External Rotation | Hip | AROM | 1 to 3 | new |
+| Supine Hip Internal Rotation | Hip | AROM | 1 to 3 | Dr. Carson |
 | Hamstring Curls | Knee | Resisted | 1 to 5 | Dr. Carson |
 | Heel Slide | Knee | AAROM | 1 to 3 | Dr. Carson |
 | Long Arc Quad | Knee | AROM | 1 to 6 | Dr. Carson |
@@ -89,40 +89,40 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Supine Short Arc Quad | Knee | Resisted | 1 to 3 | new |
 | Walking with Crutches | Knee, Ankle | Resisted | 1 to 3 | Dr. Carson |
 | Wall Slides for Knee Bend | Knee | AAROM | 1 to 2 | Dr. Carson |
-| Cat-Camel | Low back | Stretch | 1 to 7 | judgment |
+| Cat-Camel | Low back | Stretch | 1 to 4 | judgment |
 | Cat-Cow to Child's Pose | Low back | AROM | 1 to 3 | new |
-| Child's Pose Stretch | Low back | Stretch | 1 to 7 | judgment |
-| Child's Pose with Side Bend | Low back | Stretch | 1 to 7 | new |
-| Hooklying Single Knee to Chest Stretch | Low back | Stretch | 1 to 7 | judgment |
+| Child's Pose Stretch | Low back | Stretch | 1 to 4 | judgment |
+| Child's Pose with Side Bend | Low back | Stretch | 1 to 4 | new |
+| Hooklying Single Knee to Chest Stretch | Low back | Stretch | 1 to 4 | judgment |
 | Pelvic Tilt | Low back | AROM | 1 to 3 | judgment |
-| Prone Press-Up (McKenzie Extension) | Low back | Stretch | 1 to 7 | judgment |
-| Prone Press-Up on Elbows | Low back | Stretch | 1 to 7 | judgment |
-| Seated Flexion Stretch with Ball | Low back | Stretch | 1 to 7 | new |
-| Seated Lumbar Extension | Low back | Stretch | 1 to 7 | judgment |
-| Seated Lumbar Flexion | Low back | Stretch | 1 to 7 | judgment |
+| Prone Press-Up (McKenzie Extension) | Low back | Stretch | 1 to 4 | judgment |
+| Prone Press-Up on Elbows | Low back | Stretch | 1 to 4 | judgment |
+| Seated Flexion Stretch with Ball | Low back | Stretch | 1 to 4 | new |
+| Seated Lumbar Extension | Low back | Stretch | 1 to 4 | judgment |
+| Seated Lumbar Flexion | Low back | Stretch | 1 to 4 | judgment |
 | Seated Trunk Rotation AROM | Low back | AROM | 1 to 3 | new |
-| Standing Lumbar Extension | Low back | Stretch | 1 to 7 | judgment |
-| Standing Lumbar Flexion Stretch at Counter | Low back | Stretch | 1 to 7 | new |
-| Supine Double Knee to Chest | Low back | Stretch | 1 to 7 | judgment |
-| Supine Lower Trunk Rotation | Low back | Stretch | 1 to 7 | judgment |
+| Standing Lumbar Extension | Low back | Stretch | 1 to 4 | judgment |
+| Standing Lumbar Flexion Stretch at Counter | Low back | Stretch | 1 to 4 | new |
+| Supine Double Knee to Chest | Low back | Stretch | 1 to 4 | judgment |
+| Supine Lower Trunk Rotation | Low back | Stretch | 1 to 4 | judgment |
 | Seated Thoracic Extension over Chair | Mid back | AROM | 1 to 3 | new |
 | Cervical Isometric Extension | Neck | Resisted | 1 to 3 | new |
 | Cervical Isometric Flexion | Neck | Resisted | 1 to 3 | new |
 | Cervical Isometric Rotation | Neck | Resisted | 1 to 3 | new |
 | Cervical Isometric Side Bend | Neck | Resisted | 1 to 3 | new |
-| Gentle Levator Scapulae Stretch | Neck | Stretch | 1 to 7 | judgment |
-| Levator Scapulae Stretch | Neck | Stretch | 1 to 7 | judgment |
+| Gentle Levator Scapulae Stretch | Neck | Stretch | 1 to 4 | judgment |
+| Levator Scapulae Stretch | Neck | Stretch | 1 to 4 | judgment |
 | Scapular Retraction and Depression | Neck | Resisted | 1 to 3 | Dr. Carson |
 | Seated Cervical Extension AROM | Neck | AROM | 1 to 3 | judgment |
 | Seated Cervical Flexion AROM | Neck | AROM | 1 to 3 | judgment |
 | Seated Cervical Rotation AROM | Neck | AROM | 1 to 3 | judgment |
 | Seated Cervical Sidebending AROM | Neck | AROM | 1 to 3 | judgment |
 | Seated Chin Tuck with Retraction | Neck | AROM | 1 to 3 | judgment |
-| Standing Lower Neck and Upper Back Stretch | Neck | Stretch | 1 to 7 | new |
-| Sternocleidomastoid Stretch | Neck | Stretch | 1 to 7 | new |
+| Standing Lower Neck and Upper Back Stretch | Neck | Stretch | 1 to 4 | new |
+| Sternocleidomastoid Stretch | Neck | Stretch | 1 to 4 | new |
 | Supine Chin Tuck | Neck | AROM | 1 to 3 | new |
 | Supine Suboccipital Release with Tennis Ball | Neck | PROM | 1 to 2 | new |
-| Upper Trapezius Stretch | Neck | Stretch | 1 to 7 | judgment |
+| Upper Trapezius Stretch | Neck | Stretch | 1 to 4 | judgment |
 | Arm Hangs Out of the Sling | Shoulder | PROM | 1 to 2 | Dr. Carson |
 | Band External Rotation at 0° with Towel Roll | Shoulder | Resisted | 1 to 3 | Dr. Carson |
 | Band Internal Rotation in Scapular Plane | Shoulder | Resisted | 1 to 3 | Dr. Carson |
@@ -138,10 +138,10 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Shoulder Flexion Wall Slide with Towel | Shoulder | AAROM | 1 to 2 | new |
 | Shoulder Isometrics In Neutral | Shoulder | Resisted | 1 to 3 | Dr. Carson |
 | Standing Pendulum | Shoulder | PROM | 1 to 2 | Dr. Carson |
+| Standing Shoulder and Trunk Flexion at Table | Shoulder | AAROM | 1 to 2 | new |
 | Standing Shoulder External Rotation with Dowel | Shoulder | AAROM | 1 to 2 | new |
 | Standing Shoulder Flexion Wall Walk | Shoulder | AAROM | 1 to 2 | new |
-| Standing Shoulder and Trunk Flexion at Table | Shoulder | AAROM | 1 to 2 | new |
-| Supine Chest Stretch with Elbows Bent | Shoulder | Stretch | 1 to 7 | new |
+| Supine Chest Stretch with Elbows Bent | Shoulder | Stretch | 1 to 4 | new |
 | Supine Shoulder External Rotation with Dowel | Shoulder | AAROM | 1 to 2 | new |
 | Supine Shoulder Flexion with Dowel | Shoulder | AAROM | 1 to 4 | Dr. Carson |
 | Supine Shoulder Flexion with Hands Clasped | Shoulder | AAROM | 1 to 2 | new |
@@ -176,9 +176,9 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Exaggerated Ankle Circles | Ankle | AROM | 2 to 4 | Dr. Carson |
 | Great Toe ROM | Ankle | AROM | 2 to 4 | Dr. Carson |
 | Seated BAPS Board | Ankle, Balance | Resisted | 2 to 4 | Dr. Carson |
-| Standing Calf Stretch on Step | Ankle | Stretch | 2 to 7 | new |
+| Standing Calf Stretch on Step | Ankle | Stretch | 2 to 5 | new |
 | Standing Short Foot (Arch Lift) | Ankle | Resisted | 2 to 4 | Dr. Carson |
-| Standing Soleus Wall Stretch | Ankle | Stretch | 2 to 7 | judgment |
+| Standing Soleus Wall Stretch | Ankle | Stretch | 2 to 5 | judgment |
 | Corner Balance, Feet Together, Eyes Closed | Balance, Ankle, Hip | Resisted | 2 to 4 | new |
 | Lateral Weight Shift on Airex Pad | Balance, Ankle | Resisted | 2 to 4 | Dr. Carson |
 | Romberg to Tandem Stance Progression | Balance, Ankle, Hip | Resisted | 2 to 4 | new |
@@ -202,95 +202,95 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Eccentric Wrist Extension | Elbow/Wrist | Resisted | 2 to 4 | judgment |
 | Elbow AROM | Elbow/Wrist | AROM | 2 to 4 | Dr. Carson |
 | Forearm Pronation and Supination with Hammer or Weight | Elbow/Wrist | Resisted | 2 to 4 | judgment |
-| Standing Median Nerve Glide | Elbow/Wrist | Stretch | 2 to 7 | new |
-| Standing Ulnar Nerve Glide | Elbow/Wrist | Stretch | 2 to 7 | judgment |
-| Wrist Extensor Stretch | Elbow/Wrist | Stretch | 2 to 7 | judgment |
-| Wrist Flexor Stretch | Elbow/Wrist | Stretch | 2 to 7 | new |
-| Wrist Prayer Stretch | Elbow/Wrist | Stretch | 2 to 7 | new |
+| Standing Median Nerve Glide | Elbow/Wrist | Stretch | 2 to 5 | new |
+| Standing Ulnar Nerve Glide | Elbow/Wrist | Stretch | 2 to 5 | judgment |
+| Wrist Extensor Stretch | Elbow/Wrist | Stretch | 2 to 5 | judgment |
+| Wrist Flexor Stretch | Elbow/Wrist | Stretch | 2 to 5 | new |
+| Wrist Prayer Stretch | Elbow/Wrist | Stretch | 2 to 5 | new |
 | Finger Extension with Rubber Band | Hand | Resisted | 2 to 4 | new |
 | Putty Grip Squeeze | Hand | Resisted | 2 to 4 | judgment |
 | Putty Pinch | Hand | Resisted | 2 to 4 | new |
 | Bent Knee Fallouts | Hip | AROM | 2 to 4 | judgment |
 | Bridge with Ball Between Knees | Hip | Resisted | 2 to 4 | new |
-| Figure-4 Piriformis Stretch | Hip | Stretch | 2 to 7 | judgment |
+| Figure-4 Piriformis Stretch | Hip | Stretch | 2 to 5 | judgment |
 | Gentle Hip Circles | Hip | AROM | 2 to 4 | Dr. Carson |
-| Half-Kneeling Hip Flexor Stretch | Hip | Stretch | 2 to 7 | Dr. Carson |
-| Half-Kneeling Hip Flexor Stretch with Chair | Hip | Stretch | 2 to 7 | new |
+| Half-Kneeling Hip Flexor Stretch | Hip | Stretch | 2 to 5 | Dr. Carson |
+| Half-Kneeling Hip Flexor Stretch with Chair | Hip | Stretch | 2 to 5 | new |
 | Hip and Knee AAROM with Ball | Hip | AAROM | 2 to 3 | Dr. Carson |
 | Hooklying Clamshell with Band | Hip | Resisted | 2 to 4 | new |
-| Modified Thomas Stretch | Hip | Stretch | 2 to 7 | judgment |
+| Modified Thomas Stretch | Hip | Stretch | 2 to 5 | judgment |
 | Prone Hip Extension | Hip | Resisted | 2 to 4 | judgment |
 | Prone Hip Extension on Table | Hip | Resisted | 2 to 4 | judgment |
 | Prone Hip Rotation with Band | Hip | Resisted | 2 to 4 | Dr. Carson |
 | Seated Hip Internal and External Rotation | Hip | AROM | 2 to 4 | Dr. Carson |
-| Seated Piriformis Stretch | Hip | Stretch | 2 to 7 | new |
+| Seated Piriformis Stretch | Hip | Stretch | 2 to 5 | new |
 | Side Stepping with Counter Support | Hip | Resisted | 2 to 4 | new |
 | Sidelying Hip Adduction | Hip | Resisted | 2 to 4 | judgment |
 | Sidelying Reverse Clamshell | Hip | Resisted | 2 to 4 | new |
-| Sidelying TFL Stretch | Hip | Stretch | 2 to 7 | judgment |
+| Sidelying TFL Stretch | Hip | Stretch | 2 to 5 | judgment |
 | Standing Hip Abduction | Hip | AROM | 2 to 4 | new |
 | Standing Hip Extension | Hip | Resisted | 2 to 4 | Dr. Carson |
 | Standing Hip Flexion with Band | Hip | Resisted | 2 to 4 | new |
-| Standing Hip Flexor Stretch | Hip | Stretch | 2 to 7 | new |
+| Standing Hip Flexor Stretch | Hip | Stretch | 2 to 5 | new |
 | Standing Hip Rotations On Stool | Hip | Resisted | 2 to 4 | Dr. Carson |
-| Standing IT Band Stretch | Hip | Stretch | 2 to 7 | new |
-| Supine Butterfly Groin Stretch | Hip | Stretch | 2 to 7 | new |
-| Supine IT Band Stretch with Strap | Hip | Stretch | 2 to 7 | new |
-| Supine Pelvic Floor Stretch (Happy Baby) | Hip | Stretch | 2 to 7 | new |
-| Supine Piriformis Stretch with Foot on Ground | Hip | Stretch | 2 to 7 | judgment |
-| Supine Piriformis Stretch with Leg Straight | Hip | Stretch | 2 to 7 | new |
-| Supine Piriformis Stretch, Knee to Opposite Shoulder | Hip | Stretch | 2 to 7 | new |
-| Thomas Stretch on Table | Hip | Stretch | 2 to 7 | judgment |
+| Standing IT Band Stretch | Hip | Stretch | 2 to 5 | new |
+| Supine Butterfly Groin Stretch | Hip | Stretch | 2 to 5 | new |
+| Supine IT Band Stretch with Strap | Hip | Stretch | 2 to 5 | new |
+| Supine Pelvic Floor Stretch (Happy Baby) | Hip | Stretch | 2 to 5 | new |
+| Supine Piriformis Stretch with Foot on Ground | Hip | Stretch | 2 to 5 | judgment |
+| Supine Piriformis Stretch with Leg Straight | Hip | Stretch | 2 to 5 | new |
+| Supine Piriformis Stretch, Knee to Opposite Shoulder | Hip | Stretch | 2 to 5 | new |
+| Thomas Stretch on Table | Hip | Stretch | 2 to 5 | judgment |
 | Double Leg Shuttle Press | Knee | Resisted | 2 to 4 | Dr. Carson |
 | High Hurdle Step-Overs | Knee, Hip, Ankle | Resisted | 2 to 4 | Dr. Carson |
 | Knee Bend Stretch on Step | Knee | AAROM | 2 to 3 | Dr. Carson |
 | Low Hurdle Drill | Knee, Hip | Resisted | 2 to 4 | Dr. Carson |
 | NuStep | Knee, Hip, Ankle | AROM | 2 to 4 | Dr. Carson |
-| Prone Quad Stretch | Knee | Stretch | 2 to 7 | Dr. Carson |
-| Quadruped Rock Backs | Knee | Stretch | 2 to 7 | Dr. Carson |
+| Prone Quad Stretch | Knee | Stretch | 2 to 5 | Dr. Carson |
+| Quadruped Rock Backs | Knee | Stretch | 2 to 5 | Dr. Carson |
 | Seated Hamstring Curl with Band | Knee | Resisted | 2 to 4 | new |
-| Seated Hamstring Stretch | Knee | Stretch | 2 to 7 | judgment |
+| Seated Hamstring Stretch | Knee | Stretch | 2 to 5 | judgment |
 | Seated Knee Extension with Band | Knee | Resisted | 2 to 4 | new |
-| Seated Table Hamstring Stretch | Knee | Stretch | 2 to 7 | judgment |
+| Seated Table Hamstring Stretch | Knee | Stretch | 2 to 5 | judgment |
 | Single-Leg Balance Reaches | Knee, Ankle, Balance | Resisted | 2 to 4 | Dr. Carson |
 | Sit to Stand | Knee, Hip, Ankle | Resisted | 2 to 4 | new |
 | Sled Push and Pull | Knee | Resisted | 2 to 4 | Dr. Carson |
 | Squat with Chair Touch | Knee, Hip, Ankle | Resisted | 2 to 4 | new |
-| Standing Hamstring Stretch on Step | Knee | Stretch | 2 to 7 | new |
+| Standing Hamstring Stretch on Step | Knee | Stretch | 2 to 5 | new |
 | Standing Knee Flexion | Knee | AROM | 2 to 4 | Dr. Carson |
-| Standing Quadriceps Stretch | Knee | Stretch | 2 to 7 | new |
-| Standing Quadriceps Stretch with Chair | Knee | Stretch | 2 to 7 | new |
-| Supine Hamstring Stretch | Knee | Stretch | 2 to 7 | new |
-| Supine Hamstring Stretch with Strap | Knee | Stretch | 2 to 7 | new |
+| Standing Quadriceps Stretch | Knee | Stretch | 2 to 5 | new |
+| Standing Quadriceps Stretch with Chair | Knee | Stretch | 2 to 5 | new |
+| Supine Hamstring Stretch | Knee | Stretch | 2 to 5 | new |
+| Supine Hamstring Stretch with Strap | Knee | Stretch | 2 to 5 | new |
 | Supine Knee Extension Stretch with Weight | Knee | PROM | 2 to 3 | new |
 | Supine Leg Press into Ball | Knee | Resisted | 2 to 4 | Dr. Carson |
 | Terminal Knee Extension (Band) | Knee | Resisted | 2 to 5 | Dr. Carson |
 | Walking with a Rolling Walker | Knee, Ankle | Resisted | 2 to 4 | Dr. Carson |
 | Bird Dog | Low back, Core | Resisted | 2 to 4 | Dr. Carson |
 | Dead Bug | Low back, Core | Resisted | 2 to 4 | Dr. Carson |
-| Seated Sciatic Nerve Tensioner | Low back | Stretch | 2 to 7 | new |
-| Seated Slump Nerve Glide (Slider) | Low back | Stretch | 2 to 7 | new |
-| Standing Quadratus Lumborum Stretch with Chair | Low back | Stretch | 2 to 7 | new |
-| Standing Sidebends | Low back | Stretch | 2 to 7 | judgment |
-| Supine Sciatic Nerve Glide | Low back | Stretch | 2 to 7 | new |
-| Foam Roller Thoracic Extension | Mid back | Stretch | 2 to 7 | judgment |
-| Quadruped Thread the Needle | Mid back | Stretch | 2 to 7 | judgment |
+| Seated Sciatic Nerve Tensioner | Low back | Stretch | 2 to 5 | new |
+| Seated Slump Nerve Glide (Slider) | Low back | Stretch | 2 to 5 | new |
+| Standing Quadratus Lumborum Stretch with Chair | Low back | Stretch | 2 to 5 | new |
+| Standing Sidebends | Low back | Stretch | 2 to 5 | judgment |
+| Supine Sciatic Nerve Glide | Low back | Stretch | 2 to 5 | new |
+| Foam Roller Thoracic Extension | Mid back | Stretch | 2 to 5 | judgment |
+| Quadruped Thread the Needle | Mid back | Stretch | 2 to 5 | judgment |
 | Seated Thoracic Extension with Overhead Reach | Mid back | AROM | 2 to 4 | new |
-| Side-Lying Open Book | Mid back | Stretch | 2 to 7 | judgment |
-| Standing L Stretch at Counter | Mid back | Stretch | 2 to 7 | new |
+| Side-Lying Open Book | Mid back | Stretch | 2 to 5 | judgment |
+| Standing L Stretch at Counter | Mid back | Stretch | 2 to 5 | new |
 | Seated Assisted Cervical Rotation with Towel | Neck | AAROM | 2 to 3 | new |
 | Band External Rotation with Scapular Retraction | Shoulder | Resisted | 2 to 4 | new |
 | Band Internal Rotation at 0° | Shoulder | Resisted | 2 to 4 | judgment |
 | Band Scapular Retraction | Shoulder | Resisted | 2 to 4 | new |
 | Band Shoulder Abduction | Shoulder | Resisted | 2 to 4 | new |
 | Band Shoulder Flexion | Shoulder | Resisted | 2 to 4 | new |
-| Corner Pec Major Stretch | Shoulder | Stretch | 2 to 7 | new |
-| Corner Pec Minor Stretch | Shoulder | Stretch | 2 to 7 | new |
+| Corner Pec Major Stretch | Shoulder | Stretch | 2 to 5 | new |
+| Corner Pec Minor Stretch | Shoulder | Stretch | 2 to 5 | new |
 | Cross Symmetry Walk Outs | Shoulder | Resisted | 2 to 4 | Dr. Carson |
-| Cross-Body Shoulder Stretch | Shoulder | Stretch | 2 to 7 | new |
-| Doorway Pec Stretch at 120 Degrees | Shoulder | Stretch | 2 to 7 | new |
-| Doorway Pec Stretch at 60 Degrees | Shoulder | Stretch | 2 to 7 | new |
-| Doorway Pec Stretch at 90 Degrees | Shoulder | Stretch | 2 to 7 | new |
+| Cross-Body Shoulder Stretch | Shoulder | Stretch | 2 to 5 | new |
+| Doorway Pec Stretch at 120 Degrees | Shoulder | Stretch | 2 to 5 | new |
+| Doorway Pec Stretch at 60 Degrees | Shoulder | Stretch | 2 to 5 | new |
+| Doorway Pec Stretch at 90 Degrees | Shoulder | Stretch | 2 to 5 | new |
 | Hand Behind Back Reach (Internal Rotation AROM) | Shoulder | AROM | 2 to 4 | new |
 | Low Trap Setting at Wall | Shoulder | Resisted | 2 to 4 | new |
 | Prone Scapular Row off Table | Shoulder | Resisted | 2 to 4 | Dr. Carson |
@@ -298,10 +298,10 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Shoulder Doorway Isometrics (25 to 50% Effort) | Shoulder | Resisted | 2 to 4 | Dr. Carson |
 | Sidelying Shoulder Abduction, Palm Forward | Shoulder | AROM | 2 to 4 | new |
 | Sidelying Shoulder External Rotation AROM | Shoulder | AROM | 2 to 4 | new |
-| Sleeper Stretch | Shoulder | Stretch | 2 to 7 | judgment |
+| Sleeper Stretch | Shoulder | Stretch | 2 to 5 | judgment |
 | Standing Band Horizontal Abduction | Shoulder | Resisted | 2 to 4 | judgment |
 | Standing Band Row | Shoulder | Resisted | 2 to 4 | new |
-| Standing Biceps Stretch at Wall | Shoulder | Stretch | 2 to 7 | new |
+| Standing Biceps Stretch at Wall | Shoulder | Stretch | 2 to 5 | new |
 | Standing Shoulder Abduction AROM | Shoulder | AROM | 2 to 4 | new |
 | Standing Shoulder Extension AROM | Shoulder | AROM | 2 to 4 | new |
 | Standing Shoulder Extension with Dowel | Shoulder | AAROM | 2 to 3 | new |
@@ -328,7 +328,7 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Seated Calf Raise with Weight | Ankle | Resisted | 3 to 5 | new |
 | Standing BAPS Board | Ankle, Balance | Resisted | 3 to 5 | Dr. Carson |
 | Standing Eccentric Heel Raise | Ankle | Resisted | 3 to 5 | new |
-| Standing Gastrocnemius Wall Stretch | Ankle | Stretch | 3 to 7 | Dr. Carson |
+| Standing Gastrocnemius Wall Stretch | Ankle | Stretch | 3 to 6 | Dr. Carson |
 | Star Drill | Ankle, Balance | Resisted | 3 to 5 | Dr. Carson |
 | Star Drill On Wedge | Ankle, Balance | Resisted | 3 to 5 | Dr. Carson |
 | Tibial Rotation | Ankle | AROM | 3 to 5 | Dr. Carson |
@@ -361,7 +361,7 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Cable Resisted 4 Way Hip Strengthening | Hip | Resisted | 3 to 5 | Dr. Carson |
 | Clamshell with Resistance | Hip | Resisted | 3 to 5 | judgment |
 | Forward Monster Walks | Hip | Resisted | 3 to 5 | new |
-| Half-Kneeling Hip Flexor Stretch with Side Bend | Hip | Stretch | 3 to 7 | new |
+| Half-Kneeling Hip Flexor Stretch with Side Bend | Hip | Stretch | 3 to 6 | new |
 | Hip Abduction with Resistance Loop | Hip | Resisted | 3 to 5 | judgment |
 | Hip Extension with Resistance Loop | Hip | Resisted | 3 to 5 | judgment |
 | Hip Hike Holds | Hip | Resisted | 3 to 5 | Dr. Carson |
@@ -373,7 +373,7 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Rolling Patterns | Hip | AAROM | 3 to 4 | Dr. Carson |
 | Seated Hip Flexion | Hip | AROM | 3 to 5 | Dr. Carson |
 | Seated Hip Rotation with Band | Hip | Resisted | 3 to 5 | Dr. Carson |
-| Side Lunge Adductor Stretch | Hip | Stretch | 3 to 7 | new |
+| Side Lunge Adductor Stretch | Hip | Stretch | 3 to 6 | new |
 | Side Stepping with Resistance at Ankles | Hip, Knee, Ankle | Resisted | 3 to 5 | Dr. Carson |
 | Side Stepping with Resistance at Feet | Hip, Knee | Resisted | 3 to 5 | judgment |
 | Side-Lying Hip Abduction | Hip | Resisted | 3 to 5 | Dr. Carson |
@@ -413,7 +413,7 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Band Resisted Seated Row | Shoulder | Resisted | 3 to 5 | Dr. Carson |
 | Band Shoulder Extension | Shoulder | Resisted | 3 to 5 | Dr. Carson |
 | I, Y, T Wall Slides | Shoulder | Resisted | 3 to 5 | Dr. Carson |
-| Kneeling Chest and Lat Stretch on Chair | Shoulder | Stretch | 3 to 7 | new |
+| Kneeling Chest and Lat Stretch on Chair | Shoulder | Stretch | 3 to 6 | new |
 | Prone Row on Incline Bench | Shoulder | Resisted | 3 to 5 | Dr. Carson |
 | Prone T Raise (Horizontal Abduction) | Shoulder | Resisted | 3 to 5 | new |
 | Prone W Raise | Shoulder | Resisted | 3 to 5 | new |
@@ -603,11 +603,34 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Standing Shoulder Flexion with Dumbbell | Shoulder | Resisted | 6 to 7 | Dr. Carson |
 | TRX Ys | Shoulder | Resisted | 6 to 7 | Dr. Carson |
 
-## Starts in phase 7: Compete (18)
+## Starts in phase 7: Compete (56)
 
 | Exercise | Body areas | Type | Fits phases | Set from |
 |---|---|---|---|---|
+| Depth Jump to Vertical Jump | Ankle, Hip, Knee | Resisted | 7 | new |
+| Repeated Single-Leg Lateral Hops | Ankle, Hip, Knee, Balance | Resisted | 7 | new |
+| Single-Leg Multidirectional Hop Circuit | Ankle, Hip, Knee, Balance | Resisted | 7 | new |
+| Sprint Acceleration Starts | Ankle, Hip, Knee | Resisted | 7 | new |
 | Sprinting Drills | Ankle, Knee | Resisted | 7 | Dr. Carson |
+| Single-Leg Balance with Sport Task | Balance, Hip, Knee, Ankle | Resisted | 7 | new |
+| Single-Leg Landing with Partner Push | Balance, Hip, Knee, Ankle | Resisted | 7 | new |
+| Hanging Knee Raise | Core, Low back | Resisted | 7 | new |
+| Landmine Rotation | Core, Hip, Low back | Resisted | 7 | new |
+| Loaded Carry Medley | Core, Hip, Knee, Ankle, Low back, Whole body | Resisted | 7 | new |
+| Max-Effort Rotational Medicine Ball Throw | Core, Hip, Low back, Shoulder, Whole body | Resisted | 7 | new |
+| Leverage Bar Rotations | Elbow/Wrist | Resisted | 7 | new |
+| Medicine Ball Forearm Snap Passes | Elbow/Wrist | Resisted | 7 | new |
+| One-Hand Reactive Ball Catches | Elbow/Wrist | Resisted | 7 | new |
+| Swing Progression with Bat, Racket, or Club | Elbow/Wrist | Resisted | 7 | new |
+| Wrist Flick Ball Throws | Elbow/Wrist | Resisted | 7 | new |
+| Grip Power Catch and Squeeze | Hand | Resisted | 7 | new |
+| Max-Effort Towel Wring | Hand | Resisted | 7 | new |
+| Rubber Band Finger Snaps for Speed | Hand | Resisted | 7 | new |
+| Supported Bar Hang | Hand | Resisted | 7 | new |
+| Barbell Hip Thrust | Hip | Resisted | 7 | new |
+| Lateral Bound to Sprint | Hip, Knee, Ankle, Balance | Resisted | 7 | new |
+| Single-Leg Box Jump | Hip, Knee, Ankle, Balance | Resisted | 7 | new |
+| Single-Leg Broad Jump | Hip, Knee, Ankle, Balance | Resisted | 7 | new |
 | Accelerated Jumps | Knee, Ankle | Resisted | 7 | Dr. Carson |
 | Bounding | Knee, Hip, Ankle, Balance | Resisted | 7 | new |
 | Contrast Pair: Heavy Squat then Jump | Knee, Hip, Ankle | Resisted | 7 | new |
@@ -620,8 +643,23 @@ Please mark any you would place differently. Change `phase` or `phase_max` in `e
 | Timed 6-Meter Single-Leg Hop | Knee, Hip, Ankle, Balance | Resisted | 7 | new |
 | Triple Hop for Distance | Knee, Hip, Ankle, Balance | Resisted | 7 | new |
 | Tuck Jumps | Knee, Hip, Ankle | Resisted | 7 | new |
+| Trap Bar Deadlift | Low back, Hip, Knee | Resisted | 7 | new |
+| Four-Point Neck Stability with Arm Reach | Neck | Resisted | 7 | new |
+| Heavy Band Neck Strengthening, 4-Way | Neck | Resisted | 7 | new |
+| Neck Bracing on Cue | Neck | Resisted | 7 | new |
+| Neck Stability with Partner Pushes | Neck | Resisted | 7 | new |
 | Barbell Inverted Row | Shoulder | Resisted | 7 | Dr. Carson |
 | Interval Throwing Program | Shoulder | Resisted | 7 | new |
+| Overhead Sport Swing Progression | Shoulder | Resisted | 7 | new |
 | Plyometric Push-Up | Shoulder | Resisted | 7 | new |
+| Pull-Ups | Shoulder | Resisted | 7 | new |
 | Push Press | Shoulder | Resisted | 7 | Dr. Carson |
 | Push Ups | Shoulder | Resisted | 7 | Dr. Carson |
+| Reverse Catch Deceleration Throws | Shoulder | Resisted | 7 | new |
+| Single-Arm Overhead Medicine Ball Throw | Shoulder | Resisted | 7 | new |
+| Single-Arm Plyometric Ball Throws at 90/90 | Shoulder | Resisted | 7 | new |
+| Backpedal with Head Turns | Vestibular, Balance | Resisted | 7 | new |
+| Cutting to Visual Targets | Vestibular, Balance | Resisted | 7 | new |
+| Head Turns While Jogging | Vestibular, Balance | Resisted | 7 | new |
+| Scanning While Dribbling or Carrying a Ball | Vestibular, Balance | Resisted | 7 | new |
+| Turn and Catch | Vestibular, Balance | Resisted | 7 | new |

@@ -419,6 +419,25 @@
             <span>Ingest MD Protocol</span>
           </button>
         </div>
+        <!-- Quick searches by condition (tags) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 -mx-0.5 px-0.5" id="quickSearchChips" role="group" aria-label="Common searches">
+          <span class="pw-eyebrow shrink-0 mr-0.5">Common</span>
+          <button type="button" onclick="quickSearch('low back pain')" data-quick="low back pain" class="quick-chip shrink-0">Low back pain</button>
+          <button type="button" onclick="quickSearch('neck pain')" data-quick="neck pain" class="quick-chip shrink-0">Neck pain</button>
+          <button type="button" onclick="quickSearch('knee osteoarthritis')" data-quick="knee osteoarthritis" class="quick-chip shrink-0">Knee OA</button>
+          <button type="button" onclick="quickSearch('TKA')" data-quick="TKA" class="quick-chip shrink-0">TKA</button>
+          <button type="button" onclick="quickSearch('ACL')" data-quick="ACL" class="quick-chip shrink-0">ACL</button>
+          <button type="button" onclick="quickSearch('rotator cuff')" data-quick="rotator cuff" class="quick-chip shrink-0">Rotator cuff</button>
+          <button type="button" onclick="quickSearch('shoulder impingement')" data-quick="shoulder impingement" class="quick-chip shrink-0">Impingement</button>
+          <button type="button" onclick="quickSearch('tennis elbow')" data-quick="tennis elbow" class="quick-chip shrink-0">Tennis elbow</button>
+          <button type="button" onclick="quickSearch('ankle sprain')" data-quick="ankle sprain" class="quick-chip shrink-0">Ankle sprain</button>
+          <button type="button" onclick="quickSearch('plantar fasciitis')" data-quick="plantar fasciitis" class="quick-chip shrink-0">Plantar fasciitis</button>
+          <button type="button" onclick="quickSearch('SI joint')" data-quick="SI joint" class="quick-chip shrink-0">SI joint</button>
+          <button type="button" onclick="quickSearch('sciatica')" data-quick="sciatica" class="quick-chip shrink-0">Sciatica</button>
+          <button type="button" onclick="quickSearch('vertigo')" data-quick="vertigo" class="quick-chip shrink-0">Vertigo</button>
+          <button type="button" onclick="quickSearch('fall prevention')" data-quick="fall prevention" class="quick-chip shrink-0">Fall prevention</button>
+          <button type="button" onclick="quickSearch('return to sport')" data-quick="return to sport" class="quick-chip shrink-0">Return to sport</button>
+        </div>
         <!-- Filter Chips: Full Clinic Body Map -->
         <div class="flex flex-wrap gap-1.5" id="filterPillsContainer">
           <button onclick="setFilter('all')" class="filter-pill active px-3.5 py-1.5 text-[13px] transition">All</button>
@@ -1582,6 +1601,7 @@
 
     function filterCatalog() {
       currentSearchTerm = document.getElementById("searchInput").value.toLowerCase();
+      document.querySelectorAll("#quickSearchChips .quick-chip").forEach(chip => chip.classList.toggle("active", chip.dataset.quick.toLowerCase() === currentSearchTerm.trim()));
       renderCatalog();
     }
 
@@ -1862,12 +1882,22 @@
         return true;
       });
 
+      let startHere = 0;
+      if (currentPhaseFilter) {
+        filtered.sort((a, b) => {
+          const da = a.phase === currentPhaseFilter ? 0 : 1, db = b.phase === currentPhaseFilter ? 0 : 1;
+          return da - db || (b.phase || 0) - (a.phase || 0);
+        });
+        startHere = filtered.filter(e => e.phase === currentPhaseFilter).length;
+      }
       const countLabel = document.getElementById("catalogCount");
       if (countLabel) {
         const scoped = currentSearchTerm || currentFilter !== "all" || currentPhaseFilter;
-        countLabel.textContent = scoped
-          ? `${filtered.length} of ${catalogData.length} exercises`
-          : `${catalogData.length - hiddenBlocked} exercises`;
+        countLabel.textContent = currentPhaseFilter
+          ? `${filtered.length} fit phase ${currentPhaseFilter} · ${startHere} start there`
+          : scoped
+            ? `${filtered.length} of ${catalogData.length} exercises`
+            : `${catalogData.length - hiddenBlocked} exercises`;
         const hiddenNote = document.getElementById("hiddenBlockedNote");
         if (hiddenNote) {
           hiddenNote.classList.toggle("hidden", !hiddenBlocked && !showBlockedInLibrary);
@@ -1910,14 +1940,14 @@
           : safety.status === "warn"
             ? `<p class="text-[11px] text-amber-800 mt-1">${escapeHtml(reasonText(warnReasons[0]))}</p>`
             : "";
-        const typeBadge = ex.type === "stretch"
-          ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STRETCH</span>`
-          : ex.type === "strength"
-            ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STRENGTH</span>`
-            : "";
+        // One plain type label per card (the old card showed both "STRENGTH" and "RESISTED").
+        const typeLabel = { Resisted: ex.isometric ? "Isometric" : "Strength", Stretch: "Stretch", AROM: "Active ROM", AAROM: "Assisted ROM", PROM: "Passive ROM" }[ex.movementType] || "";
+        const typeBadge = typeLabel ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">${escapeHtml(typeLabel.toUpperCase())}</span>` : "";
         const thumbs = exerciseFigureTags(ex, "w-[96px] h-[72px] sm:w-[128px] sm:h-[96px] flex-shrink-0");
         const card = document.createElement("div");
-        card.className = "bg-white p-3 sm:p-3.5 flex items-center justify-between gap-3 transition" + (safety.status === "block" ? " border-l-4 safety-block" : safety.status === "warn" ? " border-l-4 safety-warn" : "");
+        card.className = "pw-lib-card bg-white p-3 sm:p-3.5 flex items-center justify-between gap-3 transition cursor-pointer hover:bg-[#F7F9FC]" + (safety.status === "block" ? " border-l-4 safety-block" : safety.status === "warn" ? " border-l-4 safety-warn" : "");
+        card.dataset.exId = ex.id;
+        card.title = "Click to view this exercise";
         card.innerHTML = `
           <div class="flex items-center gap-4 min-w-0 flex-1">
             <button type="button" class="pw-thumbs flex gap-1 flex-shrink-0 rounded-md focus:outline-none focus:ring-4 focus:ring-blue-700/15" onclick="openExerciseDetail('${ex.id}')" aria-label="View ${escapeHtml(ex.name)}">${thumbs}</button>
@@ -1927,24 +1957,57 @@
                 <h3 class="text-[15px] font-semibold tracking-[-0.012em] text-pw-ink leading-snug"><button type="button" class="text-left hover:text-blue-700 hover:underline underline-offset-2" onclick="openExerciseDetail('${ex.id}')" title="View this exercise">${escapeHtml(ex.name)}</button></h3>
                 ${typeBadge}
                 ${ex.starter ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STARTER</span>` : ''}
-                <span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">${escapeHtml(ex.movementType || "")}</span>
                 ${safetyBadge}
               </div>
               <div class="dose-chips">
                 ${ex.phase ? `<span>${escapeHtml(phaseRangeText(ex))}</span>` : ""}
                 <span>Sets: ${dosing.sets}</span>
                 <span>Reps: ${dosing.reps}</span>
-                <span>Hold: ${escapeHtml(formatHold(dosing.hold))}</span>
+                ${String(dosing.hold) === "0" || dosing.hold === 0 ? "" : `<span>Hold: ${escapeHtml(formatHold(dosing.hold))}</span>`}
               </div>
               ${safetyLine}
             </div>
           </div>
-          <button onclick="requestAddToProgram('${ex.id}')" class="${safety.status === "block" ? "px-3.5 py-2 text-[13px] font-semibold rounded-lg border border-red-700 text-red-800 bg-white hover:bg-red-50" : "btn-add px-4 py-2 text-[13px]"} shrink-0 transition">
-            ${safety.status === "block" ? "Override…" : "Add"}
-          </button>
+          <div class="flex flex-col sm:flex-row items-stretch gap-1.5 shrink-0">
+            <button type="button" onclick="openExerciseDetail('${ex.id}')" class="btn-alpine px-3 py-2 text-[13px] transition">View</button>
+            <button type="button" data-add-btn onclick="requestAddToProgram('${ex.id}')" class="${safety.status === "block" ? "px-3.5 py-2 text-[13px] font-semibold rounded-lg border border-red-700 text-red-800 bg-white hover:bg-red-50" : "btn-add px-4 py-2 text-[13px]"} transition">
+              ${safety.status === "block" ? "Override…" : "Add"}
+            </button>
+          </div>
         `;
+        card.addEventListener("click", event => {
+          if (event.target.closest("button, a, input, select, textarea")) return;
+          openExerciseDetail(ex.id);
+        });
         container.appendChild(card);
       });
+      updateLibraryAddedState();
+    }
+
+    // Marks library cards whose exercise is already in the program.
+    function updateLibraryAddedState() {
+      const inProgram = new Set(currentProgram.map(item => item.baseId));
+      document.querySelectorAll("#catalogList .pw-lib-card").forEach(card => {
+        const added = inProgram.has(card.dataset.exId);
+        card.classList.toggle("is-added", added);
+        const btn = card.querySelector("[data-add-btn]");
+        if (btn && !btn.textContent.includes("Override")) btn.textContent = added ? "Add again" : "Add";
+        let tag = card.querySelector(".pw-added-tag");
+        if (added && !tag) {
+          tag = document.createElement("span");
+          tag.className = "pw-added-tag pw-tag pw-tag-info";
+          tag.style.margin = "0";
+          tag.textContent = "In program";
+          const row = card.querySelector("h3");
+          if (row && row.parentElement) row.parentElement.appendChild(tag);
+        } else if (!added && tag) tag.remove();
+      });
+    }
+
+    function quickSearch(term) {
+      const input = document.getElementById("searchInput");
+      input.value = input.value.trim().toLowerCase() === term.toLowerCase() ? "" : term;
+      filterCatalog();
     }
 
     // --- 4c. Exercise detail view ---
@@ -1983,17 +2046,25 @@
               <p class="panel-label mb-1">Instructions</p>
               <ul class="list-disc pl-5 space-y-1 text-[13.5px] text-pw-ink leading-relaxed">${(ex.cues || []).map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
             </div>
-            <p class="text-[12.5px] text-pw-ink-2"><span class="panel-label">Default dose</span> ${escapeHtml(formatSetsReps(dosing.sets, dosing.reps))} · Hold ${escapeHtml(formatHold(dosing.hold))} · ${escapeHtml(dosing.freq)}</p>
+            <p class="text-[12.5px] text-pw-ink-2"><span class="panel-label">Default dose</span> ${escapeHtml(formatSetsReps(dosing.sets, dosing.reps))}${String(dosing.hold) === "0" ? "" : ` · Hold ${escapeHtml(formatHold(dosing.hold))}`} · ${escapeHtml(dosing.freq)}</p>
             ${(ex.tags || []).length ? `<div><p class="panel-label mb-1">Tags</p><div class="flex flex-wrap gap-1">${ex.tags.map(t => `<button type="button" class="frost-chip text-[11px] px-2 py-0.5 hover:text-blue-700" onclick="searchByTag(${escapeHtml(JSON.stringify(t))})">${escapeHtml(t)}</button>`).join("")}</div></div>` : ""}
             ${(ex.aliases || []).length ? `<p class="text-[12px] text-pw-muted">Also called: ${escapeHtml(ex.aliases.join(", "))}</p>` : ""}
           </div>
           <div class="px-5 pb-5 flex justify-end gap-2">
             <button type="button" onclick="closeExerciseDetail()" class="btn-alpine px-4 py-2 text-[13px]">Close</button>
+            ${safety.status === "block" ? "" : `<button type="button" onclick="addAndEditFromDetail('${ex.id}')" class="btn-alpine px-4 py-2 text-[13px]">Add and edit instructions</button>`}
             <button type="button" onclick="closeExerciseDetail(); requestAddToProgram('${ex.id}')" class="btn-add px-4 py-2 text-[13px]">${safety.status === "block" ? "Override…" : "Add to program"}</button>
           </div>
         </div>`;
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+    }
+
+    function addAndEditFromDetail(exerciseId) {
+      closeExerciseDetail();
+      const before = currentProgram.length;
+      requestAddToProgram(exerciseId);
+      if (currentProgram.length > before) startEditCues(currentProgram[currentProgram.length - 1].uniqueInstanceId);
     }
 
     function closeExerciseDetail() {
@@ -2022,18 +2093,53 @@
       return base.length !== mine.length || base.some((c, i) => c !== mine[i]);
     }
 
+    // Instructions are always visible on the program card. Edit opens a text box for this patient only.
+    const cueEditing = new Set();
+
     function renderInstructionEditor(item) {
       const edited = cuesEdited(item);
-      return `
-          <details class="pw-cue-editor mt-2" ${edited ? "open" : ""}>
-            <summary class="cursor-pointer text-[12px] font-semibold text-blue-700 select-none">Instructions${edited ? ` <span class="pw-tag pw-tag-info" style="margin:0 0 0 4px">Edited for this patient</span>` : " (tap to edit for this patient)"}</summary>
-            <textarea rows="${Math.max(3, (item.cues || []).length + 1)}" aria-label="Instructions for ${escapeHtml(item.name)}, one per line" onchange="updateItemCues('${item.uniqueInstanceId}', this.value)"
-                      class="pw-field w-full mt-1.5 px-2.5 py-2 text-[12.5px] leading-relaxed">${escapeHtml((item.cues || []).join("\n"))}</textarea>
-            <div class="flex items-center justify-between gap-2 mt-1">
-              <span class="text-[11px] text-pw-muted">One instruction per line. No names or other identifiers.</span>
-              ${edited ? `<button type="button" class="pw-link text-[12px]" onclick="resetItemCues('${item.uniqueInstanceId}')">Reset to library wording</button>` : ""}
+      const id = item.uniqueInstanceId;
+      if (cueEditing.has(id)) {
+        return `
+          <div class="mt-3 rounded-lg border border-blue-200 bg-[#F7F9FF] px-3 py-2.5 space-y-2" data-cue-editor="${id}">
+            <p class="panel-label">Edit instructions for this patient</p>
+            <textarea id="cueEdit_${id}" rows="${Math.max(4, (item.cues || []).length + 1)}" aria-label="Instructions for ${escapeHtml(item.name)}, one per line"
+                      class="pw-field w-full px-2.5 py-2 text-[13px] leading-relaxed">${escapeHtml((item.cues || []).join("\n"))}</textarea>
+            <p class="text-[11.5px] text-pw-muted">One instruction per line. These changes apply to this program only; the library stays the same. No names or other identifiers.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="btn-metal px-3.5 py-1.5 text-[12.5px]" onclick="saveItemCues('${id}')">Save instructions</button>
+              <button type="button" class="btn-alpine px-3.5 py-1.5 text-[12.5px]" onclick="cancelEditCues('${id}')">Cancel</button>
+              ${item.baseId !== "custom" ? `<button type="button" class="pw-link text-[12.5px] ml-auto" onclick="resetItemCues('${id}')">Reset to library wording</button>` : ""}
             </div>
-          </details>`;
+          </div>`;
+      }
+      return `
+          <div class="mt-3 rounded-lg border border-[#EEF1F6] bg-[#F9FAFC] px-3 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="panel-label flex items-center gap-1.5">Instructions${edited ? `<span class="pw-tag pw-tag-info" style="margin:0">Edited for this patient</span>` : ""}</p>
+              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#CFD5E3] bg-white text-[12px] font-semibold text-blue-700 hover:border-blue-700" onclick="startEditCues('${id}')" aria-label="Edit instructions for ${escapeHtml(item.name)}"><svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5Z"/></svg> Edit</button>
+            </div>
+            <ol class="mt-1.5 list-decimal pl-5 space-y-0.5 text-[12.5px] text-pw-ink-2 leading-relaxed">${(item.cues || []).map(c => `<li>${escapeHtml(c)}</li>`).join("") || `<li class="list-none -ml-5 text-pw-muted">No instructions yet. Tap Edit to add them.</li>`}</ol>
+          </div>`;
+    }
+
+    function startEditCues(instanceId) {
+      cueEditing.add(instanceId);
+      renderActiveProgram();
+      const box = document.getElementById("cueEdit_" + instanceId);
+      if (box) { box.focus(); box.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    }
+
+    function cancelEditCues(instanceId) {
+      cueEditing.delete(instanceId);
+      renderActiveProgram();
+    }
+
+    function saveItemCues(instanceId) {
+      const box = document.getElementById("cueEdit_" + instanceId);
+      cueEditing.delete(instanceId);
+      updateItemCues(instanceId, box ? box.value : "");
+      saveCurrentProgramLocally();
     }
 
     function updateItemCues(instanceId, value) {
@@ -2048,7 +2154,9 @@
       const item = currentProgram.find(i => i.uniqueInstanceId === instanceId);
       if (!item) return;
       item.cues = libraryCues(item);
+      cueEditing.delete(instanceId);
       renderActiveProgram();
+      saveCurrentProgramLocally();
     }
 
     // --- 4e. Phase and next step (progression) ---
@@ -2664,6 +2772,7 @@
 
     function renderActiveProgram() {
       if (typeof renderProgression === "function") { try { renderProgression(); } catch (e) { /* builder still renders */ } }
+      setTimeout(() => { if (typeof updateLibraryAddedState === "function") updateLibraryAddedState(); }, 0);
       const container = document.getElementById("activeProgramList");
       // Keep a reference: the placeholder is detached while the program has items.
       renderActiveProgram.emptyState = renderActiveProgram.emptyState || document.getElementById("emptyProgramState");
@@ -2713,12 +2822,13 @@
           ` : ""}
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2 min-w-0">
-              ${item.baseId === "custom" ? "" : exerciseFigureTags(item, "w-[72px] h-[54px] flex-shrink-0")}
+              ${item.baseId === "custom" ? "" : `<button type="button" class="shrink-0 rounded-md focus:outline-none focus:ring-4 focus:ring-blue-700/15" onclick="openExerciseDetail('${item.baseId}')" aria-label="View ${escapeHtml(item.name)}">${exerciseFigureTags(item, "w-[72px] h-[54px] flex-shrink-0")}</button>`}
               <span class="text-xs font-semibold text-pw-muted font-mono tabular">${String(index + 1).padStart(2, "0")}</span>
               ${window.PWPhases && catalogPhase(item) ? PWPhases.badge(catalogPhase(item), { compact: true }) : ""}
               <span class="text-[15px] font-semibold tracking-[-0.01em] text-pw-ink leading-snug min-w-0 sm:truncate">${escapeHtml(item.name)}</span>
             </div>
             <div class="flex items-center shrink-0">
+              <button type="button" onclick="startEditCues('${item.uniqueInstanceId}')" title="Edit instructions" aria-label="Edit instructions for ${escapeHtml(item.name)}" class="pw-icon-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5Z"/></svg></button>
               <button type="button" onclick="moveProgramItemUp(${index})" ${index === 0 ? "disabled" : ""} title="Move up" aria-label="Move up" class="pw-icon-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5 10 8l4.5 4.5"/></svg></button>
               <button type="button" onclick="moveProgramItemDown(${index})" ${index === currentProgram.length - 1 ? "disabled" : ""} title="Move down" aria-label="Move down" class="pw-icon-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg></button>
               <button type="button" onclick="removeFromProgram('${item.uniqueInstanceId}')" title="Remove" aria-label="Remove exercise" class="pw-icon-btn is-danger"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>

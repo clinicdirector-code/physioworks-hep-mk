@@ -1,6 +1,6 @@
 # Exercises still missing a drawing
 
-284 of 570 exercises in `exercises.json` have drawings. 286 do not: 213 are from the second December review (prompts in `docs/asset_batches/batch_20_dec_2026_review_2.md`), 5 drawings were removed because they showed the wrong movement, and 68 exercises are new in the December 2026 review.
+284 of 608 exercises in `exercises.json` have drawings. 324 do not: 38 are phase 7 exercises from the third December review (prompts in `docs/asset_batches/batch_21_dec_2026_phase7.md`), 213 are from the second December review (prompts in `docs/asset_batches/batch_20_dec_2026_review_2.md`), 5 drawings were removed because they showed the wrong movement, and 68 exercises are new in the December 2026 review.
 
 Prompts for all of them are in `docs/asset_batches/batch_19_dec_2026_review.md`. The app shows a labeled placeholder card until a drawing is added.
 
@@ -297,3 +297,41 @@ Second December review (no drawing yet):
 - `sport-specific-drills` Sport-Specific Drills
 - `single-leg-ball-catch` Single-Leg Balance with Ball Catch
 - `perturbation-foam` Single-Leg Balance with Perturbations
+- `pull-ups` Pull-Ups
+- `plyo-throw-90-90` Single-Arm Plyometric Ball Throws at 90/90
+- `reverse-catch-decel` Reverse Catch Deceleration Throws
+- `overhead-sport-swing` Overhead Sport Swing Progression
+- `one-arm-med-ball-throw` Single-Arm Overhead Medicine Ball Throw
+- `wrist-flick-throws` Wrist Flick Ball Throws
+- `leverage-hammer-rotations` Leverage Bar Rotations
+- `one-hand-reactive-catch` One-Hand Reactive Ball Catches
+- `grip-power-catch-squeeze` Grip Power Catch and Squeeze
+- `supported-hang-grip` Supported Bar Hang
+- `neck-partner-perturbation` Neck Stability with Partner Pushes
+- `heavy-band-neck-4-way` Heavy Band Neck Strengthening, 4-Way
+- `neck-reaction-drill` Neck Bracing on Cue
+- `trap-bar-deadlift` Trap Bar Deadlift
+- `max-rotational-throw` Max-Effort Rotational Medicine Ball Throw
+- `landmine-rotation` Landmine Rotation
+- `loaded-carry-medley` Loaded Carry Medley
+- `hanging-knee-raise` Hanging Knee Raise
+- `single-leg-box-jump` Single-Leg Box Jump
+- `lateral-bound-to-sprint` Lateral Bound to Sprint
+- `single-leg-broad-jump` Single-Leg Broad Jump
+- `heavy-hip-thrust` Barbell Hip Thrust
+- `depth-jump-vertical` Depth Jump to Vertical Jump
+- `sl-multidirectional-hops` Single-Leg Multidirectional Hop Circuit
+- `repeated-lateral-hops-sl` Repeated Single-Leg Lateral Hops
+- `acceleration-starts` Sprint Acceleration Starts
+- `reactive-sl-sport-task` Single-Leg Balance with Sport Task
+- `sl-landing-perturbation` Single-Leg Landing with Partner Push
+- `catch-while-turning` Turn and Catch
+- `head-turns-running` Head Turns While Jogging
+- `cutting-visual-targets` Cutting to Visual Targets
+- `swing-implement-progression` Swing Progression with Bat, Racket, or Club
+- `forearm-snap-passes` Medicine Ball Forearm Snap Passes
+- `finger-band-snaps` Rubber Band Finger Snaps for Speed
+- `towel-wring-max` Max-Effort Towel Wring
+- `quadruped-neck-reach` Four-Point Neck Stability with Arm Reach
+- `backpedal-head-turns` Backpedal with Head Turns
+- `dribble-and-scan` Scanning While Dribbling or Carrying a Ball

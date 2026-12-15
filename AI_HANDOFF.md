@@ -1,7 +1,7 @@
 # AI handoff clipboard — PhysioWorks HEP Engine
-- **Last Updated:** 2026-12-14 PST
+- **Last Updated:** 2026-12-15 PST
 - **Unified Path:** `/Users/karllange/Projects/physioworks-hep`
-- **Fork branch (2026-12-14):** `claude/wizardly-ptolemy-dyx4fx` on `clinicdirector-code/physioworks-hep-mk` (two clinical review rounds: 281 new exercises, Dr. Carson-based phases with ranges, tags, vestibular, progression box, editable instructions, builder layout changes). Not on `karllange/physioworks-hep`.
+- **Fork branch (2026-12-14):** `claude/wizardly-ptolemy-dyx4fx` on `clinicdirector-code/physioworks-hep-mk` (three clinical review rounds: 319 new exercises, Dr. Carson-based phases with ranges, tags, vestibular, progression box, editable instructions, builder layout changes). Not on `karllange/physioworks-hep`.
 - **Active Branch:** `grok/passcode-card` ([PR #10](https://github.com/karllange/physioworks-hep/pull/10), stacked on [PR #9](https://github.com/karllange/physioworks-hep/pull/9); passcode card padding, centered logo, and "Clinician Builder" title in `index.html`. Waits for Karl's 1-tap. Not pushed to `main`.)
 - **Working Tree:** Clean on `grok/clinician-passcode` after the year-based builder lock. PR #7's handout work is the parent branch.
 
@@ -17,6 +17,13 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 - **Feature Branch (`cursor/rcr-conflicts-and-catalog-review`):** Validated **289-exercise illustrated database** (`exercises.json`, **0 missing illustrations**, **0 blocked** protocol conflicts across 89 phases), clinical safety & contraindication engine (`hep-safety.js`, **14/14** tests passing in `tests/run.js`), cleaned `docs/asset_gaps.md` / `scripts/batch_asset_prompts.py` / `docs/asset_batches/`, and EMR-grade clinical UI polish in `index.html` and `patient.html`. Waits for Karl's 1-tap approval/merge to `main` (touches `scripts/`, `index.html`, `patient.html`).
 
 ## Completed Today
+
+### 2026-12-15 (third round, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
+
+- **Phase 7 across every body area.** 38 new phase 7 exercises (catalog 570 to 608): shoulder (pull-ups, 90/90 plyo throws, reverse catch, overhead sport swing progression, one-arm overhead throw), elbow and wrist (wrist flick throws, leverage bar rotations, swing implement progression, forearm snap passes), hand (reactive one-hand catch, catch and squeeze, supported hang, finger band snaps, max towel wring), neck (partner perturbation, heavy band 4-way, reaction drill, quadruped reach), back and core (trap bar deadlift, max rotational throw, landmine rotation, carry medley, hanging knee raise), hip, knee, and ankle (single-leg box jump, lateral bound to sprint, single-leg broad jump, heavy hip thrust, depth jump, multidirectional and repeated lateral hops, acceleration starts, perturbed landings, single-leg sport task), and vestibular (catch while turning, head turns while running, cutting to visual targets, backpedal with head turns, dribble and scan). 56 exercises now start in phase 7 (was 18) and 144 fit phase 7. Stretch `phase_max` narrowed to the later of the Dr. Carson phase or start plus 3 (76 exercises), so the phase 7 list is no longer padded with early stretches.
+- **Builder UI (`index.html`, `styles/brand.css`).** The whole library card opens the detail view, with a View button too. Cards already in the program show "In program" and the button reads "Add again". Quick condition chips above the filters (low back pain, neck pain, knee OA, TKA, ACL, rotator cuff, impingement, tennis elbow, ankle sprain, plantar fasciitis, SI joint, sciatica, vertigo, fall prevention, return to sport). With a phase filter on, exercises that start in that phase sort first and the count shows "fit" and "start there". Program cards always list the instructions with an Edit button (pencil icon in the card header too); Save, Cancel, and Reset to library wording. The detail view has "Add and edit instructions". One type label per card; Hold hidden when it is 0.
+- **Checks.** `tests/run.js` 29/29. Browser suite 12/13 (the QR test fails only because this sandbox blocks the QR library CDN, same as before). `classify_catalog.js --check` up to date. Protocol conflicts: 0 blocked, 44 caution. gemini_review.py is not available in this environment, so the Gemini pass did not run.
+- **Docs.** `docs/exercise_phases.md` regenerated. `docs/asset_batches/batch_21_dec_2026_phase7.md` has prompts for the 38 new exercises; `docs/asset_gaps.md` and `missing-illustrations-queue.json` updated (324 of 608 still need drawings).
 
 ### 2026-12-14 (second round, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
 
@@ -143,7 +150,9 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 - **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` or `phase_max` that is wrong.
 - **Database and hosting decision:** see `docs/database_plan.md` (Netlify recommended).
-- **286 drawings needed** (281 new exercises, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md` and `batch_20_dec_2026_review_2.md`.
+- **324 drawings needed** (319 new exercises, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md`, `batch_20_dec_2026_review_2.md`, and `batch_21_dec_2026_phase7.md`.
+- **Phase 7 depth is uneven:** elbow/wrist, hand, neck, and vestibular have 4 to 5 phase 7 starters each versus 23 to 25 for hip, knee, and ankle. Clinician to add sport-specific ones as needed.
+- **Translations for round 3** (148 strings in es, ru, uk) are machine-quality and need fluent review like the rest.
 - **Cross-device access codes:** a code only opens in the browser that saved it. Options: a small zero-PHI key-value store for exercise ids and doses, or keep QR/link only. Karl's decision.
 - **Fork to upstream:** the December review lives only on the fork branch. It touches gated files (`index.html`, `scripts/`), so a PR to `karllange/physioworks-hep` waits for Karl's 1-tap.
 - **Translation review:** have fluent clinicians review `i18n/es.js`, `i18n/ru.js`, `i18n/uk.js` before giving translated handouts to patients.
@@ -158,7 +167,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Next Immediate Micro-Step
 
-- `[Phone-Friendly]` Review the fork PR for `claude/wizardly-ptolemy-dyx4fx` and skim `docs/exercise_phases.md` for phases to change.
+- `[Phone-Friendly]` Open the commit-pinned preview of `claude/wizardly-ptolemy-dyx4fx`, try the card detail view and instruction editing, and skim the phase 7 section of `docs/exercise_phases.md`.
 - `[Phone-Friendly]` Review [PR #10](https://github.com/karllange/physioworks-hep/pull/10) (`grok/passcode-card`) after [PR #9](https://github.com/karllange/physioworks-hep/pull/9). 1-tap required (`index.html`). Not pushed to `main`.
 - `[Phone-Friendly]` Review [PR #9](https://github.com/karllange/physioworks-hep/pull/9) (`grok/precautions-row`) after [PR #8](https://github.com/karllange/physioworks-hep/pull/8). 1-tap required (`index.html`).
 - `[Phone-Friendly]` Review [PR #8](https://github.com/karllange/physioworks-hep/pull/8) (`grok/clinician-passcode`) after [PR #7](https://github.com/karllange/physioworks-hep/pull/7). 1-tap required (`index.html`).

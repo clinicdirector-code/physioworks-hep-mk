@@ -376,3 +376,23 @@ body {
 .phase-filter.active .pw-phase-num { background: #FFFFFF; color: var(--ph, var(--pw-blue)); }
 .phase-filter:focus-visible { outline: 2px solid var(--pw-blue); outline-offset: 2px; }
 .phase-filter-all { padding: 4px 12px; }
+
+/* Quick condition searches under the library search box */
+.quick-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong, #CFD5E3);
+  background: #FFFFFF;
+  color: var(--pw-ink-2, #2E3A5C);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.quick-chip:hover { border-color: var(--pw-blue); color: var(--pw-blue); }
+.quick-chip.active { background: var(--pw-blue); border-color: var(--pw-blue); color: #FFFFFF; }
+.quick-chip:focus-visible { outline: 2px solid var(--pw-blue); outline-offset: 2px; }
+
+/* Library card already in the program */
+.pw-lib-card.is-added { box-shadow: inset 3px 0 0 var(--pw-blue); }

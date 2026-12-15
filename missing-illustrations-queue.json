@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-14",
-  "total_exercises": 570,
-  "missing_count": 286,
+  "generated_at": "2026-12-15",
+  "total_exercises": 608,
+  "missing_count": 324,
   "illustrated_count": 284,
   "by_region": {
-    "shoulder": 65,
-    "hand": 8,
-    "hip": 33,
-    "elbow_wrist": 16,
+    "shoulder": 70,
+    "hand": 12,
+    "hip": 37,
+    "elbow_wrist": 21,
     "knee": 44,
-    "ankle": 21,
-    "cervical": 13,
-    "lumbar": 13,
+    "ankle": 25,
+    "cervical": 17,
+    "lumbar": 14,
     "thoracic": 3,
-    "balance": 15,
-    "core": 13,
-    "vestibular": 42
+    "balance": 17,
+    "core": 17,
+    "vestibular": 47
   },
   "missing": [
     {
@@ -1447,6 +1447,196 @@
       "id": "perturbation-foam",
       "name": "Single-Leg Balance with Perturbations",
       "category": "balance"
+    },
+    {
+      "id": "pull-ups",
+      "name": "Pull-Ups",
+      "category": "shoulder"
+    },
+    {
+      "id": "plyo-throw-90-90",
+      "name": "Single-Arm Plyometric Ball Throws at 90/90",
+      "category": "shoulder"
+    },
+    {
+      "id": "reverse-catch-decel",
+      "name": "Reverse Catch Deceleration Throws",
+      "category": "shoulder"
+    },
+    {
+      "id": "overhead-sport-swing",
+      "name": "Overhead Sport Swing Progression",
+      "category": "shoulder"
+    },
+    {
+      "id": "one-arm-med-ball-throw",
+      "name": "Single-Arm Overhead Medicine Ball Throw",
+      "category": "shoulder"
+    },
+    {
+      "id": "wrist-flick-throws",
+      "name": "Wrist Flick Ball Throws",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "leverage-hammer-rotations",
+      "name": "Leverage Bar Rotations",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "one-hand-reactive-catch",
+      "name": "One-Hand Reactive Ball Catches",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "grip-power-catch-squeeze",
+      "name": "Grip Power Catch and Squeeze",
+      "category": "hand"
+    },
+    {
+      "id": "supported-hang-grip",
+      "name": "Supported Bar Hang",
+      "category": "hand"
+    },
+    {
+      "id": "neck-partner-perturbation",
+      "name": "Neck Stability with Partner Pushes",
+      "category": "cervical"
+    },
+    {
+      "id": "heavy-band-neck-4-way",
+      "name": "Heavy Band Neck Strengthening, 4-Way",
+      "category": "cervical"
+    },
+    {
+      "id": "neck-reaction-drill",
+      "name": "Neck Bracing on Cue",
+      "category": "cervical"
+    },
+    {
+      "id": "trap-bar-deadlift",
+      "name": "Trap Bar Deadlift",
+      "category": "lumbar"
+    },
+    {
+      "id": "max-rotational-throw",
+      "name": "Max-Effort Rotational Medicine Ball Throw",
+      "category": "core"
+    },
+    {
+      "id": "landmine-rotation",
+      "name": "Landmine Rotation",
+      "category": "core"
+    },
+    {
+      "id": "loaded-carry-medley",
+      "name": "Loaded Carry Medley",
+      "category": "core"
+    },
+    {
+      "id": "hanging-knee-raise",
+      "name": "Hanging Knee Raise",
+      "category": "core"
+    },
+    {
+      "id": "single-leg-box-jump",
+      "name": "Single-Leg Box Jump",
+      "category": "hip"
+    },
+    {
+      "id": "lateral-bound-to-sprint",
+      "name": "Lateral Bound to Sprint",
+      "category": "hip"
+    },
+    {
+      "id": "single-leg-broad-jump",
+      "name": "Single-Leg Broad Jump",
+      "category": "hip"
+    },
+    {
+      "id": "heavy-hip-thrust",
+      "name": "Barbell Hip Thrust",
+      "category": "hip"
+    },
+    {
+      "id": "depth-jump-vertical",
+      "name": "Depth Jump to Vertical Jump",
+      "category": "ankle"
+    },
+    {
+      "id": "sl-multidirectional-hops",
+      "name": "Single-Leg Multidirectional Hop Circuit",
+      "category": "ankle"
+    },
+    {
+      "id": "repeated-lateral-hops-sl",
+      "name": "Repeated Single-Leg Lateral Hops",
+      "category": "ankle"
+    },
+    {
+      "id": "acceleration-starts",
+      "name": "Sprint Acceleration Starts",
+      "category": "ankle"
+    },
+    {
+      "id": "reactive-sl-sport-task",
+      "name": "Single-Leg Balance with Sport Task",
+      "category": "balance"
+    },
+    {
+      "id": "sl-landing-perturbation",
+      "name": "Single-Leg Landing with Partner Push",
+      "category": "balance"
+    },
+    {
+      "id": "catch-while-turning",
+      "name": "Turn and Catch",
+      "category": "vestibular"
+    },
+    {
+      "id": "head-turns-running",
+      "name": "Head Turns While Jogging",
+      "category": "vestibular"
+    },
+    {
+      "id": "cutting-visual-targets",
+      "name": "Cutting to Visual Targets",
+      "category": "vestibular"
+    },
+    {
+      "id": "swing-implement-progression",
+      "name": "Swing Progression with Bat, Racket, or Club",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "forearm-snap-passes",
+      "name": "Medicine Ball Forearm Snap Passes",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "finger-band-snaps",
+      "name": "Rubber Band Finger Snaps for Speed",
+      "category": "hand"
+    },
+    {
+      "id": "towel-wring-max",
+      "name": "Max-Effort Towel Wring",
+      "category": "hand"
+    },
+    {
+      "id": "quadruped-neck-reach",
+      "name": "Four-Point Neck Stability with Arm Reach",
+      "category": "cervical"
+    },
+    {
+      "id": "backpedal-head-turns",
+      "name": "Backpedal with Head Turns",
+      "category": "vestibular"
+    },
+    {
+      "id": "dribble-and-scan",
+      "name": "Scanning While Dribbling or Carrying a Ball",
+      "category": "vestibular"
     }
   ]
 }
