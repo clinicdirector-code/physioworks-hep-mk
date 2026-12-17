@@ -4,9 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PhysioWorks | HEP Builder</title>
+  <meta name="description" content="Zero-PHI Home Exercise Program builder for physical therapy education. Licensed clinicians select, organize, and dose illustrated home exercises for patients.">
+  <link rel="canonical" href="https://hep.physioworks.clinic/">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://hep.physioworks.clinic/#organization",
+        "name": "PhysioWorks",
+        "url": "https://hep.physioworks.clinic/",
+        "logo": "https://hep.physioworks.clinic/assets/brand/physioworks-logo.png",
+        "description": "Physical therapy practice providing zero-PHI educational Home Exercise Program tooling where licensed clinicians select and dose exercises for each patient."
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://hep.physioworks.clinic/#webapp",
+        "name": "PhysioWorks HEP Engine — Clinician Builder",
+        "url": "https://hep.physioworks.clinic/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "inLanguage": ["en", "es", "ru", "uk"],
+        "description": "Zero-PHI Home Exercise Program builder for physical therapy education. Licensed clinicians select, organize, and dose illustrated home exercises, generate printable handouts, and share mobile exercise links without storing patient-identifiable data.",
+        "publisher": {
+          "@id": "https://hep.physioworks.clinic/#organization"
+        },
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Licensed physical therapists and rehabilitation clinicians"
+        },
+        "featureList": [
+          "Zero-PHI architecture with no patient-identifiable data stored in share links",
+          "Illustrated home exercise catalog for physical therapy education",
+          "Clinician-selected exercise dosing, precaution checks, and printable handouts",
+          "Mobile patient viewer links with QR code generation and multi-language support"
+        ]
+      }
+    ]
+  }
+  </script>
   <!-- Compiled Tailwind (npm run build:css) and Inter -->
   <link rel="stylesheet" href="./styles/tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">

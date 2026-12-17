@@ -4,9 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PhysioWorks | Your Home Exercise Program</title>
+  <meta name="description" content="Zero-PHI Home Exercise Program patient viewer for physical therapy education. View clinician-selected exercises, illustrations, dosing instructions, and daily progress.">
+  <link rel="canonical" href="https://hep.physioworks.clinic/patient.html">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://hep.physioworks.clinic/#organization",
+        "name": "PhysioWorks",
+        "url": "https://hep.physioworks.clinic/",
+        "logo": "https://hep.physioworks.clinic/assets/brand/physioworks-logo.png",
+        "description": "Physical therapy practice providing zero-PHI educational Home Exercise Program tooling where licensed clinicians select and dose exercises for each patient."
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://hep.physioworks.clinic/patient.html#webapp",
+        "name": "PhysioWorks HEP Engine — Patient Exercise Viewer",
+        "url": "https://hep.physioworks.clinic/patient.html",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "inLanguage": ["en", "es", "ru", "uk"],
+        "description": "Zero-PHI Home Exercise Program patient exercise viewer for physical therapy education. Displays clinician-selected exercises, illustrations, dosing schedules, precautions, and local daily completion tracking without storing patient-identifiable data.",
+        "publisher": {
+          "@id": "https://hep.physioworks.clinic/#organization"
+        },
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Physical therapy patients following clinician-selected home exercise programs"
+        },
+        "featureList": [
+          "Zero-PHI exercise display loaded from clinician-shared link or local access code",
+          "Illustrated exercise instructions with clinician-dosed sets, reps, holds, and frequency",
+          "Local daily completion progress stored only on the user's device",
+          "Multi-language patient view supporting English, Spanish, Russian, and Ukrainian"
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="./styles/tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
