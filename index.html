@@ -1462,10 +1462,51 @@
         }),
         savedAt: new Date().toISOString()
       };
-      localStorage.setItem("PW_HEP_" + currentAccessCode, JSON.stringify(payload));
+      try {
+        localStorage.setItem("PW_HEP_" + currentAccessCode, JSON.stringify(payload));
+      } catch (e) { /* private mode or full storage */ }
+      if (window.HEPSafety && typeof HEPSafety.scrubPHI === "function") {
+        const scrub = value => HEPSafety.scrubPHI(value || "").text;
+        const kvPayload = {
+          ...payload,
+          title: scrub(payload.title),
+          notes: scrub(payload.notes),
+          directives: payload.directives.map(text =>
+            clinicalDirectivePresets.some(preset => directiveString(preset) === text) ? text : scrub(text)
+          ),
+          safetyContext: {
+            protocolText: scrub(payload.safetyContext.protocolText),
+            extraText: scrub(payload.safetyContext.extraText)
+          },
+          exercises: payload.exercises.map(item => {
+            const copy = { ...item };
+            const isCustom = !copy.baseId || copy.baseId === "custom";
+            const catalogEntry = !isCustom && Array.isArray(catalogData) ? catalogData.find(e => e.id === copy.baseId) : null;
+            const catalogCues = catalogEntry && Array.isArray(catalogEntry.cues) ? catalogEntry.cues : [];
+            if (isCustom) {
+              copy.name = scrub(copy.name);
+              if (Array.isArray(copy.cues)) copy.cues = copy.cues.map(scrub);
+            } else if (Array.isArray(copy.cues)) {
+              copy.cues = copy.cues.map(c => catalogCues.includes(c) ? c : scrub(c));
+            }
+            if (copy.note) copy.note = scrub(copy.note);
+            if (Array.isArray(copy.dictationCues)) copy.dictationCues = copy.dictationCues.map(scrub);
+            if (copy.override && copy.override.note) copy.override = { ...copy.override, note: scrub(copy.override.note) };
+            if (copy.matchOptions && copy.matchOptions.dictatedName) {
+              copy.matchOptions = { ...copy.matchOptions, dictatedName: scrub(copy.matchOptions.dictatedName) };
+            }
+            return copy;
+          })
+        };
+        fetch("/api/hep", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: currentAccessCode, payload: kvPayload })
+        }).catch(() => {});
+      }
     }
 
-    function loadProgramByCode() {
+    async function loadProgramByCode() {
       const input = document.getElementById("lookupCodeInput");
       const rawCode = input.value.trim().toUpperCase();
       if (!rawCode) {
@@ -1473,16 +1514,32 @@
         return;
       }
 
-      const formattedCode = rawCode.startsWith("PW-") ? rawCode : "PW-" + rawCode;
-      const stored = localStorage.getItem("PW_HEP_" + formattedCode);
+      const formattedCode = rawCode.startsWith("PW-") ? rawCode : "PW-" + rawCode.replace(/^PW/, "");
+      let data = null;
+      try {
+        const stored = localStorage.getItem("PW_HEP_" + formattedCode);
+        if (stored) data = JSON.parse(stored);
+      } catch (e) { /* private mode or invalid cache */ }
 
-      if (!stored) {
+      if (!data) {
+        try {
+          const res = await fetch("/api/hep/" + encodeURIComponent(formattedCode));
+          if (res.ok) {
+            const fetched = await res.json();
+            if (fetched && typeof fetched === "object") {
+              data = fetched;
+              try { localStorage.setItem("PW_HEP_" + formattedCode, JSON.stringify(data)); } catch (e) { /* private mode */ }
+            }
+          }
+        } catch (e) { /* offline fallback */ }
+      }
+
+      if (!data) {
         alert(`No program found stored under code: ${formattedCode}`);
         return;
       }
 
-      const data = JSON.parse(stored);
-      currentAccessCode = data.code;
+      currentAccessCode = data.code || formattedCode;
       document.getElementById("headerCodeBadge").textContent = currentAccessCode;
       document.getElementById("clinicSelect").value = data.clinic || "Silverdale";
       document.getElementById("patientLangSelect").value = PWI18N.normCode(data.lang || "en");

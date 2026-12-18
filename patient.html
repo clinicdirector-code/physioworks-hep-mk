@@ -704,13 +704,28 @@
       if (lastProgram) renderProgram(lastProgram, { keepChecks: true });
     }
 
-    function loadProgram(code) {
-      const raw = localStorage.getItem("PW_HEP_" + code);
-      if (!raw) {
-        alert(L.ui("notFound", { code }));
-        return;
-      }
-      renderProgram(JSON.parse(raw));
+    async function loadProgram(code) {
+      const clean = String(code || "").trim().toUpperCase();
+      const normalizedCode = clean.startsWith("PW-") ? clean : "PW-" + clean.replace(/^PW/, "");
+      try {
+        const raw = localStorage.getItem("PW_HEP_" + normalizedCode);
+        if (raw) {
+          renderProgram(JSON.parse(raw));
+          return;
+        }
+      } catch (e) { /* private mode or invalid cache */ }
+      try {
+        const res = await fetch("/api/hep/" + encodeURIComponent(normalizedCode));
+        if (res.ok) {
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            try { localStorage.setItem("PW_HEP_" + normalizedCode, JSON.stringify(data)); } catch (e) { /* private mode */ }
+            renderProgram(data);
+            return;
+          }
+        }
+      } catch (e) { /* offline fallback */ }
+      alert(L.ui("notFound", { code: normalizedCode }));
     }
 
     function renderClinicFooter(clinicKey) {
