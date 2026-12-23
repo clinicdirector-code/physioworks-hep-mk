@@ -1,0 +1,26 @@
+# PhysioWorks HEP Engine
+
+> Zero-PHI static Home Exercise Program (HEP) builder and mobile patient exercise viewer by PhysioWorks for physical therapy education, where licensed clinicians select and dose illustrated exercises for each patient.
+
+## Overview
+
+PhysioWorks HEP Engine is a static client-side web application hosted at `https://hep.physioworks.clinic/`. It pairs a clinician exercise program builder with a mobile-friendly patient viewer and printable handout workflow.
+
+- **Educational Scope:** All exercise descriptions, cues, and illustrations are strictly educational reference materials for physical therapy. A licensed clinician selects, reviews precautions for, and doses exercises for each patient.
+- **Zero-PHI Architecture:** Designed so no patient names, dates of birth, medical record numbers, or other patient-identifiable information are stored in share links, QR codes, or public repository assets. Daily completion checkboxes on the patient viewer remain in local browser storage on the user's device.
+- **Catalog & Localization:** Includes 289 illustrated exercises, structured safety/precaution checks (`hep-safety.js`), printable black-and-white handouts, and multi-language patient display support (English, Spanish, Russian, and Ukrainian).
+
+## Primary Pages
+
+- [Clinician HEP Builder](https://hep.physioworks.clinic/): Passcode-gated static builder for licensed clinicians to select and dose illustrated exercises, review precaution checks, print handouts, and generate zero-PHI share links and QR codes.
+- [Patient Home Exercise Viewer](https://hep.physioworks.clinic/patient.html): Mobile-friendly viewer for patients to open clinician-shared home exercise programs, review illustrated cues and dosing, switch display language, and track daily completion locally.
+
+## Public Clinic Contact
+
+- **PhysioWorks — Silverdale Clinic:** (360) 516-1210
+- **PhysioWorks — Kent Clinic:** (253) 850-9780
+
+## Optional Technical Resources
+
+- [Exercise Catalog JSON](https://hep.physioworks.clinic/exercises.json): Public zero-PHI educational exercise catalog with structured movement metadata and illustration paths.
+- [Source Repository](https://github.com/karllange/physioworks-hep): Public zero-PHI repository for the PhysioWorks HEP Engine.

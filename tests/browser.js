@@ -51,7 +51,8 @@ function watchConsole(page) {
   });
   page.on("response", res => {
     // The static test server has no favicon; GitHub Pages does not either.
-    if (res.status() >= 400 && !/favicon\.ico$/.test(res.url())) errors.push("HTTP " + res.status() + " " + res.url());
+    // /api/hep only exists on Cloudflare Pages (functions/api); a plain static test server returns 404.
+    if (res.status() >= 400 && !/favicon\.ico$/.test(res.url()) && !/\/api\/hep(\/|$)/.test(res.url())) errors.push("HTTP " + res.status() + " " + res.url());
   });
   return errors;
 }

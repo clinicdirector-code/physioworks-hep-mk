@@ -4,9 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PhysioWorks | Your Home Exercise Program</title>
+  <meta name="description" content="Zero-PHI Home Exercise Program patient viewer for physical therapy education. View clinician-selected exercises, illustrations, dosing instructions, and daily progress.">
+  <link rel="canonical" href="https://hep.physioworks.clinic/patient.html">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://hep.physioworks.clinic/#organization",
+        "name": "PhysioWorks",
+        "url": "https://hep.physioworks.clinic/",
+        "logo": "https://hep.physioworks.clinic/assets/brand/physioworks-logo.png",
+        "description": "Physical therapy practice providing zero-PHI educational Home Exercise Program tooling where licensed clinicians select and dose exercises for each patient."
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://hep.physioworks.clinic/patient.html#webapp",
+        "name": "PhysioWorks HEP Engine — Patient Exercise Viewer",
+        "url": "https://hep.physioworks.clinic/patient.html",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "inLanguage": ["en", "es", "ru", "uk"],
+        "description": "Zero-PHI Home Exercise Program patient exercise viewer for physical therapy education. Displays clinician-selected exercises, illustrations, dosing schedules, precautions, and local daily completion tracking without storing patient-identifiable data.",
+        "publisher": {
+          "@id": "https://hep.physioworks.clinic/#organization"
+        },
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Physical therapy patients following clinician-selected home exercise programs"
+        },
+        "featureList": [
+          "Zero-PHI exercise display loaded from clinician-shared link or local access code",
+          "Illustrated exercise instructions with clinician-dosed sets, reps, holds, and frequency",
+          "Local daily completion progress stored only on the user's device",
+          "Multi-language patient view supporting English, Spanish, Russian, and Ukrainian"
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="./styles/tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -755,8 +796,9 @@
       if (lastProgram) renderProgram(lastProgram, { keepChecks: true });
     }
 
-    // A code not on this phone yet is looked up online (scripts/cloud-sync.js).
-    // A code already on the phone opens right away, then quietly picks up a newer online copy.
+    // A code not on this phone yet is looked up online: first Supabase (scripts/cloud-sync.js),
+    // then the Cloudflare KV endpoint (/api/hep/<code>, functions/api). A code already on the
+    // phone opens right away, then quietly picks up a newer Supabase copy.
     async function programFromCloud(code, compact) {
       const program = await programFromPayload(payloadFromCompact(compact));
       program.code = program.code || code;
@@ -765,8 +807,22 @@
       return program;
     }
 
-    function loadProgram(code) {
-      const raw = localStorage.getItem("PW_HEP_" + code);
+    async function programFromKv(code) {
+      try {
+        const res = await fetch("/api/hep/" + encodeURIComponent(code));
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return null;
+        try { localStorage.setItem("PW_HEP_" + code, JSON.stringify(data)); } catch (e) { /* private mode */ }
+        return data;
+      } catch (e) { return null; }
+    }
+
+    async function loadProgram(rawCode) {
+      const clean = String(rawCode || "").trim().toUpperCase();
+      const code = clean.startsWith("PW-") ? clean : "PW-" + clean.replace(/^PW/, "");
+      let raw = null;
+      try { raw = localStorage.getItem("PW_HEP_" + code); } catch (e) { /* private mode */ }
       const cloud = window.PWCloud && PWCloud.enabled() && PWCloud.CODE_RE.test(code);
       if (raw) {
         const local = JSON.parse(raw);
@@ -774,23 +830,24 @@
         if (cloud) {
           PWCloud.load(code).then(async compact => {
             if (!compact || compact === local.compact) return;
-            const fresh = await programFromCloud(code, compact);
-            renderProgram(fresh);
+            renderProgram(await programFromCloud(code, compact));
           }).catch(() => { /* offline: keep the saved copy */ });
         }
         return;
       }
-      if (!cloud) { alert(L.ui("notFound", { code })); return; }
       const btn = document.getElementById("manualCodeBtn");
       if (btn) btn.disabled = true;
-      PWCloud.load(code).then(async compact => {
-        if (btn) btn.disabled = false;
-        if (!compact) { alert(L.ui("notFoundOnline", { code })); return; }
-        renderProgram(await programFromCloud(code, compact));
-      }).catch(() => {
-        if (btn) btn.disabled = false;
-        alert(L.ui("cloudOffline", { code }));
-      });
+      let offline = false;
+      if (cloud) {
+        try {
+          const compact = await PWCloud.load(code);
+          if (compact) { if (btn) btn.disabled = false; renderProgram(await programFromCloud(code, compact)); return; }
+        } catch (e) { offline = true; }
+      }
+      const kv = await programFromKv(code);
+      if (btn) btn.disabled = false;
+      if (kv) { renderProgram(kv); return; }
+      alert(L.ui(offline ? "cloudOffline" : (cloud ? "notFoundOnline" : "notFound"), { code }));
     }
 
     function renderClinicFooter(clinicKey) {

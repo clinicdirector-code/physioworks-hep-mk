@@ -1,6 +1,8 @@
-# Drawings Grok needs to make
+# Exercise drawings still needed
 
 Last updated 2026-12-23. **388 drawings**: 6 redraws of wrong pictures, then 382 new ones. Until a drawing exists, the site shows a labeled placeholder card, so nothing is broken in the meantime.
+
+Use an image tool the project allows. Per `AGENTS.md`, Grok and xAI tools are locked out of all PhysioWorks work, so do not use them for these drawings.
 
 The full prompt for every drawing is already written in `docs/asset_batches/` (batch 19, 20, 21, and 22). This page says what to draw first, how each file must look, and how to put finished drawings on the site. The table's last column says which batch file and number holds each prompt.
 
@@ -26,13 +28,13 @@ Name each file after the exercise ID in the table, all lowercase:
 - One image with both frames: `pull-ups.png`
 - Two images: `pull-ups-start.png` and `pull-ups-finish.png`
 
-## Putting drawings on the site (Grok Bot or whoever commits)
+## Putting drawings on the site (whoever commits)
 
-1. Put the PNG files in a folder named `raw_grok_outputs/` at the top of the repo (it is not committed).
+1. Put the PNG files in a folder named `raw_grok_outputs/` at the top of the repo. It is not committed; the folder name is historical and the script expects it.
 2. Run `python3 scripts/optimize_assets.py`. It turns each file into an 800 x 800 WebP in `assets/`, finds the exercise by its ID, and sets `photos`, `image_url`, and `image_status: "active"` in `exercises.json`.
 3. Run `python3 scripts/build_drawing_fit.py` so the pages crop each drawing correctly.
 4. Open the builder, search the exercise, and check the drawing matches the instructions. Tick it in the table below.
-5. Remove the finished IDs from `docs/asset_gaps.md` and `missing-illustrations-queue.json`, then open a `grok/*` pull request. Drawings and `exercises.json` changes can auto-merge under AGENTS.md once the review passes.
+5. Remove the finished IDs from `docs/asset_gaps.md` and `missing-illustrations-queue.json`, then open a pull request from an approved branch (`antigravity/*`, `feat/*`, `fix/*`, `docs/*`, `cursor/*`). Drawings and `exercises.json` changes can auto-merge under AGENTS.md once the review passes.
 
 Check every drawing against its instructions before committing. A wrong picture is worse than the placeholder: five of the redraws below were drawings of the wrong exercise.
 

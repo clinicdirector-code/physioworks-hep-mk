@@ -1,6 +1,6 @@
 # Batch 22: December 2026 clinical audit (new hand, OT, work rehab, and gap exercises)
 
-70 new exercises from the staff clinical audit (and one from the AI review) with no drawing yet. Save each as `raw_grok_outputs/<exercise id>.png`, then follow the steps in `docs/grok-drawing-brief.md`.
+70 new exercises from the staff clinical audit (and one from the AI review) with no drawing yet. Save each as `raw_grok_outputs/<exercise id>.png`, then follow the steps in `docs/drawing-brief.md`.
 
 ## 1. Fingertip Bend with Joint Blocked (FDP)
 

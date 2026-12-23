@@ -1,6 +1,6 @@
 # Exercises still missing a drawing
 
-**Start with `docs/grok-drawing-brief.md`**: it lists every drawing in priority order, the style rules, file names, and how to add finished drawings to the site.
+**Start with `docs/drawing-brief.md`**: it lists every drawing in priority order, the style rules, file names, and how to add finished drawings to the site.
 
 260 of 647 active exercises in `exercises.json` have drawings. 387 do not. Prompts are in `docs/asset_batches/` batch 19, 20, 21, and 22 (batch 22 holds the 70 exercises added in the December 2026 clinical audit). Retired duplicates are not listed. The app shows a labeled placeholder card until a drawing is added.
 

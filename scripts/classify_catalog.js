@@ -126,7 +126,8 @@ if (require.main === module) {
   const catalogText = JSON.stringify(out.catalog, null, 2) + "\n";
   const registryText = JSON.stringify(out.registry, null, 2) + "\n";
   if (process.argv.includes("--check")) {
-    const ok = catalogText === fs.readFileSync(CATALOG, "utf8") && registryText === fs.readFileSync(REGISTRY, "utf8");
+    const normalizeEol = text => text.replace(/\r\n/g, "\n");
+    const ok = catalogText === normalizeEol(fs.readFileSync(CATALOG, "utf8")) && registryText === normalizeEol(fs.readFileSync(REGISTRY, "utf8"));
     console.log(ok ? "catalog up to date" : "catalog out of date: run node scripts/classify_catalog.js");
     process.exit(ok ? 0 : 1);
   }
