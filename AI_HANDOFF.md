@@ -1,5 +1,5 @@
 # AI handoff clipboard — PhysioWorks HEP Engine
-- **Last Updated:** 2026-12-15 PST
+- **Last Updated:** 2026-12-23 PST
 - **Unified Path:** `/Users/karllange/Projects/physioworks-hep`
 - **Fork branch (2026-12-14):** `claude/wizardly-ptolemy-dyx4fx` on `clinicdirector-code/physioworks-hep-mk` (three clinical review rounds: 319 new exercises, Dr. Carson-based phases with ranges, tags, vestibular, progression box, editable instructions, builder layout changes). Not on `karllange/physioworks-hep`.
 - **Active Branch:** `grok/passcode-card` ([PR #10](https://github.com/karllange/physioworks-hep/pull/10), stacked on [PR #9](https://github.com/karllange/physioworks-hep/pull/9); passcode card padding, centered logo, and "Clinician Builder" title in `index.html`. Waits for Karl's 1-tap. Not pushed to `main`.)
@@ -17,6 +17,12 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 - **Feature Branch (`cursor/rcr-conflicts-and-catalog-review`):** Validated **289-exercise illustrated database** (`exercises.json`, **0 missing illustrations**, **0 blocked** protocol conflicts across 89 phases), clinical safety & contraindication engine (`hep-safety.js`, **14/14** tests passing in `tests/run.js`), cleaned `docs/asset_gaps.md` / `scripts/batch_asset_prompts.py` / `docs/asset_batches/`, and EMR-grade clinical UI polish in `index.html` and `patient.html`. Waits for Karl's 1-tap approval/merge to `main` (touches `scripts/`, `index.html`, `patient.html`).
 
 ## Completed Today
+
+### 2026-12-23 (pre-testing review, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
+
+- **Drawing brief.** New `docs/grok-drawing-brief.md`: 325 drawings (6 redraws, 319 new) in priority order (redraws, protocol or Starter 50 exercises, phases 1 to 3, phases 4 to 7) with style rules, file names, delivery steps, and which batch file holds each prompt.
+- **Drawing import fix (`scripts/optimize_assets.py`).** It matched new drawings to exercises only by exercise name, so 239 of the 324 missing drawings named by exercise id would never have reached the site, and it never set `image_status`. It now matches by id first (then by name as before) and sets `image_url` and `image_status: "active"`. Tested in a scratch copy with a single image and a start/finish pair; nothing else in the catalog changed.
+- **Review findings (not changed yet).** Protocol precautions go to the patient's "From your therapist" box as written (clinician terms such as DVT and scar tissue mobilization, plus "Dosing:" lines that can contradict the exercise cards). The builder on a phone is usable but cramped. The QR on the handout could not be checked here (the sandbox blocks the QR library).
 
 ### 2026-12-15 (eighth round, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
 

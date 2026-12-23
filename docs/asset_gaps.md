@@ -1,5 +1,7 @@
 # Exercises still missing a drawing
 
+**Start with `docs/grok-drawing-brief.md`**: it lists every drawing in priority order, the style rules, file names, and how to add finished drawings to the site.
+
 284 of 608 exercises in `exercises.json` have drawings. 324 do not: 38 are phase 7 exercises from the third December review (prompts in `docs/asset_batches/batch_21_dec_2026_phase7.md`), 213 are from the second December review (prompts in `docs/asset_batches/batch_20_dec_2026_review_2.md`), 5 drawings were removed because they showed the wrong movement, and 68 exercises are new in the December 2026 review.
 
 Prompts for all of them are in `docs/asset_batches/batch_19_dec_2026_review.md`. The app shows a labeled placeholder card until a drawing is added.
