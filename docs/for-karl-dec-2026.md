@@ -39,7 +39,7 @@ Tests cover all three. `node tests/run.js`: 39/39. `node scripts/check_protocol_
    - **What is stored is the compact share payload** (`{ "compact": "..." }`), the same scrubbed text the QR code carries, so a code opens exactly like the QR, COMEBACK goals card included. Codes your first version saved (a full program) still open.
    - **Edit token in `functions/api/hep.js`.** Without it, anyone could overwrite a patient's code with different exercises. The first save sends a random token, KV keeps a SHA-256 hash under `token:<code>` (same 180-day TTL), and a later save without the matching token gets 409, which the builder shows as "Code in use elsewhere". Token keys cannot be read through the GET endpoint (it only accepts `PW-` codes). This is your server code, so check it closely. `tests/run.js` runs both functions against an in-memory KV.
 3. **Review list and Monday email on Supabase:** unchanged.
-4. **Grok for illustrations:** not changed yet. `AGENTS.md` still has your full Grok/xAI lockout, and `docs/drawing-brief.md` says not to use Grok. Michael will confirm before the exception is written in.
+4. **Grok for illustrations:** done, as an exception at the top of `AGENTS.md` (Michael agreed): Grok may generate zero-PHI exercise drawings from the repo's prompts, with no repo access, code, branches, or PRs; a person or approved agent reviews and commits each drawing. The rest of your lockout is unchanged. `docs/drawing-brief.md` says the same.
 
 ## Other notes
 

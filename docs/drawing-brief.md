@@ -2,7 +2,7 @@
 
 Last updated 2026-12-23. **388 drawings**: 6 redraws of wrong pictures, then 382 new ones. Until a drawing exists, the site shows a labeled placeholder card, so nothing is broken in the meantime.
 
-Use an image tool the project allows. Per `AGENTS.md`, Grok and xAI tools are locked out of all PhysioWorks work, so do not use them for these drawings.
+Grok image generation is approved for these drawings (the illustration exception in `AGENTS.md`), as is any other image tool the project allows. Paste only the prompts from this repo: never patient details, patient photos, or a real person's likeness. Grok makes the image only; a person or an approved agent checks each drawing against the prompt and commits it.
 
 The full prompt for every drawing is already written in `docs/asset_batches/` (batch 19, 20, 21, and 22). This page says what to draw first, how each file must look, and how to put finished drawings on the site. The table's last column says which batch file and number holds each prompt.
 
