@@ -31,9 +31,16 @@ const evaluateText = (text, ex, side) => {
 };
 
 const results = [];
+const pending = [];
 function test(name, fn) {
-  try { fn(); results.push({ name, ok: true }); }
-  catch (err) { results.push({ name, ok: false, err }); }
+  try {
+    const out = fn();
+    if (out && typeof out.then === "function") {
+      pending.push(out.then(() => results.push({ name, ok: true }), err => results.push({ name, ok: false, err })));
+      return;
+    }
+    results.push({ name, ok: true });
+  } catch (err) { results.push({ name, ok: false, err }); }
 }
 
 // --- Audit regression cases -------------------------------------------------
@@ -403,12 +410,48 @@ test("Every exercise has one exercise type, and every strengthening exercise has
   });
 });
 
-test("Shared codes: only well-formed codes reach the online database", async () => {
+test("Access codes go to Cloudflare KV; only the review list uses Supabase", () => {
   const C = require("../scripts/cloud-sync.js");
+  assert.strictEqual(C.CONFIG.codesApi, "/api/hep");
   assert.ok(C.CODE_RE.test("PW-AB12") && C.CODE_RE.test("PW-AB12CD"));
-  assert.ok(!C.CODE_RE.test("PW-AB") && !C.CODE_RE.test("ab12cd") && !C.CODE_RE.test("PW-AB12CD34X"));
+  assert.ok(!C.CODE_RE.test("PW-AB") && !C.CODE_RE.test("ab12cd") && !C.CODE_RE.test("PW-AB12CDE"));
   assert.ok(/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(C.CONFIG.url));
   assert.ok(/^sb_publishable_/.test(C.CONFIG.key), "only the public key belongs in the repo");
+  const src = fs.readFileSync(path.join(ROOT, "scripts", "cloud-sync.js"), "utf8");
+  assert.ok(!/save_program|get_program/.test(src), "no Supabase calls for access codes");
+  ["index.html", "patient.html"].forEach(f => {
+    const html = fs.readFileSync(path.join(ROOT, f), "utf8");
+    assert.ok(!/fetch\("\/api\/hep/.test(html), f + " should reach /api/hep only through scripts/cloud-sync.js");
+  });
+});
+
+test("Cloudflare save: the first saver's edit token protects the code", async () => {
+  const vm = require("vm");
+  const load = file => {
+    const code = fs.readFileSync(path.join(ROOT, "functions", "api", file), "utf8").replace(/export async function/g, "async function");
+    const ctx = { Response, crypto: require("crypto").webcrypto, TextEncoder, JSON, String, Uint8Array };
+    vm.createContext(ctx);
+    vm.runInContext(code + "\nthis.__f = { onRequestPost: typeof onRequestPost === 'function' ? onRequestPost : null, onRequestGet: typeof onRequestGet === 'function' ? onRequestGet : null };", ctx);
+    return ctx.__f;
+  };
+  const post = load("hep.js").onRequestPost;
+  const get = load("hep/[code].js").onRequestGet;
+  const store = new Map();
+  const env = { HEP_KV: { get: async (k, type) => (store.has(k) ? (type === "json" ? JSON.parse(store.get(k)) : store.get(k)) : null), put: async (k, v) => { store.set(k, v); } } };
+  const save = (body) => post({ request: new Request("https://x/api/hep", { method: "POST", body: JSON.stringify(body) }), env }).then(r => r.status);
+  const A = "a".repeat(36), B = "b".repeat(36);
+  // A code saved by the older autosave (no token) is claimed by the first save that has one.
+  store.set("PW-ABC123", JSON.stringify({ exercises: [] }));
+  assert.strictEqual(await save({ code: "PW-ABC123", token: A, payload: { compact: "v1" } }), 200);
+  assert.strictEqual(await save({ code: "PW-ABC123", token: A, payload: { compact: "v2" } }), 200);
+  assert.strictEqual(await save({ code: "PW-ABC123", token: B, payload: { compact: "hijack" } }), 409);
+  assert.strictEqual(await save({ code: "PW-ABC123", payload: { compact: "no token" } }), 409);
+  assert.strictEqual(await save({ code: "PW-ABC123", token: "short", payload: {} }), 400);
+  const res = await get({ params: { code: "PW-ABC123" }, env });
+  assert.deepStrictEqual(await res.json(), { compact: "v2" });
+  assert.ok(!store.get("token:PW-ABC123").includes(A), "only the hash is stored");
+  const tokenRead = await get({ params: { code: "token:PW-ABC123" }, env });
+  assert.strictEqual(tokenRead.status, 400, "token keys cannot be read");
 });
 
 test("Abduction and adduction restrictions still cover horizontal abduction and adduction", () => {
@@ -493,6 +536,7 @@ test("Every catalog exercise name and cue has a Spanish, Russian, and Ukrainian 
   });
 });
 
+Promise.all(pending).then(() => {
 let failed = 0;
 results.forEach(r => {
   console.log((r.ok ? "PASS " : "FAIL ") + r.name);
@@ -506,3 +550,4 @@ if (process.argv.includes("--browser")) {
   catch (err) { failed++; }
 }
 process.exit(failed ? 1 : 0);
+});

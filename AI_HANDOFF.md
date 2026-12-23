@@ -19,6 +19,14 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Completed Today
 
+### 2026-12-23 (access codes on Cloudflare KV only, Karl's PR #13 checklist, [PR #13](https://github.com/karllange/physioworks-hep/pull/13))
+
+- **Access codes: Cloudflare KV only** (Karl's request, clinic director agreed). `scripts/cloud-sync.js` `save`/`load` call `/api/hep`; no Supabase `save_program`/`get_program` calls remain. Builder Open box and patient page: this browser, then KV. Codes save on print or Patient view after the safety check; Karl's autosave POST was removed. Stored value is `{ compact }` (the QR payload); older full-program values still open.
+- **Edit token in `functions/api/hep.js`** (Karl's server code, needs his review): SHA-256 of the first saver's token kept under `token:<code>`, 180-day TTL; mismatched or missing token on an owned code returns 409.
+- **Supabase** stays for `review_flags` and the Monday email only. `docs/supabase_setup.sql` marked retired; keep `get_program` for the UptimeRobot monitor.
+- **Docs:** `docs/database_plan.md` rewritten for Cloudflare Pages; `docs/for-karl-dec-2026.md` answers checklist items 1 to 3. Item 4 (Grok exception for illustrations) not applied; waiting for the clinic director.
+- **Tests:** `tests/run.js` now waits for async tests; new tests run both Cloudflare functions against an in-memory KV. 39/39; protocol conflicts 0 blocked, 50 caution; browser 12/13 (QR CDN blocked in sandbox). Builder and patient flows re-run against a stand-in `/api/hep`: save, stale status, lookup on a new phone, "Code in use elsewhere" on a second computer, no saves during autosave, older full-program code opens.
+
 ### 2026-12-23 (merged with Karl's main, ready for Karl, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
 
 - **Merged `karllange/physioworks-hep` `main` at `1a48902`** (Cloudflare KV codes, Antigravity workflow and Grok lockout, GEO metadata, CRLF-safe classify check) into this branch. Conflicts in `index.html`, `patient.html`, `AGENTS.md`, and `AI_HANDOFF.md` resolved keeping both sides: code lookup tries this browser, then Supabase, then `/api/hep`; autosave keeps Karl's scrubbed KV post plus the Supabase stale check.
@@ -257,7 +265,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Next Immediate Micro-Step
 
-- `[Mac/PC Deep Build]` Karl: review `docs/for-karl-dec-2026.md`, decide Supabase vs Cloudflare KV for codes, then 1-tap the PR from `clinicdirector-code:claude/wizardly-ptolemy-dyx4fx` into `main`.
+- `[Mac/PC Deep Build]` Karl: review the edit token in `functions/api/hep.js` and the checklist answers in `docs/for-karl-dec-2026.md`, then 1-tap PR #13.
 - `[Phone-Friendly]` Open the commit-pinned preview of `claude/wizardly-ptolemy-dyx4fx`, try the card detail view and instruction editing, and skim the phase 7 section of `docs/exercise_phases.md`.
 - `[Phone-Friendly]` Review [PR #10](https://github.com/karllange/physioworks-hep/pull/10) (`grok/passcode-card`) after [PR #9](https://github.com/karllange/physioworks-hep/pull/9). 1-tap required (`index.html`). Not pushed to `main`.
 - `[Phone-Friendly]` Review [PR #9](https://github.com/karllange/physioworks-hep/pull/9) (`grok/precautions-row`) after [PR #8](https://github.com/karllange/physioworks-hep/pull/8). 1-tap required (`index.html`).

@@ -1,6 +1,6 @@
 # For Karl: December 2026 clinical review branch
 
-From Michael (clinic director, PT). Branch `claude/wizardly-ptolemy-dyx4fx` on `clinicdirector-code/physioworks-hep-mk`, already merged with your `main` at `1a48902` (Cloudflare KV codes, Antigravity workflow, GEO metadata). Conflicts were resolved so both your work and this branch keep working.
+From Michael (clinic director, PT). Branch `claude/wizardly-ptolemy-dyx4fx` on `clinicdirector-code/physioworks-hep-mk` ([PR #13](https://github.com/karllange/physioworks-hep/pull/13)), merged with your `main` at `1a48902` (Cloudflare KV codes, Antigravity workflow, GEO metadata). Updated 2026-12-23 for your checklist: access codes now use Cloudflare KV only.
 
 This touches gated files (`index.html`, `patient.html`, `hep-safety.js`, `scripts/`, `tests/`), so it needs your 1-tap per AGENTS.md. The branch name predates the new `antigravity/*` and `feat/*` rule; rename it on your side if you want.
 
@@ -29,20 +29,29 @@ This touches gated files (`index.html`, `patient.html`, `hep-safety.js`, `script
 2. Under a non-weight-bearing order, a weight-bearing open-chain exercise (standing hip or hamstring work with the working leg free) gets a caution, "only if the patient stands on the other leg, with support", instead of a block. 13 exercises.
 3. A multi-direction isometric (doorway isometrics) gets a caution naming the direction to skip when a restriction names only some of its directions.
 
-Tests cover all three. `node tests/run.js`: 38/38. `node scripts/check_protocol_conflicts.js`: 0 blocked, 50 caution.
+Tests cover all three. `node tests/run.js`: 39/39. `node scripts/check_protocol_conflicts.js`: 0 blocked, 50 caution.
 
-## Decisions for you
+## Your PR #13 checklist
 
-1. **Shared access codes: Supabase or Cloudflare KV.** This branch saves programs to Supabase (`scripts/cloud-sync.js`, `docs/supabase_setup.sql`) when a program is printed or opened in Patient view, after the safety check, with a per-code edit token. Your `functions/api` saves to Cloudflare KV on every autosave. After the merge both run: the patient page and builder Open box try this browser, then Supabase, then `/api/hep`. Pick one and remove the other. The Review list and the weekly review email need Supabase either way.
-2. **Hosting.** `functions/api` only runs on Cloudflare Pages; `CNAME` still points GitHub Pages at hep.physioworks.clinic. On GitHub Pages, `/api/hep` returns 404 (harmless, caught).
-3. **Drawings.** 388 drawings are still needed (placeholders show until then). `docs/drawing-brief.md` lists them in priority order with prompts. Your Grok/xAI lockout applies, so they need another image tool.
-4. **Gemini review.** `/home/box/tools/gemini_review.py` was not available in the environment that built this branch, so that step did not run.
+1. **Hosting:** done. `docs/database_plan.md` and this file now describe Cloudflare Pages.
+2. **Access codes on Cloudflare KV only:** done. No Supabase save or lookup for codes is left; `scripts/cloud-sync.js` calls `/api/hep`, with this browser's copy first. Three changes to how codes are saved, please review:
+   - **Saved on print or Patient view, not on every autosave.** The patient never sees half-finished edits or an exercise the safety check has not cleared, and the free KV plan's daily write limit (about 1,000) is not used up by autosave. The autosave POST in `index.html` is removed.
+   - **What is stored is the compact share payload** (`{ "compact": "..." }`), the same scrubbed text the QR code carries, so a code opens exactly like the QR, COMEBACK goals card included. Codes your first version saved (a full program) still open.
+   - **Edit token in `functions/api/hep.js`.** Without it, anyone could overwrite a patient's code with different exercises. The first save sends a random token, KV keeps a SHA-256 hash under `token:<code>` (same 180-day TTL), and a later save without the matching token gets 409, which the builder shows as "Code in use elsewhere". Token keys cannot be read through the GET endpoint (it only accepts `PW-` codes). This is your server code, so check it closely. `tests/run.js` runs both functions against an in-memory KV.
+3. **Review list and Monday email on Supabase:** unchanged.
+4. **Grok for illustrations:** not changed yet. `AGENTS.md` still has your full Grok/xAI lockout, and `docs/drawing-brief.md` says not to use Grok. Michael will confirm before the exception is written in.
+
+## Other notes
+
+- **Gemini review.** `/home/box/tools/gemini_review.py` was not available in the environment that built this branch, so that step did not run.
+- **Supabase `programs` table.** Retired, only test rows. Leave the table and `get_program` in place: the UptimeRobot keep-awake monitor calls `get_program`.
 
 ## Test change
 
-`tests/browser.js` now ignores a 404 from `/api/hep` on a plain local server, since that endpoint only exists on Cloudflare Pages. Your `main` failed this test the same way (11/13). With the change the suite is 12/13; the remaining failure is the QR test, which cannot load its library in a sandbox without CDN access.
+`tests/browser.js` ignores a 404 from `/api/hep` on a plain local server, since that endpoint only exists on Cloudflare Pages. `tests/run.js` now waits for async tests (needed for the Cloudflare function tests). Your `main` failed this test the same way (11/13). With the change the suite is 12/13; the remaining failure is the QR test, which cannot load its library in a sandbox without CDN access.
 
 ## Outside the repo
 
-- Supabase project `tqxlzokoraybawwkstyy` (free plan): `programs` and `review_flags` tables are live. The publishable key in `scripts/cloud-sync.js` is public by design; the tables have row level security with no policies and are reached only through functions.
+- Cloudflare Pages with a KV namespace bound as `HEP_KV` (yours).
+- Supabase project `tqxlzokoraybawwkstyy` (free plan): `review_flags` is live. The publishable key in `scripts/cloud-sync.js` is public by design; the table has row level security with no policies and is reached only through functions. An UptimeRobot monitor keeps it awake.
 - `docs/weekly-review-email.gs`: a Google Apps Script Michael runs in the clinic Google account to email himself the open review flags every Monday.

@@ -1,4 +1,5 @@
--- PhysioWorks HEP: shared access codes.
+-- PhysioWorks HEP: shared access codes. RETIRED 2026-12-23: codes now live in Cloudflare KV (/api/hep).
+-- Kept for the record and because the keep-awake monitor calls get_program. Do not run it on a new project.
 -- Paste all of this into Supabase > SQL Editor > New query, then click Run. Safe to run again.
 --
 -- Stores only the scrubbed share payload (the same text the QR code and share link carry).

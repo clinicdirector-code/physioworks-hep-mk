@@ -796,9 +796,8 @@
       if (lastProgram) renderProgram(lastProgram, { keepChecks: true });
     }
 
-    // A code not on this phone yet is looked up online: first Supabase (scripts/cloud-sync.js),
-    // then the Cloudflare KV endpoint (/api/hep/<code>, functions/api). A code already on the
-    // phone opens right away, then quietly picks up a newer Supabase copy.
+    // A code not on this phone yet is looked up online in Cloudflare KV (/api/hep, scripts/cloud-sync.js).
+    // A code already on the phone opens right away, then quietly picks up a newer online copy.
     async function programFromCloud(code, compact) {
       const program = await programFromPayload(payloadFromCompact(compact));
       program.code = program.code || code;
@@ -807,15 +806,13 @@
       return program;
     }
 
-    async function programFromKv(code) {
-      try {
-        const res = await fetch("/api/hep/" + encodeURIComponent(code));
-        if (!res.ok) return null;
-        const data = await res.json();
-        if (!data || typeof data !== "object") return null;
-        try { localStorage.setItem("PW_HEP_" + code, JSON.stringify(data)); } catch (e) { /* private mode */ }
-        return data;
-      } catch (e) { return null; }
+    // found: { compact } from this version, or { program } saved by the earlier autosave.
+    async function programFromFound(code, found) {
+      if (found.compact) return programFromCloud(code, found.compact);
+      const program = found.program;
+      program.code = program.code || code;
+      try { localStorage.setItem("PW_HEP_" + code, JSON.stringify(program)); } catch (e) { /* private mode */ }
+      return program;
     }
 
     async function loadProgram(rawCode) {
@@ -823,31 +820,30 @@
       const code = clean.startsWith("PW-") ? clean : "PW-" + clean.replace(/^PW/, "");
       let raw = null;
       try { raw = localStorage.getItem("PW_HEP_" + code); } catch (e) { /* private mode */ }
-      const cloud = window.PWCloud && PWCloud.enabled() && PWCloud.CODE_RE.test(code);
+      const cloud = window.PWCloud && PWCloud.codesEnabled() && PWCloud.CODE_RE.test(code);
       if (raw) {
         const local = JSON.parse(raw);
         renderProgram(local);
         if (cloud) {
-          PWCloud.load(code).then(async compact => {
-            if (!compact || compact === local.compact) return;
-            renderProgram(await programFromCloud(code, compact));
+          PWCloud.load(code).then(async found => {
+            if (!found || !found.compact || found.compact === local.compact) return;
+            renderProgram(await programFromCloud(code, found.compact));
           }).catch(() => { /* offline: keep the saved copy */ });
         }
         return;
       }
+      if (!cloud) { alert(L.ui("notFound", { code })); return; }
       const btn = document.getElementById("manualCodeBtn");
       if (btn) btn.disabled = true;
-      let offline = false;
-      if (cloud) {
-        try {
-          const compact = await PWCloud.load(code);
-          if (compact) { if (btn) btn.disabled = false; renderProgram(await programFromCloud(code, compact)); return; }
-        } catch (e) { offline = true; }
+      try {
+        const found = await PWCloud.load(code);
+        if (btn) btn.disabled = false;
+        if (!found) { alert(L.ui("notFoundOnline", { code })); return; }
+        renderProgram(await programFromFound(code, found));
+      } catch (e) {
+        if (btn) btn.disabled = false;
+        alert(L.ui("cloudOffline", { code }));
       }
-      const kv = await programFromKv(code);
-      if (btn) btn.disabled = false;
-      if (kv) { renderProgram(kv); return; }
-      alert(L.ui(offline ? "cloudOffline" : (cloud ? "notFoundOnline" : "notFound"), { code }));
     }
 
     function renderClinicFooter(clinicKey) {
