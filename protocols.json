@@ -528,7 +528,7 @@
     "region": "Foot/Ankle",
     "exercise_ids": [
       "ankle-pumps",
-      "exaggerated-ankle-circles",
+      "gentle-ankle-circles",
       "knee-105",
       "great-toe-rom",
       "seated-baps-board",
@@ -547,7 +547,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "exaggerated-ankle-circles": {
+      "gentle-ankle-circles": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -626,7 +626,7 @@
     "phase": "6-14 Weeks",
     "region": "Foot/Ankle",
     "exercise_ids": [
-      "ankle-circles",
+      "gentle-ankle-circles",
       "ankle-pumps",
       "balance-102",
       "knee-105",
@@ -647,7 +647,7 @@
       "retro-walking"
     ],
     "exercise_doses": {
-      "ankle-circles": {
+      "gentle-ankle-circles": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -788,7 +788,7 @@
       "star-drill-on-unstable-surface",
       "hamstring-ball-curls",
       "sl-romanian-deadlift-reaches",
-      "prone-hamstring-curls",
+      "hamstring-curls",
       "tandem-walking",
       "db-rdls",
       "hip-102"
@@ -866,7 +866,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "prone-hamstring-curls": {
+      "hamstring-curls": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -1221,7 +1221,7 @@
       "nu-step-and-bike",
       "knee-102",
       "gait-training-with-crutches",
-      "low-hurdle-gait-training",
+      "low-hurdle",
       "ankle-104"
     ],
     "exercise_doses": {
@@ -1279,7 +1279,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "low-hurdle-gait-training": {
+      "low-hurdle": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -1310,9 +1310,9 @@
       "leg-press-into-physioball",
       "knee-106",
       "balance-101",
-      "sl-balance-reaches",
+      "3-way-balance-reaches",
       "gait-training-with-crutches",
-      "progress-to-sled",
+      "sled-pulls-sled-pushes",
       "low-hurdle",
       "high-hurdle",
       "ankle-104"
@@ -1354,7 +1354,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -1366,7 +1366,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "progress-to-sled": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -1409,7 +1409,7 @@
       "prone-quad-stretch",
       "hip-104",
       "quadruped-hip-extension-over-bench-holds",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "sl-romanian-deadlift-reaches",
       "ankle-104",
       "hip-101",
@@ -1446,7 +1446,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -1883,10 +1883,10 @@
     "phase": "Return to Sport",
     "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -1954,9 +1954,9 @@
       "leg-press-into-physioball",
       "knee-106",
       "balance-101",
-      "sl-balance-reaches",
+      "3-way-balance-reaches",
       "gait-training-with-crutches",
-      "progress-to-sled",
+      "sled-pulls-sled-pushes",
       "low-hurdle",
       "high-hurdle",
       "ankle-104"
@@ -1998,7 +1998,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -2010,7 +2010,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "progress-to-sled": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -2050,9 +2050,9 @@
       "knee-squat-01",
       "knee-forward-step-up-01",
       "prone-quad-stretch",
-      "knee-circles",
+      "tibial-rotation",
       "hip-102",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "quadruped-hip-extension-over-bench-holds",
       "sl-romanian-deadlift-reaches",
       "ankle-104",
@@ -2078,7 +2078,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -2090,7 +2090,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -2534,10 +2534,10 @@
     "phase": "Return to Sport",
     "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -2678,10 +2678,10 @@
       "quadruped-rock-backs",
       "standing-hip-rotations-on-stool",
       "pallof-press",
-      "standing-knee-flexion",
+      "standing-hamstring-curl",
       "cable-column-rotation",
       "gentle-hip-circles",
-      "aarom-with-physioball",
+      "physioball-knee-flexion",
       "standing-hip-extension",
       "hip-101",
       "prone-resisted-internal-rotation-external-rotation",
@@ -2730,7 +2730,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "standing-knee-flexion": {
+      "standing-hamstring-curl": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -2748,7 +2748,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "aarom-with-physioball": {
+      "physioball-knee-flexion": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -2996,7 +2996,7 @@
       "knee-squat-01",
       "knee-forward-step-up-01",
       "sl-romanian-deadlift-reaches",
-      "4-corner-balance-reach",
+      "star-drill",
       "kb-pass-through",
       "knee-106",
       "1-2-kneeling-halos",
@@ -3031,7 +3031,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "4-corner-balance-reach": {
+      "star-drill": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -3178,7 +3178,7 @@
     "exercise_ids": [
       "knee-106",
       "leg-press-machine",
-      "mini-jumps",
+      "mini-hops",
       "knee-lunge-matrix-01",
       "knee-forward-step-up-01",
       "knee-squat-01",
@@ -3196,7 +3196,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "mini-jumps": {
+      "mini-hops": {
         "sets": 2,
         "reps": 3,
         "hold_sec": 2,
@@ -3423,10 +3423,10 @@
     "phase": "6-8 Months",
     "region": "Hip",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -3451,9 +3451,9 @@
       "knee-prone-knee-extension-hang-01",
       "sl-shuttle-press",
       "seated-knee-bend-off-table",
-      "knee-circles",
+      "tibial-rotation",
       "balance-101",
-      "sl-balance-reaches"
+      "3-way-balance-reaches"
     ],
     "exercise_doses": {
       "knee-101": {
@@ -3480,7 +3480,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -3492,7 +3492,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -3862,10 +3862,10 @@
     "phase": "8-16 Weeks",
     "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -3975,9 +3975,9 @@
       "leg-press-into-physioball",
       "knee-106",
       "balance-101",
-      "sl-balance-reaches",
+      "3-way-balance-reaches",
       "gait-training-with-crutches",
-      "progress-to-sled",
+      "sled-pulls-sled-pushes",
       "low-hurdle",
       "high-hurdle",
       "ankle-104"
@@ -4019,7 +4019,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4031,7 +4031,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "progress-to-sled": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4071,9 +4071,9 @@
       "knee-squat-01",
       "knee-forward-step-up-01",
       "prone-quad-stretch",
-      "knee-circles",
+      "tibial-rotation",
       "hip-102",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "quadruped-hip-extension-over-bench-holds",
       "sl-romanian-deadlift-reaches",
       "ankle-104",
@@ -4099,7 +4099,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4111,7 +4111,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4555,10 +4555,10 @@
     "phase": "Return to Sport",
     "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -4670,9 +4670,9 @@
       "kicking-into-physio-ball-isometric-holds",
       "knee-106",
       "balance-101",
-      "sl-balance-reaches",
+      "3-way-balance-reaches",
       "gait-training-with-crutches",
-      "progress-to-sled",
+      "sled-pulls-sled-pushes",
       "low-hurdle",
       "high-hurdle",
       "ankle-104"
@@ -4726,7 +4726,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4738,7 +4738,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "progress-to-sled": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4778,9 +4778,9 @@
       "knee-squat-01",
       "knee-forward-step-up-01",
       "prone-quad-stretch",
-      "knee-circles",
+      "tibial-rotation",
       "hip-102",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "quadruped-hip-extension-over-bench-holds",
       "sl-romanian-deadlift-reaches",
       "knee-106",
@@ -4807,7 +4807,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4819,7 +4819,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -4916,7 +4916,7 @@
     "phase": "12-20 Weeks",
     "region": "Knee",
     "exercise_ids": [
-      "tibial-rotations-w-slider",
+      "tibial-rotation",
       "hip-102",
       "hip-104",
       "ankle-104",
@@ -4929,7 +4929,7 @@
       "core-102"
     ],
     "exercise_doses": {
-      "tibial-rotations-w-slider": {
+      "tibial-rotation": {
         "sets": 3,
         "reps": 6,
         "hold_sec": 2,
@@ -5276,10 +5276,10 @@
     "phase": "Return to Sport",
     "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -5458,7 +5458,7 @@
     "region": "Shoulder",
     "exercise_ids": [
       "shld-405",
-      "rotator-cuff-series",
+      "shld-402",
       "supine-passive-external-rotation",
       "trx-rows",
       "behind-the-back-stretch-rope",
@@ -5471,7 +5471,7 @@
       "farmer-walks"
     ],
     "exercise_doses": {
-      "rotator-cuff-series": {
+      "shld-402": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -5829,7 +5829,6 @@
     "region": "Shoulder",
     "exercise_ids": [
       "shld-402",
-      "rotator-cuff-series",
       "i-y-ts-w-slider-on-the-wall",
       "ube-light-resistance-with-b-ue",
       "band-resisted-ext",
@@ -5837,7 +5836,7 @@
       "prone-row"
     ],
     "exercise_doses": {
-      "rotator-cuff-series": {
+      "shld-402": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -5872,13 +5871,6 @@
         "reps": 10,
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
-      },
-      "shld-402": {
-        "sets": 2,
-        "reps": 10,
-        "hold_sec": 2,
-        "frequency": "Daily (7x/wk)",
-        "instruction": "< 20"
       }
     },
     "criteria": "AROM = PROM (for all movements). Able to perform ADLs w/o pain or compensation. Functional ER to C-T junction w/o compensation. Symmetrical tall plank hold on 18\" bench x10sec. 15 repetitions of flexion and scaption above shoulder height against gravity at wall. 15 repetitions of sidelying ER to 30 degrees against gravity",
@@ -5894,7 +5886,7 @@
     "region": "Shoulder",
     "exercise_ids": [
       "shld-405",
-      "rotator-cuff-series",
+      "shld-402",
       "supine-passive-external-rotation",
       "trx-rows",
       "behind-the-back-stretch-rope",
@@ -5908,7 +5900,7 @@
       "farmer-walks"
     ],
     "exercise_doses": {
-      "rotator-cuff-series": {
+      "shld-402": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -6177,9 +6169,9 @@
       "knee-106",
       "double-leg-shuttle-press",
       "balance-101",
-      "sl-balance-reaches",
+      "3-way-balance-reaches",
       "gait-training-with-crutches",
-      "progress-to-sled",
+      "sled-pulls-sled-pushes",
       "low-hurdle",
       "high-hurdle",
       "ankle-104"
@@ -6227,7 +6219,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6239,7 +6231,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "progress-to-sled": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6279,9 +6271,9 @@
       "knee-squat-01",
       "knee-forward-step-up-01",
       "prone-quad-stretch",
-      "knee-circles",
+      "tibial-rotation",
       "hip-102",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "quadruped-hip-extension-over-bench-holds",
       "sl-romanian-deadlift-reaches",
       "ankle-104",
@@ -6307,7 +6299,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6319,7 +6311,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6763,10 +6755,10 @@
     "phase": "Return to Sport",
     "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -6876,9 +6868,9 @@
       "leg-press-into-physioball",
       "knee-106",
       "balance-101",
-      "sl-balance-reaches",
+      "3-way-balance-reaches",
       "gait-training-with-crutches",
-      "progress-to-sled",
+      "sled-pulls-sled-pushes",
       "low-hurdle",
       "high-hurdle",
       "ankle-104"
@@ -6920,7 +6912,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sl-balance-reaches": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6932,7 +6924,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "progress-to-sled": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -6972,9 +6964,9 @@
       "knee-squat-01",
       "knee-forward-step-up-01",
       "prone-quad-stretch",
-      "knee-circles",
+      "tibial-rotation",
       "hip-102",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "quadruped-hip-extension-over-bench-holds",
       "sl-romanian-deadlift-reaches",
       "ankle-104",
@@ -7000,7 +6992,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -7012,7 +7004,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 12,
         "hold_sec": 2,
@@ -7463,10 +7455,10 @@
     "phase": "Return to Sport",
     "region": "Knee",
     "exercise_ids": [
-      "accelerated-jump-2-3"
+      "countermovement-jump"
     ],
     "exercise_doses": {
-      "accelerated-jump-2-3": {
+      "countermovement-jump": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7576,12 +7568,11 @@
       "knee-forward-step-up-01",
       "feet-together-on-foam",
       "nu-step",
-      "shuttle-press",
+      "double-leg-shuttle-press",
       "marching-on-foam",
       "knee-101",
       "knee-104",
       "knee-106",
-      "double-leg-shuttle-press",
       "gait-training-w-ad",
       "sled-pushes",
       "retro-walking",
@@ -7624,7 +7615,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7649,12 +7640,6 @@
         "frequency": "Daily (7x/wk)"
       },
       "knee-106": {
-        "sets": 2,
-        "reps": 10,
-        "hold_sec": 2,
-        "frequency": "Daily (7x/wk)"
-      },
-      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7700,22 +7685,22 @@
       "hamstring-curls",
       "hip-102",
       "prone-quad-stretch",
-      "farmer-carries",
+      "farmer-walks",
       "knee-lateral-lunge-with-slider-01",
-      "knee-circles",
-      "shuttle-press",
+      "tibial-rotation",
+      "double-leg-shuttle-press",
       "knee-squat-01",
       "balance-102",
       "balance-101",
       "standing-hamstring-activation",
       "high-hurdle",
-      "3-way-balance-reach",
+      "3-way-balance-reaches",
       "star-drill",
       "hip-side-stepping-with-resistance-at-ankles-01",
       "knee-106",
-      "toe-heel-walking",
+      "heel-walks-toe-walks",
       "knee-104",
-      "sled-push-pull",
+      "sled-pulls-sled-pushes",
       "sl-shuttle-press",
       "incline-treadmill-walking",
       "knee-forward-step-up-01"
@@ -7739,19 +7724,19 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "farmer-carries": {
+      "farmer-walks": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "knee-circles": {
+      "tibial-rotation": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "shuttle-press": {
+      "double-leg-shuttle-press": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7775,7 +7760,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "3-way-balance-reach": {
+      "3-way-balance-reaches": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7787,7 +7772,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "toe-heel-walking": {
+      "heel-walks-toe-walks": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7799,7 +7784,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "sled-push-pull": {
+      "sled-pulls-sled-pushes": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,
@@ -7875,7 +7860,7 @@
       "sl-shuttle-press",
       "eccentric-shuttle-press",
       "sidelying-shuttle-press",
-      "hip-hikes",
+      "hip-hike-reps",
       "knee-squat-01",
       "hip-side-stepping-with-resistance-at-ankles-01",
       "lateral-step-downs",
@@ -7921,7 +7906,7 @@
         "hold_sec": 2,
         "frequency": "Daily (7x/wk)"
       },
-      "hip-hikes": {
+      "hip-hike-reps": {
         "sets": 2,
         "reps": 10,
         "hold_sec": 2,

@@ -2,9 +2,7 @@
 
 **Start with `docs/grok-drawing-brief.md`**: it lists every drawing in priority order, the style rules, file names, and how to add finished drawings to the site.
 
-284 of 608 exercises in `exercises.json` have drawings. 324 do not: 38 are phase 7 exercises from the third December review (prompts in `docs/asset_batches/batch_21_dec_2026_phase7.md`), 213 are from the second December review (prompts in `docs/asset_batches/batch_20_dec_2026_review_2.md`), 5 drawings were removed because they showed the wrong movement, and 68 exercises are new in the December 2026 review.
-
-Prompts for all of them are in `docs/asset_batches/batch_19_dec_2026_review.md`. The app shows a labeled placeholder card until a drawing is added.
+260 of 647 active exercises in `exercises.json` have drawings. 387 do not. Prompts are in `docs/asset_batches/` batch 19, 20, 21, and 22 (batch 22 holds the 70 exercises added in the December 2026 clinical audit). Retired duplicates are not listed. The app shows a labeled placeholder card until a drawing is added.
 
 - `shld-403` Sleeper Stretch (redraw)
 - `hand-101` Tendon Glides (redraw)
@@ -40,7 +38,7 @@ Prompts for all of them are in `docs/asset_batches/batch_19_dec_2026_review.md`.
 - `wrist-deviation-hammer` Radial and Ulnar Deviation with Hammer
 - `hand-finger-extension-band` Finger Extension with Rubber Band
 - `hand-thumb-opposition-arom` Thumb Opposition AROM
-- `hand-putty-pinch` Putty Pinch
+- `hand-putty-pinch` Putty Pinch (Pad to Pad)
 - `hand-fist-arom` Make a Fist and Open (Finger AROM)
 - `hip-flexion-band-standing` Standing Hip Flexion with Band
 - `hip-abduction-standing-arom` Standing Hip Abduction
@@ -76,16 +74,9 @@ Prompts for all of them are in `docs/asset_batches/batch_19_dec_2026_review.md`.
 - `single-leg-hops-in-place` Single-Leg Hops in Place
 - `deceleration-snap-downs` Deceleration Snap-Downs
 - `jog-walk-progression` Jog-Walk Progression
-- `countermovement-jump` Countermovement Jump
+- `countermovement-jump` Squat Jump (Countermovement Jump)
 - `single-leg-hop-for-distance` Single-Leg Hop for Distance
 - `triple-hop-for-distance` Triple Hop for Distance
-
-Drawing kept for now but should be redone:
-
-- `hand-102` Finger Spread (second frame shows the old thumb web space stretch)
-
-Second December review (no drawing yet):
-
 - `supine-hamstring-stretch-strap` Supine Hamstring Stretch with Strap
 - `supine-hamstring-stretch` Supine Hamstring Stretch
 - `standing-hamstring-stretch-step` Standing Hamstring Stretch on Step
@@ -110,7 +101,6 @@ Second December review (no drawing yet):
 - `supine-piriformis-stretch-heel-to-hip` Supine Piriformis Stretch, Knee to Opposite Shoulder
 - `supine-piriformis-stretch-leg-straight` Supine Piriformis Stretch with Leg Straight
 - `standing-hip-flexor-stretch` Standing Hip Flexor Stretch
-- `half-kneeling-hip-flexor-stretch-chair` Half-Kneeling Hip Flexor Stretch with Chair
 - `half-kneeling-hip-flexor-stretch-sidebend` Half-Kneeling Hip Flexor Stretch with Side Bend
 - `supine-butterfly-stretch` Supine Butterfly Groin Stretch
 - `side-lunge-adductor-stretch` Side Lunge Adductor Stretch
@@ -137,7 +127,6 @@ Second December review (no drawing yet):
 - `standing-median-nerve-glide` Standing Median Nerve Glide
 - `table-lean-shoulder-flexion` Standing Shoulder and Trunk Flexion at Table
 - `standing-shoulder-er-dowel` Standing Shoulder External Rotation with Dowel
-- `supine-shoulder-er-dowel` Supine Shoulder External Rotation with Dowel
 - `wall-slide-shoulder-flexion-towel` Shoulder Flexion Wall Slide with Towel
 - `wall-walk-shoulder-flexion` Standing Shoulder Flexion Wall Walk
 - `seated-shoulder-abduction-towel-slide` Seated Shoulder Abduction Towel Slide
@@ -201,7 +190,6 @@ Second December review (no drawing yet):
 - `smooth-pursuit-horizontal` Smooth Pursuit, Horizontal
 - `smooth-pursuit-vertical` Smooth Pursuit, Vertical
 - `smooth-pursuit-diagonal` Smooth Pursuit, Diagonal
-- `smooth-pursuit-near-far` Smooth Pursuit, Near to Far
 - `saccades-horizontal` Saccades, Horizontal
 - `saccades-vertical` Saccades, Vertical
 - `saccades-diagonal` Saccades, Diagonal
@@ -224,8 +212,6 @@ Second December review (no drawing yet):
 - `standing-head-nods` Standing Balance with Head Nods
 - `narrow-stance-eyes-closed-head-nods` Narrow Stance, Eyes Closed, with Head Nods
 - `tandem-stance-head-nods` Tandem Stance with Head Nods
-- `half-tandem-head-nods` Half-Tandem Stance with Head Nods
-- `half-tandem-eyes-closed` Half-Tandem Stance, Eyes Closed
 - `romberg-to-tandem` Romberg to Tandem Stance Progression
 - `corner-balance-feet-together-eo` Corner Balance, Feet Together, Eyes Open
 - `corner-balance-feet-together-ec` Corner Balance, Feet Together, Eyes Closed
@@ -319,7 +305,6 @@ Second December review (no drawing yet):
 - `hanging-knee-raise` Hanging Knee Raise
 - `single-leg-box-jump` Single-Leg Box Jump
 - `lateral-bound-to-sprint` Lateral Bound to Sprint
-- `single-leg-broad-jump` Single-Leg Broad Jump
 - `heavy-hip-thrust` Barbell Hip Thrust
 - `depth-jump-vertical` Depth Jump to Vertical Jump
 - `sl-multidirectional-hops` Single-Leg Multidirectional Hop Circuit
@@ -329,7 +314,6 @@ Second December review (no drawing yet):
 - `sl-landing-perturbation` Single-Leg Landing with Partner Push
 - `catch-while-turning` Turn and Catch
 - `head-turns-running` Head Turns While Jogging
-- `cutting-visual-targets` Cutting to Visual Targets
 - `swing-implement-progression` Swing Progression with Bat, Racket, or Club
 - `forearm-snap-passes` Medicine Ball Forearm Snap Passes
 - `finger-band-snaps` Rubber Band Finger Snaps for Speed
@@ -337,3 +321,73 @@ Second December review (no drawing yet):
 - `quadruped-neck-reach` Four-Point Neck Stability with Arm Reach
 - `backpedal-head-turns` Backpedal with Head Turns
 - `dribble-and-scan` Scanning While Dribbling or Carrying a Ball
+- `hand-dip-blocking` Fingertip Bend with Joint Blocked (FDP)
+- `hand-pip-blocking` Middle Joint Bend with Knuckle Blocked
+- `hand-fds-isolation` Single Finger Bend, Other Fingers Held Straight (FDS)
+- `hand-thumb-ip-blocking` Thumb Tip Bend with Joint Blocked
+- `hand-thumb-abduction-arom` Thumb Out and Up (Abduction AROM)
+- `hand-tabletop-lumbrical` Tabletop Hand (Bend Big Knuckles, Fingers Straight)
+- `hand-finger-lifts-table` Finger Lifts off Table
+- `hand-passive-composite-flexion` Assisted Full Fist Stretch
+- `hand-passive-pip-extension` Assisted Finger Straightening Stretch
+- `hand-web-space-stretch` Thumb Web Space Stretch
+- `hand-place-and-hold-fist` Place and Hold Fist
+- `hand-key-pinch-putty` Putty Key Pinch
+- `hand-tripod-pinch-putty` Putty Three-Finger Pinch
+- `hand-finger-adduction-putty` Putty Finger Squeeze (Side to Side)
+- `hand-thumb-c-stability` Thumb "C" Hold with Index Push
+- `hand-clothespin-pinch` Clothespin Pinch and Place
+- `hand-pick-up-small-objects` Pick Up Small Objects
+- `hand-coin-translation` Coin Palm to Fingertip
+- `hand-card-turning` Card Turning
+- `hand-fasteners-practice` Buttons, Zippers and Ties Practice
+- `hand-nuts-bolts` Nuts and Bolts Assembly
+- `hand-texture-desensitization` Texture Rub for Sensitive Skin
+- `hand-sensory-reeducation` Name the Object with Eyes Closed
+- `hand-overhead-fist-pump` Overhead Fist Pumps
+- `hand-scar-massage` Scar Massage
+- `hand-mirror-therapy` Mirror Hand Movements
+- `wrist-flexion-extension-arom` Wrist Bends Up and Down
+- `wrist-dart-throwers-motion` Dart Thrower's Wrist Motion
+- `wrist-isometric-extension` Wrist Extension Hold
+- `wrist-isometric-flexion` Wrist Flexion Hold
+- `forearm-assisted-rotation-hammer` Assisted Forearm Rotation Stretch with Hammer
+- `wrist-weight-shift-table` Hand Weight Shifts on Table
+- `elbow-extension-stretch-towel` Elbow Straightening Stretch on Towel
+- `elbow-flexion-stretch-assisted` Assisted Elbow Bend Stretch
+- `median-nerve-glide-hand` Median Nerve Glide at the Wrist
+- `radial-nerve-glide` Radial Nerve Glide
+- `shoulder-supine-flexion-arom` Supine Arm Raise (Active)
+- `wall-push-up` Wall Push-Up
+- `counter-push-up` Counter Push-Up
+- `quadruped-serratus-push` Hands and Knees Shoulder Blade Push
+- `chair-press-up` Seated Chair Press-Up
+- `ue-line-touches` Plank Line Touches for Time
+- `diaphragmatic-breathing` Belly Breathing
+- `lumbar-standing-side-glide` Standing Side Glide at Wall
+- `prone-femoral-nerve-glide` Prone Femoral Nerve Glide
+- `thor-prone-extension-lift` Prone Upper Back Lift
+- `log-roll-bed-mobility` Log Roll to Sit
+- `couch-stretch` Couch Stretch
+- `spanish-squat-hold` Spanish Squat Hold
+- `knee-to-wall-ankle-mobility` Knee to Wall Ankle Stretch
+- `bent-knee-calf-raise` Bent-Knee Calf Raise
+- `plantar-fascia-heel-raise` Heel Raise with Toes on Towel
+- `shuttle-double-leg-jump` Shuttle Double-Leg Jump
+- `staggered-stance-weight-shift` Staggered Stance Weight Shift
+- `four-square-stepping` Four-Square Stepping
+- `stair-training` Stair Climbing Practice
+- `floor-to-stand-transfer` Getting Up from the Floor
+- `walking-program` Walking Program
+- `walking-dual-task` Walking While Counting
+- `work-floor-to-waist-lift` Floor to Waist Box Lift
+- `work-waist-to-shoulder-lift` Waist to Shoulder Shelf Lift
+- `work-pivot-lift` Lift and Turn with Feet
+- `work-box-carry` Front Box Carry
+- `work-overhead-tolerance` Overhead Reach Tolerance
+- `work-low-level-tolerance` Kneeling and Crouching Tolerance
+- `work-ladder-climb` Step Ladder Climbing
+- `work-tool-simulation` Tool Turning Practice
+- `carioca` Carioca (Grapevine)
+- `running-build-ups` Running Build-Ups (Strides)
+- `reactive-multidirectional-step` Reactive Multidirectional Step

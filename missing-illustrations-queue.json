@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-15",
-  "total_exercises": 608,
-  "missing_count": 324,
-  "illustrated_count": 284,
+  "generated_at": "2026-12-23",
+  "total_exercises": 647,
+  "missing_count": 387,
+  "illustrated_count": 260,
   "by_region": {
-    "shoulder": 70,
-    "hand": 12,
+    "shoulder": 77,
+    "hand": 39,
     "hip": 37,
-    "elbow_wrist": 21,
-    "knee": 44,
-    "ankle": 25,
+    "core": 21,
+    "elbow_wrist": 31,
+    "knee": 50,
+    "ankle": 28,
     "cervical": 17,
-    "lumbar": 14,
-    "thoracic": 3,
-    "balance": 17,
-    "core": 17,
-    "vestibular": 47
+    "lumbar": 18,
+    "thoracic": 4,
+    "balance": 21,
+    "vestibular": 44
   },
   "missing": [
     {
@@ -41,7 +41,7 @@
     {
       "id": "rolling-patterns",
       "name": "Rolling Patterns",
-      "category": "hip"
+      "category": "core"
     },
     {
       "id": "shoulder-table-slide-flexion",
@@ -190,7 +190,7 @@
     },
     {
       "id": "hand-putty-pinch",
-      "name": "Putty Pinch",
+      "name": "Putty Pinch (Pad to Pad)",
       "category": "hand"
     },
     {
@@ -370,7 +370,7 @@
     },
     {
       "id": "countermovement-jump",
-      "name": "Countermovement Jump",
+      "name": "Squat Jump (Countermovement Jump)",
       "category": "knee"
     },
     {
@@ -504,11 +504,6 @@
       "category": "hip"
     },
     {
-      "id": "half-kneeling-hip-flexor-stretch-chair",
-      "name": "Half-Kneeling Hip Flexor Stretch with Chair",
-      "category": "hip"
-    },
-    {
       "id": "half-kneeling-hip-flexor-stretch-sidebend",
       "name": "Half-Kneeling Hip Flexor Stretch with Side Bend",
       "category": "hip"
@@ -636,11 +631,6 @@
     {
       "id": "standing-shoulder-er-dowel",
       "name": "Standing Shoulder External Rotation with Dowel",
-      "category": "shoulder"
-    },
-    {
-      "id": "supine-shoulder-er-dowel",
-      "name": "Supine Shoulder External Rotation with Dowel",
       "category": "shoulder"
     },
     {
@@ -959,11 +949,6 @@
       "category": "vestibular"
     },
     {
-      "id": "smooth-pursuit-near-far",
-      "name": "Smooth Pursuit, Near to Far",
-      "category": "vestibular"
-    },
-    {
       "id": "saccades-horizontal",
       "name": "Saccades, Horizontal",
       "category": "vestibular"
@@ -1072,16 +1057,6 @@
       "id": "tandem-stance-head-nods",
       "name": "Tandem Stance with Head Nods",
       "category": "vestibular"
-    },
-    {
-      "id": "half-tandem-head-nods",
-      "name": "Half-Tandem Stance with Head Nods",
-      "category": "vestibular"
-    },
-    {
-      "id": "half-tandem-eyes-closed",
-      "name": "Half-Tandem Stance, Eyes Closed",
-      "category": "balance"
     },
     {
       "id": "romberg-to-tandem",
@@ -1549,11 +1524,6 @@
       "category": "hip"
     },
     {
-      "id": "single-leg-broad-jump",
-      "name": "Single-Leg Broad Jump",
-      "category": "hip"
-    },
-    {
       "id": "heavy-hip-thrust",
       "name": "Barbell Hip Thrust",
       "category": "hip"
@@ -1599,11 +1569,6 @@
       "category": "vestibular"
     },
     {
-      "id": "cutting-visual-targets",
-      "name": "Cutting to Visual Targets",
-      "category": "vestibular"
-    },
-    {
       "id": "swing-implement-progression",
       "name": "Swing Progression with Bat, Racket, or Club",
       "category": "elbow_wrist"
@@ -1637,6 +1602,356 @@
       "id": "dribble-and-scan",
       "name": "Scanning While Dribbling or Carrying a Ball",
       "category": "vestibular"
+    },
+    {
+      "id": "hand-dip-blocking",
+      "name": "Fingertip Bend with Joint Blocked (FDP)",
+      "category": "hand"
+    },
+    {
+      "id": "hand-pip-blocking",
+      "name": "Middle Joint Bend with Knuckle Blocked",
+      "category": "hand"
+    },
+    {
+      "id": "hand-fds-isolation",
+      "name": "Single Finger Bend, Other Fingers Held Straight (FDS)",
+      "category": "hand"
+    },
+    {
+      "id": "hand-thumb-ip-blocking",
+      "name": "Thumb Tip Bend with Joint Blocked",
+      "category": "hand"
+    },
+    {
+      "id": "hand-thumb-abduction-arom",
+      "name": "Thumb Out and Up (Abduction AROM)",
+      "category": "hand"
+    },
+    {
+      "id": "hand-tabletop-lumbrical",
+      "name": "Tabletop Hand (Bend Big Knuckles, Fingers Straight)",
+      "category": "hand"
+    },
+    {
+      "id": "hand-finger-lifts-table",
+      "name": "Finger Lifts off Table",
+      "category": "hand"
+    },
+    {
+      "id": "hand-passive-composite-flexion",
+      "name": "Assisted Full Fist Stretch",
+      "category": "hand"
+    },
+    {
+      "id": "hand-passive-pip-extension",
+      "name": "Assisted Finger Straightening Stretch",
+      "category": "hand"
+    },
+    {
+      "id": "hand-web-space-stretch",
+      "name": "Thumb Web Space Stretch",
+      "category": "hand"
+    },
+    {
+      "id": "hand-place-and-hold-fist",
+      "name": "Place and Hold Fist",
+      "category": "hand"
+    },
+    {
+      "id": "hand-key-pinch-putty",
+      "name": "Putty Key Pinch",
+      "category": "hand"
+    },
+    {
+      "id": "hand-tripod-pinch-putty",
+      "name": "Putty Three-Finger Pinch",
+      "category": "hand"
+    },
+    {
+      "id": "hand-finger-adduction-putty",
+      "name": "Putty Finger Squeeze (Side to Side)",
+      "category": "hand"
+    },
+    {
+      "id": "hand-thumb-c-stability",
+      "name": "Thumb \"C\" Hold with Index Push",
+      "category": "hand"
+    },
+    {
+      "id": "hand-clothespin-pinch",
+      "name": "Clothespin Pinch and Place",
+      "category": "hand"
+    },
+    {
+      "id": "hand-pick-up-small-objects",
+      "name": "Pick Up Small Objects",
+      "category": "hand"
+    },
+    {
+      "id": "hand-coin-translation",
+      "name": "Coin Palm to Fingertip",
+      "category": "hand"
+    },
+    {
+      "id": "hand-card-turning",
+      "name": "Card Turning",
+      "category": "hand"
+    },
+    {
+      "id": "hand-fasteners-practice",
+      "name": "Buttons, Zippers and Ties Practice",
+      "category": "hand"
+    },
+    {
+      "id": "hand-nuts-bolts",
+      "name": "Nuts and Bolts Assembly",
+      "category": "hand"
+    },
+    {
+      "id": "hand-texture-desensitization",
+      "name": "Texture Rub for Sensitive Skin",
+      "category": "hand"
+    },
+    {
+      "id": "hand-sensory-reeducation",
+      "name": "Name the Object with Eyes Closed",
+      "category": "hand"
+    },
+    {
+      "id": "hand-overhead-fist-pump",
+      "name": "Overhead Fist Pumps",
+      "category": "hand"
+    },
+    {
+      "id": "hand-scar-massage",
+      "name": "Scar Massage",
+      "category": "hand"
+    },
+    {
+      "id": "hand-mirror-therapy",
+      "name": "Mirror Hand Movements",
+      "category": "hand"
+    },
+    {
+      "id": "wrist-flexion-extension-arom",
+      "name": "Wrist Bends Up and Down",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-dart-throwers-motion",
+      "name": "Dart Thrower's Wrist Motion",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-isometric-extension",
+      "name": "Wrist Extension Hold",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-isometric-flexion",
+      "name": "Wrist Flexion Hold",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "forearm-assisted-rotation-hammer",
+      "name": "Assisted Forearm Rotation Stretch with Hammer",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "wrist-weight-shift-table",
+      "name": "Hand Weight Shifts on Table",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "elbow-extension-stretch-towel",
+      "name": "Elbow Straightening Stretch on Towel",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "elbow-flexion-stretch-assisted",
+      "name": "Assisted Elbow Bend Stretch",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "median-nerve-glide-hand",
+      "name": "Median Nerve Glide at the Wrist",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "radial-nerve-glide",
+      "name": "Radial Nerve Glide",
+      "category": "elbow_wrist"
+    },
+    {
+      "id": "shoulder-supine-flexion-arom",
+      "name": "Supine Arm Raise (Active)",
+      "category": "shoulder"
+    },
+    {
+      "id": "wall-push-up",
+      "name": "Wall Push-Up",
+      "category": "shoulder"
+    },
+    {
+      "id": "counter-push-up",
+      "name": "Counter Push-Up",
+      "category": "shoulder"
+    },
+    {
+      "id": "quadruped-serratus-push",
+      "name": "Hands and Knees Shoulder Blade Push",
+      "category": "shoulder"
+    },
+    {
+      "id": "chair-press-up",
+      "name": "Seated Chair Press-Up",
+      "category": "shoulder"
+    },
+    {
+      "id": "ue-line-touches",
+      "name": "Plank Line Touches for Time",
+      "category": "shoulder"
+    },
+    {
+      "id": "diaphragmatic-breathing",
+      "name": "Belly Breathing",
+      "category": "core"
+    },
+    {
+      "id": "lumbar-standing-side-glide",
+      "name": "Standing Side Glide at Wall",
+      "category": "lumbar"
+    },
+    {
+      "id": "prone-femoral-nerve-glide",
+      "name": "Prone Femoral Nerve Glide",
+      "category": "lumbar"
+    },
+    {
+      "id": "thor-prone-extension-lift",
+      "name": "Prone Upper Back Lift",
+      "category": "thoracic"
+    },
+    {
+      "id": "log-roll-bed-mobility",
+      "name": "Log Roll to Sit",
+      "category": "lumbar"
+    },
+    {
+      "id": "couch-stretch",
+      "name": "Couch Stretch",
+      "category": "hip"
+    },
+    {
+      "id": "spanish-squat-hold",
+      "name": "Spanish Squat Hold",
+      "category": "knee"
+    },
+    {
+      "id": "knee-to-wall-ankle-mobility",
+      "name": "Knee to Wall Ankle Stretch",
+      "category": "ankle"
+    },
+    {
+      "id": "bent-knee-calf-raise",
+      "name": "Bent-Knee Calf Raise",
+      "category": "ankle"
+    },
+    {
+      "id": "plantar-fascia-heel-raise",
+      "name": "Heel Raise with Toes on Towel",
+      "category": "ankle"
+    },
+    {
+      "id": "shuttle-double-leg-jump",
+      "name": "Shuttle Double-Leg Jump",
+      "category": "knee"
+    },
+    {
+      "id": "staggered-stance-weight-shift",
+      "name": "Staggered Stance Weight Shift",
+      "category": "balance"
+    },
+    {
+      "id": "four-square-stepping",
+      "name": "Four-Square Stepping",
+      "category": "balance"
+    },
+    {
+      "id": "stair-training",
+      "name": "Stair Climbing Practice",
+      "category": "knee"
+    },
+    {
+      "id": "floor-to-stand-transfer",
+      "name": "Getting Up from the Floor",
+      "category": "balance"
+    },
+    {
+      "id": "walking-program",
+      "name": "Walking Program",
+      "category": "hip"
+    },
+    {
+      "id": "walking-dual-task",
+      "name": "Walking While Counting",
+      "category": "balance"
+    },
+    {
+      "id": "work-floor-to-waist-lift",
+      "name": "Floor to Waist Box Lift",
+      "category": "lumbar"
+    },
+    {
+      "id": "work-waist-to-shoulder-lift",
+      "name": "Waist to Shoulder Shelf Lift",
+      "category": "shoulder"
+    },
+    {
+      "id": "work-pivot-lift",
+      "name": "Lift and Turn with Feet",
+      "category": "core"
+    },
+    {
+      "id": "work-box-carry",
+      "name": "Front Box Carry",
+      "category": "core"
+    },
+    {
+      "id": "work-overhead-tolerance",
+      "name": "Overhead Reach Tolerance",
+      "category": "shoulder"
+    },
+    {
+      "id": "work-low-level-tolerance",
+      "name": "Kneeling and Crouching Tolerance",
+      "category": "knee"
+    },
+    {
+      "id": "work-ladder-climb",
+      "name": "Step Ladder Climbing",
+      "category": "knee"
+    },
+    {
+      "id": "work-tool-simulation",
+      "name": "Tool Turning Practice",
+      "category": "hand"
+    },
+    {
+      "id": "carioca",
+      "name": "Carioca (Grapevine)",
+      "category": "hip"
+    },
+    {
+      "id": "running-build-ups",
+      "name": "Running Build-Ups (Strides)",
+      "category": "knee"
+    },
+    {
+      "id": "reactive-multidirectional-step",
+      "name": "Reactive Multidirectional Step",
+      "category": "balance"
     }
   ]
 }

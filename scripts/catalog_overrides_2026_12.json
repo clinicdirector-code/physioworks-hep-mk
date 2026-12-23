@@ -13,11 +13,14 @@
     "chain": "open"
   },
   "hand-101": {
-    "movementType": "Stretch",
+    "movementType": "AROM",
     "joints": [
       "hand"
     ],
-    "motions": [],
+    "motions": [
+      "finger_flexion",
+      "finger_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -54,13 +57,20 @@
   "sl-shuttle-press": {
     "movementType": "Resisted",
     "joints": [
-      "knee"
+      "hip",
+      "knee",
+      "ankle"
     ],
     "motions": [
-      "knee_extension"
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
-    "weightBearing": true,
+    "weightBearing": false,
     "impact": false,
     "chain": "closed"
   },
@@ -68,11 +78,10 @@
     "movementType": "Resisted",
     "joints": [
       "lumbar",
+      "hip",
       "ankle"
     ],
-    "motions": [
-      "lumbar_rotation"
-    ],
+    "motions": [],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -83,7 +92,9 @@
     "joints": [
       "hip"
     ],
-    "motions": [],
+    "motions": [
+      "hip_rotation"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -141,9 +152,9 @@
       "hip_flexion"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "i-y-ts-w-slider-on-the-wall": {
     "movementType": "Resisted",
@@ -162,9 +173,15 @@
   "ube-light-resistance-with-b-ue": {
     "movementType": "Resisted",
     "joints": [
-      "shoulder"
+      "shoulder",
+      "elbow"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_flexion",
+      "shoulder_extension",
+      "elbow_flexion",
+      "elbow_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -190,8 +207,10 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_abduction",
-      "shoulder_flexion"
+      "shoulder_flexion",
+      "shoulder_horizontal_abduction",
+      "shoulder_er",
+      "scapular_retraction"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -201,9 +220,18 @@
   "gait-training-w-ad": {
     "movementType": "Resisted",
     "joints": [
+      "hip",
+      "knee",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -214,7 +242,11 @@
     "joints": [
       "hand"
     ],
-    "motions": []
+    "motions": [
+      "finger_abduction",
+      "finger_adduction",
+      "thumb_abduction"
+    ]
   },
   "prone-resisted-internal-rotation-external-rotation": {
     "motions": [
@@ -228,7 +260,15 @@
       "ankle"
     ],
     "weightBearing": true,
-    "chain": "closed"
+    "chain": "closed",
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ]
   },
   "suitcase-carry": {
     "joints": [
@@ -238,7 +278,14 @@
       "knee",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
     "weightBearing": true,
     "chain": "closed"
   },
@@ -261,7 +308,15 @@
       "ankle"
     ],
     "weightBearing": true,
-    "chain": "closed"
+    "chain": "closed",
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ]
   },
   "dl-extension": {
     "name": "Double-Leg Machine Knee Extension"
@@ -392,7 +447,8 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_ir"
+      "shoulder_ir",
+      "shoulder_extension"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -481,8 +537,7 @@
   "elbow-bicep-curl-dumbbell": {
     "movementType": "Resisted",
     "joints": [
-      "elbow",
-      "shoulder"
+      "elbow"
     ],
     "motions": [
       "elbow_flexion"
@@ -495,8 +550,7 @@
   "elbow-bicep-curl-band": {
     "movementType": "Resisted",
     "joints": [
-      "elbow",
-      "shoulder"
+      "elbow"
     ],
     "motions": [
       "elbow_flexion"
@@ -509,8 +563,7 @@
   "elbow-tricep-extension-dumbbell": {
     "movementType": "Resisted",
     "joints": [
-      "elbow",
-      "shoulder"
+      "elbow"
     ],
     "motions": [
       "elbow_extension"
@@ -523,8 +576,7 @@
   "elbow-tricep-pushdown-band": {
     "movementType": "Resisted",
     "joints": [
-      "elbow",
-      "shoulder"
+      "elbow"
     ],
     "motions": [
       "elbow_extension"
@@ -631,7 +683,9 @@
       "hand"
     ],
     "motions": [
-      "finger_extension"
+      "finger_extension",
+      "finger_abduction",
+      "thumb_abduction"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -657,7 +711,8 @@
       "hand"
     ],
     "motions": [
-      "finger_flexion"
+      "finger_flexion",
+      "thumb_opposition"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -689,7 +744,7 @@
     "isometric": false,
     "weightBearing": true,
     "impact": false,
-    "chain": "closed"
+    "chain": "open"
   },
   "hip-abduction-standing-arom": {
     "movementType": "AROM",
@@ -702,7 +757,7 @@
     "isometric": false,
     "weightBearing": true,
     "impact": false,
-    "chain": "closed"
+    "chain": "open"
   },
   "hip-adduction-band-standing": {
     "movementType": "Resisted",
@@ -715,7 +770,7 @@
     "isometric": false,
     "weightBearing": true,
     "impact": false,
-    "chain": "closed"
+    "chain": "open"
   },
   "hip-abduction-sidelying-ankle-weight": {
     "movementType": "Resisted",
@@ -804,7 +859,7 @@
       "knee_flexion"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
     "chain": "open"
   },
@@ -901,7 +956,7 @@
     "isometric": false,
     "weightBearing": false,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "ankle-towel-calf-stretch": {
     "movementType": "Stretch",
@@ -990,16 +1045,18 @@
       "lumbar_sidebending"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "lumbar-seated-trunk-rotation-arom": {
     "movementType": "AROM",
     "joints": [
+      "thoracic",
       "lumbar"
     ],
     "motions": [
+      "thoracic_rotation",
       "lumbar_rotation"
     ],
     "isometric": false,
@@ -1010,15 +1067,17 @@
   "lumbar-band-trunk-rotation": {
     "movementType": "Resisted",
     "joints": [
+      "thoracic",
       "lumbar"
     ],
     "motions": [
+      "thoracic_rotation",
       "lumbar_rotation"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "thor-seated-extension-chair": {
     "movementType": "AROM",
@@ -1041,9 +1100,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
       "knee_flexion",
       "knee_extension",
-      "hip_flexion"
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -1058,9 +1120,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
       "knee_flexion",
       "knee_extension",
-      "hip_flexion"
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -1070,11 +1135,13 @@
   "arnold-press": {
     "movementType": "Resisted",
     "joints": [
-      "shoulder"
+      "shoulder",
+      "elbow"
     ],
     "motions": [
       "shoulder_flexion",
-      "shoulder_abduction"
+      "shoulder_abduction",
+      "elbow_extension"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -1089,9 +1156,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
       "knee_flexion",
       "knee_extension",
-      "hip_flexion"
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -1101,13 +1171,14 @@
   "single-leg-hops-in-place": {
     "movementType": "Resisted",
     "joints": [
-      "ankle",
       "knee",
-      "hip"
+      "ankle"
     ],
     "motions": [
       "ankle_plantarflexion",
-      "ankle_dorsiflexion"
+      "ankle_dorsiflexion",
+      "knee_flexion",
+      "knee_extension"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -1122,8 +1193,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
       "knee_flexion",
-      "hip_flexion"
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -1138,8 +1213,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
       "knee_flexion",
-      "knee_extension"
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -1154,8 +1233,11 @@
       "ankle"
     ],
     "motions": [
-      "knee_extension",
+      "hip_flexion",
       "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
       "ankle_plantarflexion"
     ],
     "isometric": false,
@@ -1171,8 +1253,11 @@
       "ankle"
     ],
     "motions": [
-      "knee_extension",
+      "hip_flexion",
       "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
       "ankle_plantarflexion"
     ],
     "isometric": false,
@@ -1188,8 +1273,11 @@
       "ankle"
     ],
     "motions": [
-      "knee_extension",
+      "hip_flexion",
       "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
       "ankle_plantarflexion"
     ],
     "isometric": false,
@@ -1201,15 +1289,21 @@
     "joints": [
       "hand"
     ],
-    "motions": [],
+    "motions": [
+      "finger_flexion"
+    ],
     "needsReview": false
   },
   "supine-hamstring-stretch-strap": {
     "movementType": "Stretch",
     "joints": [
+      "hip",
       "knee"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "knee_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1218,9 +1312,13 @@
   "supine-hamstring-stretch": {
     "movementType": "Stretch",
     "joints": [
+      "hip",
       "knee"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "knee_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1229,20 +1327,27 @@
   "standing-hamstring-stretch-step": {
     "movementType": "Stretch",
     "joints": [
+      "hip",
       "knee"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "knee_extension"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "doorway-pec-stretch-90": {
     "movementType": "Stretch",
     "joints": [
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_horizontal_abduction",
+      "shoulder_er"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1253,7 +1358,10 @@
     "joints": [
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_horizontal_abduction",
+      "shoulder_er"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1264,7 +1372,10 @@
     "joints": [
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_horizontal_abduction",
+      "shoulder_er"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1275,7 +1386,10 @@
     "joints": [
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_horizontal_abduction",
+      "shoulder_er"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1286,7 +1400,10 @@
     "joints": [
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_horizontal_abduction",
+      "shoulder_er"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1297,7 +1414,10 @@
     "joints": [
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_horizontal_abduction",
+      "shoulder_er"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1306,9 +1426,13 @@
   "prone-chest-stretch-chair": {
     "movementType": "Stretch",
     "joints": [
-      "shoulder"
+      "shoulder",
+      "thoracic"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_flexion",
+      "thoracic_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1317,9 +1441,13 @@
   "standing-l-stretch-counter": {
     "movementType": "Stretch",
     "joints": [
-      "thoracic"
+      "thoracic",
+      "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_flexion",
+      "thoracic_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1328,9 +1456,14 @@
   "standing-biceps-stretch-wall": {
     "movementType": "Stretch",
     "joints": [
-      "shoulder"
+      "shoulder",
+      "elbow"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_extension",
+      "shoulder_horizontal_abduction",
+      "elbow_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1339,9 +1472,11 @@
   "wrist-prayer-stretch": {
     "movementType": "Stretch",
     "joints": [
-      "elbow"
+      "wrist"
     ],
-    "motions": [],
+    "motions": [
+      "wrist_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1352,7 +1487,11 @@
     "joints": [
       "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_sidebending",
+      "cervical_extension",
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1361,9 +1500,12 @@
   "lower-cervical-upper-thoracic-stretch": {
     "movementType": "Stretch",
     "joints": [
-      "cervical"
+      "cervical",
+      "thoracic"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_flexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1374,7 +1516,9 @@
     "joints": [
       "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_flexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1385,7 +1529,9 @@
     "joints": [
       "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_retraction"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1396,7 +1542,9 @@
     "joints": [
       "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1407,7 +1555,10 @@
     "joints": [
       "hip"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_adduction"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1418,18 +1569,24 @@
     "joints": [
       "hip"
     ],
-    "motions": [],
+    "motions": [
+      "hip_adduction",
+      "hip_extension"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "seated-piriformis-stretch": {
     "movementType": "Stretch",
     "joints": [
       "hip"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_rotation"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1440,7 +1597,10 @@
     "joints": [
       "hip"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_adduction"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1451,7 +1611,10 @@
     "joints": [
       "hip"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_adduction"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1462,11 +1625,13 @@
     "joints": [
       "hip"
     ],
-    "motions": [],
+    "motions": [
+      "hip_extension"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "half-kneeling-hip-flexor-stretch-chair": {
     "movementType": "Stretch",
@@ -1482,20 +1647,27 @@
   "half-kneeling-hip-flexor-stretch-sidebend": {
     "movementType": "Stretch",
     "joints": [
-      "hip"
+      "hip",
+      "lumbar"
     ],
-    "motions": [],
+    "motions": [
+      "hip_extension",
+      "lumbar_sidebending"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "supine-butterfly-stretch": {
     "movementType": "Stretch",
     "joints": [
       "hip"
     ],
-    "motions": [],
+    "motions": [
+      "hip_abduction",
+      "hip_rotation"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1506,18 +1678,24 @@
     "joints": [
       "hip"
     ],
-    "motions": [],
+    "motions": [
+      "hip_abduction"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "supine-pelvic-floor-stretch": {
     "movementType": "Stretch",
     "joints": [
       "hip"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_abduction",
+      "hip_rotation"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1526,31 +1704,41 @@
   "standing-quad-stretch": {
     "movementType": "Stretch",
     "joints": [
-      "knee"
+      "knee",
+      "hip"
     ],
-    "motions": [],
+    "motions": [
+      "knee_flexion",
+      "hip_extension"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "standing-quad-stretch-chair": {
     "movementType": "Stretch",
     "joints": [
-      "knee"
+      "knee",
+      "hip"
     ],
-    "motions": [],
+    "motions": [
+      "knee_flexion",
+      "hip_extension"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "seated-knee-extension-stretch-chair": {
     "movementType": "PROM",
     "joints": [
       "knee"
     ],
-    "motions": [],
+    "motions": [
+      "knee_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1561,7 +1749,9 @@
     "joints": [
       "knee"
     ],
-    "motions": [],
+    "motions": [
+      "knee_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1570,9 +1760,13 @@
   "seated-heel-slide-towel": {
     "movementType": "AAROM",
     "joints": [
-      "knee"
+      "knee",
+      "hip"
     ],
-    "motions": [],
+    "motions": [
+      "knee_flexion",
+      "hip_flexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1583,16 +1777,18 @@
     "joints": [
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "ankle_dorsiflexion"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "plantar-fascia-ball-roll": {
     "movementType": "PROM",
     "joints": [
-      "ankle"
+      "foot"
     ],
     "motions": [],
     "isometric": false,
@@ -1603,9 +1799,13 @@
   "seated-plantar-fascia-stretch": {
     "movementType": "Stretch",
     "joints": [
+      "foot",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "toe_extension",
+      "ankle_dorsiflexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1614,9 +1814,11 @@
   "toe-yoga": {
     "movementType": "AROM",
     "joints": [
-      "ankle"
+      "foot"
     ],
-    "motions": [],
+    "motions": [
+      "toe_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1627,62 +1829,83 @@
     "joints": [
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "ankle_plantarflexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "ql-stretch-chair": {
     "movementType": "Stretch",
     "joints": [
       "lumbar"
     ],
-    "motions": [],
+    "motions": [
+      "lumbar_sidebending"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "childs-pose-sidebend": {
     "movementType": "Stretch",
     "joints": [
       "lumbar"
     ],
-    "motions": [],
+    "motions": [
+      "lumbar_flexion",
+      "lumbar_sidebending"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "cat-cow-childs-pose": {
     "movementType": "AROM",
     "joints": [
-      "lumbar"
+      "lumbar",
+      "thoracic",
+      "hip"
     ],
-    "motions": [],
+    "motions": [
+      "lumbar_flexion",
+      "lumbar_extension",
+      "hip_flexion"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "standing-lumbar-flexion-counter": {
     "movementType": "Stretch",
     "joints": [
-      "lumbar"
+      "lumbar",
+      "hip"
     ],
-    "motions": [],
+    "motions": [
+      "lumbar_flexion",
+      "hip_flexion"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "seated-flexion-stretch-ball": {
     "movementType": "Stretch",
     "joints": [
-      "lumbar"
+      "lumbar",
+      "hip"
     ],
-    "motions": [],
+    "motions": [
+      "lumbar_flexion",
+      "hip_flexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1691,60 +1914,83 @@
   "seated-thoracic-extension-overhead-reach": {
     "movementType": "AROM",
     "joints": [
-      "thoracic"
+      "thoracic",
+      "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "thoracic_extension",
+      "shoulder_flexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
     "chain": "open"
   },
   "seated-sciatic-nerve-tensioner": {
-    "movementType": "Stretch",
+    "movementType": "AROM",
     "joints": [
       "lumbar",
       "hip",
-      "knee"
+      "knee",
+      "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "knee_extension",
+      "ankle_dorsiflexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
     "chain": "open"
   },
   "seated-slump-nerve-glide": {
-    "movementType": "Stretch",
+    "movementType": "AROM",
     "joints": [
+      "cervical",
       "lumbar",
       "hip",
       "knee"
     ],
-    "motions": [],
+    "motions": [
+      "knee_extension",
+      "cervical_extension",
+      "cervical_flexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
     "chain": "open"
   },
   "supine-sciatic-nerve-glide": {
-    "movementType": "Stretch",
+    "movementType": "AROM",
     "joints": [
-      "lumbar",
       "hip",
-      "knee"
+      "knee",
+      "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "knee_extension",
+      "ankle_plantarflexion",
+      "ankle_dorsiflexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
     "chain": "open"
   },
   "standing-median-nerve-glide": {
-    "movementType": "Stretch",
+    "movementType": "AROM",
     "joints": [
+      "shoulder",
       "elbow",
-      "wrist"
+      "wrist",
+      "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "elbow_extension",
+      "wrist_extension",
+      "cervical_sidebending"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -1951,7 +2197,8 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_er"
+      "shoulder_er",
+      "scapular_retraction"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -1964,7 +2211,7 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_extension"
+      "scapular_retraction"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -1974,10 +2221,13 @@
   "standing-band-row": {
     "movementType": "Resisted",
     "joints": [
-      "shoulder"
+      "shoulder",
+      "elbow"
     ],
     "motions": [
-      "shoulder_extension"
+      "shoulder_extension",
+      "scapular_retraction",
+      "elbow_flexion"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -1990,7 +2240,8 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_abduction"
+      "shoulder_horizontal_abduction",
+      "scapular_retraction"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -2003,7 +2254,8 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_abduction"
+      "shoulder_horizontal_abduction",
+      "scapular_retraction"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -2017,7 +2269,8 @@
     ],
     "motions": [
       "shoulder_flexion",
-      "shoulder_abduction"
+      "shoulder_abduction",
+      "scapular_depression"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -2030,7 +2283,8 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_abduction"
+      "shoulder_horizontal_abduction",
+      "scapular_retraction"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -2043,7 +2297,8 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_er"
+      "shoulder_er",
+      "scapular_retraction"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -2055,7 +2310,10 @@
     "joints": [
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "scapular_depression",
+      "scapular_retraction"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -2066,22 +2324,28 @@
     "joints": [
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_flexion",
+      "scapular_protraction"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "wall-clock-band": {
     "movementType": "Resisted",
     "joints": [
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_abduction",
+      "shoulder_flexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "band-er-reactive": {
     "movementType": "Resisted",
@@ -2091,7 +2355,7 @@
     "motions": [
       "shoulder_er"
     ],
-    "isometric": false,
+    "isometric": true,
     "weightBearing": false,
     "impact": false,
     "chain": "open"
@@ -2104,7 +2368,7 @@
     "motions": [
       "shoulder_ir"
     ],
-    "isometric": false,
+    "isometric": true,
     "weightBearing": false,
     "impact": false,
     "chain": "open"
@@ -2130,8 +2394,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
       "knee_extension",
-      "hip_extension"
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -2146,9 +2414,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
       "knee_flexion",
       "knee_extension",
-      "hip_flexion"
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -2230,9 +2501,9 @@
       "hip_adduction"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "single-leg-bridge": {
     "movementType": "Resisted",
@@ -2243,9 +2514,9 @@
       "hip_extension"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "marching-bridge": {
     "movementType": "Resisted",
@@ -2256,17 +2527,19 @@
       "hip_extension"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "side-stepping-counter": {
     "movementType": "Resisted",
     "joints": [
-      "hip"
+      "hip",
+      "knee"
     ],
     "motions": [
-      "hip_abduction"
+      "hip_abduction",
+      "hip_adduction"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -2276,10 +2549,13 @@
   "forward-monster-walks": {
     "movementType": "Resisted",
     "joints": [
-      "hip"
+      "hip",
+      "knee"
     ],
     "motions": [
-      "hip_abduction"
+      "hip_abduction",
+      "hip_flexion",
+      "hip_extension"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -2289,10 +2565,13 @@
   "backward-monster-walks": {
     "movementType": "Resisted",
     "joints": [
-      "hip"
+      "hip",
+      "knee"
     ],
     "motions": [
-      "hip_abduction"
+      "hip_abduction",
+      "hip_flexion",
+      "hip_extension"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -2307,6 +2586,7 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
       "hip_extension"
     ],
     "isometric": false,
@@ -2322,8 +2602,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
       "knee_extension",
-      "hip_extension"
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -2338,8 +2622,14 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
       "knee_flexion",
-      "hip_flexion"
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -2423,10 +2713,18 @@
   "backward-tandem-walking": {
     "movementType": "Resisted",
     "joints": [
-      "ankle",
-      "hip"
+      "hip",
+      "knee",
+      "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -2439,7 +2737,8 @@
       "hip"
     ],
     "motions": [
-      "hip_flexion"
+      "hip_flexion",
+      "hip_extension"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -2463,11 +2762,13 @@
       "lumbar",
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_flexion"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "hooklying-march-and-lower": {
     "movementType": "Resisted",
@@ -2498,11 +2799,13 @@
     "movementType": "Resisted",
     "joints": [
       "lumbar",
-      "hip"
+      "hip",
+      "shoulder"
     ],
     "motions": [
       "lumbar_extension",
-      "hip_extension"
+      "hip_extension",
+      "shoulder_flexion"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -2514,7 +2817,9 @@
     "joints": [
       "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -2526,11 +2831,13 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "vor-x2-standing": {
     "movementType": "AROM",
@@ -2538,11 +2845,13 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "vor-walking": {
     "movementType": "AROM",
@@ -2550,11 +2859,13 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "vor-walking-backward": {
     "movementType": "AROM",
@@ -2562,17 +2873,17 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "smooth-pursuit-horizontal": {
     "movementType": "AROM",
-    "joints": [
-      "cervical"
-    ],
+    "joints": [],
     "motions": [],
     "isometric": false,
     "weightBearing": false,
@@ -2581,9 +2892,7 @@
   },
   "smooth-pursuit-vertical": {
     "movementType": "AROM",
-    "joints": [
-      "cervical"
-    ],
+    "joints": [],
     "motions": [],
     "isometric": false,
     "weightBearing": false,
@@ -2592,9 +2901,7 @@
   },
   "smooth-pursuit-diagonal": {
     "movementType": "AROM",
-    "joints": [
-      "cervical"
-    ],
+    "joints": [],
     "motions": [],
     "isometric": false,
     "weightBearing": false,
@@ -2614,9 +2921,7 @@
   },
   "saccades-horizontal": {
     "movementType": "AROM",
-    "joints": [
-      "cervical"
-    ],
+    "joints": [],
     "motions": [],
     "isometric": false,
     "weightBearing": false,
@@ -2625,9 +2930,7 @@
   },
   "saccades-vertical": {
     "movementType": "AROM",
-    "joints": [
-      "cervical"
-    ],
+    "joints": [],
     "motions": [],
     "isometric": false,
     "weightBearing": false,
@@ -2636,9 +2939,7 @@
   },
   "saccades-diagonal": {
     "movementType": "AROM",
-    "joints": [
-      "cervical"
-    ],
+    "joints": [],
     "motions": [],
     "isometric": false,
     "weightBearing": false,
@@ -2650,7 +2951,9 @@
     "joints": [
       "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -2662,18 +2965,22 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "imaginary-target-head-rotation": {
     "movementType": "AROM",
     "joints": [
       "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -2684,7 +2991,10 @@
     "joints": [
       "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_flexion",
+      "cervical_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -2692,9 +3002,7 @@
   },
   "brock-string": {
     "movementType": "AROM",
-    "joints": [
-      "cervical"
-    ],
+    "joints": [],
     "motions": [],
     "isometric": false,
     "weightBearing": false,
@@ -2703,9 +3011,7 @@
   },
   "pencil-pushups": {
     "movementType": "AROM",
-    "joints": [
-      "cervical"
-    ],
+    "joints": [],
     "motions": [],
     "isometric": false,
     "weightBearing": false,
@@ -2715,10 +3021,13 @@
   "habituation-seated-fold-over": {
     "movementType": "AROM",
     "joints": [
-      "cervical",
-      "lumbar"
+      "lumbar",
+      "hip"
     ],
-    "motions": [],
+    "motions": [
+      "lumbar_flexion",
+      "hip_flexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -2728,9 +3037,14 @@
     "movementType": "AROM",
     "joints": [
       "cervical",
-      "lumbar"
+      "lumbar",
+      "hip"
     ],
-    "motions": [],
+    "motions": [
+      "lumbar_flexion",
+      "hip_flexion",
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -2741,7 +3055,10 @@
     "joints": [
       "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_flexion",
+      "cervical_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -2752,7 +3069,9 @@
     "joints": [
       "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -2783,10 +3102,13 @@
   "habituation-supine-to-sit": {
     "movementType": "AROM",
     "joints": [
-      "cervical",
-      "lumbar"
+      "lumbar",
+      "hip"
     ],
-    "motions": [],
+    "motions": [
+      "lumbar_flexion",
+      "hip_flexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -2797,7 +3119,10 @@
     "joints": [
       "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation",
+      "cervical_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -2808,7 +3133,10 @@
     "joints": [
       "cervical"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation",
+      "cervical_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -2820,7 +3148,9 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -2832,7 +3162,10 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_flexion",
+      "cervical_extension"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -2844,7 +3177,10 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_flexion",
+      "cervical_extension"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -2856,7 +3192,10 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_flexion",
+      "cervical_extension"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -2928,7 +3267,9 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -2964,7 +3305,10 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_flexion",
+      "cervical_extension"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -2976,7 +3320,9 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -2988,7 +3334,10 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_flexion",
+      "cervical_extension"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -3000,7 +3349,11 @@
       "cervical",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation",
+      "cervical_flexion",
+      "cervical_extension"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -3025,7 +3378,11 @@
       "lumbar",
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation",
+      "cervical_flexion",
+      "cervical_extension"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -3038,7 +3395,11 @@
       "lumbar",
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation",
+      "cervical_flexion",
+      "cervical_extension"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -3076,11 +3437,12 @@
       "elbow"
     ],
     "motions": [
-      "shoulder_flexion"
+      "shoulder_horizontal_adduction",
+      "elbow_extension"
     ],
     "isometric": false,
     "weightBearing": false,
-    "impact": true,
+    "impact": false,
     "chain": "open"
   },
   "overhead-ball-throw": {
@@ -3091,12 +3453,12 @@
       "lumbar"
     ],
     "motions": [
-      "shoulder_flexion",
-      "shoulder_extension"
+      "shoulder_extension",
+      "elbow_extension"
     ],
     "isometric": false,
     "weightBearing": false,
-    "impact": true,
+    "impact": false,
     "chain": "open"
   },
   "wall-dribble-90-90": {
@@ -3105,11 +3467,12 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_er"
+      "shoulder_er",
+      "shoulder_ir"
     ],
     "isometric": false,
     "weightBearing": false,
-    "impact": true,
+    "impact": false,
     "chain": "open"
   },
   "wall-dribble-overhead": {
@@ -3122,7 +3485,7 @@
     ],
     "isometric": false,
     "weightBearing": false,
-    "impact": true,
+    "impact": false,
     "chain": "open"
   },
   "prone-ball-drops-90-90": {
@@ -3131,11 +3494,12 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_er"
+      "shoulder_er",
+      "shoulder_ir"
     ],
     "isometric": false,
     "weightBearing": false,
-    "impact": true,
+    "impact": false,
     "chain": "open"
   },
   "plyo-pushup-wall": {
@@ -3145,12 +3509,13 @@
       "elbow"
     ],
     "motions": [
-      "shoulder_flexion"
+      "shoulder_horizontal_adduction",
+      "elbow_extension"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": true,
-    "chain": "open"
+    "chain": "closed"
   },
   "plyo-pushup": {
     "movementType": "Resisted",
@@ -3160,12 +3525,13 @@
       "lumbar"
     ],
     "motions": [
-      "shoulder_flexion"
+      "shoulder_horizontal_adduction",
+      "elbow_extension"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": true,
-    "chain": "open"
+    "chain": "closed"
   },
   "rotational-ball-throw": {
     "movementType": "Resisted",
@@ -3175,11 +3541,12 @@
       "shoulder"
     ],
     "motions": [
-      "lumbar_rotation"
+      "lumbar_rotation",
+      "thoracic_rotation"
     ],
     "isometric": false,
     "weightBearing": true,
-    "impact": true,
+    "impact": false,
     "chain": "closed"
   },
   "ball-slams": {
@@ -3190,11 +3557,13 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_extension"
+      "shoulder_extension",
+      "hip_flexion",
+      "lumbar_flexion"
     ],
     "isometric": false,
     "weightBearing": true,
-    "impact": true,
+    "impact": false,
     "chain": "closed"
   },
   "landmine-press": {
@@ -3204,7 +3573,8 @@
       "elbow"
     ],
     "motions": [
-      "shoulder_flexion"
+      "shoulder_flexion",
+      "elbow_extension"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -3219,7 +3589,8 @@
       "wrist"
     ],
     "motions": [
-      "shoulder_flexion"
+      "shoulder_flexion",
+      "elbow_extension"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -3247,12 +3618,17 @@
     "movementType": "Resisted",
     "joints": [
       "shoulder",
+      "elbow",
       "lumbar",
       "hip",
       "knee"
     ],
     "motions": [
-      "shoulder_flexion"
+      "hip_extension",
+      "hip_flexion",
+      "knee_extension",
+      "elbow_extension",
+      "lumbar_flexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3267,7 +3643,11 @@
       "hip",
       "knee"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "shoulder_flexion"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -3278,11 +3658,13 @@
     "joints": [
       "shoulder",
       "elbow",
-      "lumbar"
+      "lumbar",
+      "hip"
     ],
     "motions": [
       "shoulder_er",
-      "shoulder_flexion"
+      "shoulder_ir",
+      "elbow_extension"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -3310,7 +3692,10 @@
       "hand",
       "wrist"
     ],
-    "motions": [],
+    "motions": [
+      "finger_flexion",
+      "thumb_opposition"
+    ],
     "isometric": true,
     "weightBearing": false,
     "impact": false,
@@ -3336,7 +3721,13 @@
       "hand",
       "wrist"
     ],
-    "motions": [],
+    "motions": [
+      "finger_flexion",
+      "finger_extension",
+      "finger_abduction",
+      "wrist_flexion",
+      "wrist_extension"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -3349,7 +3740,9 @@
       "wrist",
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "finger_flexion"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -3364,9 +3757,9 @@
       "cervical_rotation"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "prone-cervical-extension-hold": {
     "movementType": "Resisted",
@@ -3402,6 +3795,7 @@
       "hip"
     ],
     "motions": [
+      "hip_flexion",
       "hip_extension"
     ],
     "isometric": false,
@@ -3417,6 +3811,7 @@
       "knee"
     ],
     "motions": [
+      "hip_flexion",
       "hip_extension"
     ],
     "isometric": false,
@@ -3430,7 +3825,9 @@
       "lumbar",
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_flexion"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -3444,7 +3841,8 @@
       "hip"
     ],
     "motions": [
-      "lumbar_rotation"
+      "lumbar_rotation",
+      "thoracic_rotation"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3454,15 +3852,17 @@
   "pallof-press-rotation": {
     "movementType": "Resisted",
     "joints": [
+      "thoracic",
       "lumbar"
     ],
     "motions": [
+      "thoracic_rotation",
       "lumbar_rotation"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "ab-wheel-rollout": {
     "movementType": "Resisted",
@@ -3470,11 +3870,13 @@
       "lumbar",
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_flexion"
+    ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "copenhagen-plank": {
     "movementType": "Resisted",
@@ -3486,23 +3888,22 @@
       "hip_adduction"
     ],
     "isometric": true,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "nordic-hamstring-curl": {
     "movementType": "Resisted",
     "joints": [
-      "knee",
-      "hip"
+      "knee"
     ],
     "motions": [
       "knee_flexion"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "single-leg-db-rdl": {
     "movementType": "Resisted",
@@ -3512,6 +3913,7 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
       "hip_extension"
     ],
     "isometric": false,
@@ -3527,8 +3929,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
       "knee_extension",
-      "hip_extension"
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3538,9 +3944,7 @@
   "hip-airplane": {
     "movementType": "Resisted",
     "joints": [
-      "hip",
-      "knee",
-      "ankle"
+      "hip"
     ],
     "motions": [
       "hip_rotation"
@@ -3553,8 +3957,7 @@
   "single-leg-calf-raise": {
     "movementType": "Resisted",
     "joints": [
-      "ankle",
-      "knee"
+      "ankle"
     ],
     "motions": [
       "ankle_plantarflexion"
@@ -3567,8 +3970,7 @@
   "weighted-calf-raise": {
     "movementType": "Resisted",
     "joints": [
-      "ankle",
-      "knee"
+      "ankle"
     ],
     "motions": [
       "ankle_plantarflexion"
@@ -3585,7 +3987,8 @@
       "knee"
     ],
     "motions": [
-      "ankle_plantarflexion"
+      "ankle_plantarflexion",
+      "ankle_dorsiflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3599,7 +4002,8 @@
       "knee"
     ],
     "motions": [
-      "ankle_plantarflexion"
+      "ankle_plantarflexion",
+      "ankle_dorsiflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3610,11 +4014,11 @@
     "movementType": "Resisted",
     "joints": [
       "ankle",
-      "knee",
-      "shoulder"
+      "knee"
     ],
     "motions": [
-      "ankle_plantarflexion"
+      "ankle_plantarflexion",
+      "ankle_dorsiflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3629,8 +4033,14 @@
       "ankle"
     ],
     "motions": [
-      "ankle_inversion",
-      "ankle_eversion"
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3645,7 +4055,12 @@
       "ankle"
     ],
     "motions": [
-      "knee_flexion"
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3660,8 +4075,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
       "knee_extension",
-      "hip_extension"
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3676,7 +4095,12 @@
       "ankle"
     ],
     "motions": [
-      "knee_flexion"
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3691,8 +4115,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
       "knee_extension",
-      "hip_extension"
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3707,7 +4135,14 @@
       "ankle"
     ],
     "motions": [
-      "hip_abduction"
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3722,7 +4157,14 @@
       "ankle"
     ],
     "motions": [
-      "hip_abduction"
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3737,8 +4179,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
       "knee_flexion",
-      "hip_flexion"
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3753,8 +4199,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
       "hip_extension",
-      "knee_extension"
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3769,7 +4219,14 @@
       "ankle"
     ],
     "motions": [
-      "knee_extension"
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3784,7 +4241,12 @@
       "ankle"
     ],
     "motions": [
-      "knee_extension"
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3799,7 +4261,14 @@
       "ankle"
     ],
     "motions": [
-      "hip_abduction"
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3813,7 +4282,16 @@
       "knee",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": true,
@@ -3826,7 +4304,16 @@
       "knee",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_rotation"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": true,
@@ -3839,7 +4326,14 @@
       "knee",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": true,
@@ -3853,8 +4347,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
       "knee_extension",
-      "hip_extension"
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -3910,12 +4408,14 @@
       "elbow"
     ],
     "motions": [
-      "shoulder_extension"
+      "shoulder_adduction",
+      "scapular_depression",
+      "elbow_flexion"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "plyo-throw-90-90": {
     "movementType": "Resisted",
@@ -3929,7 +4429,7 @@
     ],
     "isometric": false,
     "weightBearing": false,
-    "impact": true,
+    "impact": false,
     "chain": "open"
   },
   "reverse-catch-decel": {
@@ -3939,11 +4439,12 @@
       "elbow"
     ],
     "motions": [
-      "shoulder_er"
+      "shoulder_ir",
+      "shoulder_horizontal_adduction"
     ],
     "isometric": false,
     "weightBearing": false,
-    "impact": true,
+    "impact": false,
     "chain": "open"
   },
   "overhead-sport-swing": {
@@ -3951,11 +4452,13 @@
     "joints": [
       "shoulder",
       "elbow",
-      "lumbar"
+      "lumbar",
+      "hip"
     ],
     "motions": [
-      "shoulder_flexion",
-      "shoulder_er"
+      "shoulder_er",
+      "shoulder_ir",
+      "elbow_extension"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -3970,12 +4473,13 @@
       "lumbar"
     ],
     "motions": [
-      "shoulder_flexion",
-      "shoulder_ir"
+      "shoulder_ir",
+      "shoulder_extension",
+      "elbow_extension"
     ],
     "isometric": false,
     "weightBearing": false,
-    "impact": true,
+    "impact": false,
     "chain": "open"
   },
   "wrist-flick-throws": {
@@ -3990,7 +4494,7 @@
     ],
     "isometric": false,
     "weightBearing": false,
-    "impact": true,
+    "impact": false,
     "chain": "open"
   },
   "leverage-hammer-rotations": {
@@ -4010,14 +4514,20 @@
   "one-hand-reactive-catch": {
     "movementType": "Resisted",
     "joints": [
-      "wrist",
+      "shoulder",
       "elbow",
-      "shoulder"
+      "wrist",
+      "hand"
     ],
-    "motions": [],
+    "motions": [
+      "shoulder_flexion",
+      "elbow_flexion",
+      "elbow_extension",
+      "finger_flexion"
+    ],
     "isometric": false,
     "weightBearing": false,
-    "impact": true,
+    "impact": false,
     "chain": "open"
   },
   "grip-power-catch-squeeze": {
@@ -4026,7 +4536,9 @@
       "hand",
       "wrist"
     ],
-    "motions": [],
+    "motions": [
+      "finger_flexion"
+    ],
     "isometric": false,
     "weightBearing": false,
     "impact": false,
@@ -4039,11 +4551,13 @@
       "wrist",
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "finger_flexion"
+    ],
     "isometric": true,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "neck-partner-perturbation": {
     "movementType": "Resisted",
@@ -4053,7 +4567,8 @@
     "motions": [
       "cervical_flexion",
       "cervical_extension",
-      "cervical_rotation"
+      "cervical_rotation",
+      "cervical_sidebending"
     ],
     "isometric": true,
     "weightBearing": false,
@@ -4068,7 +4583,7 @@
     "motions": [
       "cervical_flexion",
       "cervical_extension",
-      "cervical_rotation"
+      "cervical_sidebending"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -4089,13 +4604,18 @@
   "trap-bar-deadlift": {
     "movementType": "Resisted",
     "joints": [
-      "lumbar",
       "hip",
-      "knee"
+      "knee",
+      "ankle",
+      "lumbar"
     ],
     "motions": [
+      "hip_flexion",
       "hip_extension",
-      "knee_extension"
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -4110,11 +4630,12 @@
       "shoulder"
     ],
     "motions": [
-      "lumbar_rotation"
+      "lumbar_rotation",
+      "thoracic_rotation"
     ],
     "isometric": false,
     "weightBearing": true,
-    "impact": true,
+    "impact": false,
     "chain": "closed"
   },
   "landmine-rotation": {
@@ -4125,7 +4646,9 @@
       "hip"
     ],
     "motions": [
-      "lumbar_rotation"
+      "lumbar_rotation",
+      "thoracic_rotation",
+      "hip_rotation"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -4141,7 +4664,14 @@
       "knee",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
@@ -4152,10 +4682,12 @@
     "joints": [
       "lumbar",
       "hip",
+      "knee",
       "shoulder"
     ],
     "motions": [
       "hip_flexion",
+      "knee_flexion",
       "lumbar_flexion"
     ],
     "isometric": false,
@@ -4171,8 +4703,12 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
       "hip_extension",
-      "knee_extension"
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -4187,8 +4723,14 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
       "hip_abduction",
-      "hip_extension"
+      "hip_adduction"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -4215,15 +4757,15 @@
     "movementType": "Resisted",
     "joints": [
       "hip",
-      "lumbar"
+      "knee"
     ],
     "motions": [
       "hip_extension"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "depth-jump-vertical": {
     "movementType": "Resisted",
@@ -4233,8 +4775,12 @@
       "ankle"
     ],
     "motions": [
-      "ankle_plantarflexion",
-      "knee_extension"
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -4249,9 +4795,14 @@
       "ankle"
     ],
     "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
       "ankle_plantarflexion",
-      "ankle_inversion",
-      "ankle_eversion"
+      "hip_abduction",
+      "hip_adduction"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -4266,8 +4817,14 @@
       "ankle"
     ],
     "motions": [
-      "ankle_inversion",
-      "ankle_eversion"
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -4282,8 +4839,12 @@
       "ankle"
     ],
     "motions": [
-      "ankle_plantarflexion",
-      "hip_extension"
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
     ],
     "isometric": false,
     "weightBearing": true,
@@ -4311,33 +4872,44 @@
       "knee",
       "ankle"
     ],
-    "motions": [],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": true,
     "chain": "closed"
   },
   "catch-while-turning": {
-    "movementType": "Resisted",
+    "movementType": "AROM",
     "joints": [
       "cervical",
       "ankle",
       "shoulder"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,
     "chain": "closed"
   },
   "head-turns-running": {
-    "movementType": "Resisted",
+    "movementType": "AROM",
     "joints": [
       "cervical",
       "ankle",
       "knee"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": true,
@@ -4362,11 +4934,16 @@
     "joints": [
       "wrist",
       "elbow",
-      "shoulder"
+      "shoulder",
+      "lumbar",
+      "hip"
     ],
     "motions": [
       "forearm_rotation",
-      "wrist_extension"
+      "wrist_flexion",
+      "wrist_extension",
+      "lumbar_rotation",
+      "hip_rotation"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -4384,7 +4961,7 @@
     ],
     "isometric": false,
     "weightBearing": false,
-    "impact": true,
+    "impact": false,
     "chain": "open"
   },
   "finger-band-snaps": {
@@ -4393,7 +4970,9 @@
       "hand"
     ],
     "motions": [
-      "finger_extension"
+      "finger_extension",
+      "finger_abduction",
+      "thumb_abduction"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -4406,7 +4985,11 @@
       "hand",
       "wrist"
     ],
-    "motions": [],
+    "motions": [
+      "finger_flexion",
+      "wrist_flexion",
+      "wrist_extension"
+    ],
     "isometric": true,
     "weightBearing": false,
     "impact": false,
@@ -4420,31 +5003,4239 @@
     ],
     "motions": [],
     "isometric": true,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
-    "chain": "open"
+    "chain": "closed"
   },
   "backpedal-head-turns": {
-    "movementType": "Resisted",
+    "movementType": "AROM",
     "joints": [
       "cervical",
       "ankle",
       "knee"
     ],
-    "motions": [],
+    "motions": [
+      "cervical_rotation"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": true,
     "chain": "closed"
   },
   "dribble-and-scan": {
-    "movementType": "Resisted",
+    "movementType": "AROM",
     "joints": [
       "cervical",
       "ankle",
       "shoulder"
     ],
+    "motions": [
+      "cervical_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "rolling-patterns": {
+    "movementType": "AROM",
+    "joints": [
+      "cervical",
+      "thoracic",
+      "lumbar",
+      "shoulder",
+      "hip"
+    ],
+    "motions": [
+      "cervical_flexion",
+      "cervical_rotation",
+      "thoracic_rotation",
+      "lumbar_rotation",
+      "hip_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "circumduction-at-30-flexion": {
+    "movementType": "PROM",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "seated-baps-board": {
+    "movementType": "AROM",
+    "joints": [
+      "ankle"
+    ],
+    "motions": [
+      "ankle_dorsiflexion",
+      "ankle_eversion",
+      "ankle_inversion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "rotations-on-stool": {
+    "movementType": "AROM",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "standing-hip-rotations-on-stool": {
+    "movementType": "AROM",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "open"
+  },
+  "lumbar-201": {
+    "movementType": "AAROM",
+    "joints": [
+      "lumbar"
+    ],
+    "motions": [
+      "lumbar_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "lumbar-supine-lower-trunk-rotation-01": {
+    "movementType": "AROM",
+    "joints": [
+      "lumbar",
+      "hip"
+    ],
+    "motions": [
+      "lumbar_rotation",
+      "hip_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "lumbar-standing-lumbar-extension-01": {
+    "movementType": "AROM",
+    "joints": [
+      "lumbar"
+    ],
+    "motions": [
+      "lumbar_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "elbow-standing-egypt-nerve-glide-01": {
+    "movementType": "AROM",
+    "joints": [
+      "shoulder",
+      "elbow",
+      "wrist"
+    ],
+    "motions": [
+      "elbow_flexion",
+      "wrist_extension",
+      "forearm_rotation",
+      "shoulder_abduction"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "lumbar-seated-lumbar-extension-01": {
+    "movementType": "AROM",
+    "joints": [
+      "lumbar"
+    ],
+    "motions": [
+      "lumbar_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "lumbar-standing-sidebends-01": {
+    "movementType": "AROM",
+    "joints": [
+      "lumbar"
+    ],
+    "motions": [
+      "lumbar_sidebending"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "quadruped-rock-backs": {
+    "movementType": "AROM",
+    "joints": [
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "hip_flexion",
+      "knee_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "cat-camel": {
+    "movementType": "AROM",
+    "joints": [
+      "lumbar",
+      "thoracic"
+    ],
+    "motions": [
+      "lumbar_flexion",
+      "lumbar_extension",
+      "thoracic_flexion",
+      "thoracic_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "rhythmic-stabilization-drills": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_horizontal_abduction",
+      "shoulder_horizontal_adduction",
+      "shoulder_flexion",
+      "shoulder_extension"
+    ],
+    "isometric": true,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "standing-hamstring-activation": {
+    "movementType": "Resisted",
+    "joints": [
+      "knee",
+      "hip"
+    ],
+    "motions": [
+      "knee_flexion",
+      "hip_extension"
+    ],
+    "isometric": true,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "knee-102": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "hip_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-103": {
+    "movementType": "Resisted",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "finger_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "core-modified-side-plank-hip-abduction-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar",
+      "hip"
+    ],
+    "motions": [
+      "hip_abduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "knee-104": {
+    "movementType": "Resisted",
+    "joints": [
+      "knee"
+    ],
+    "motions": [
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "hip-102": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "hip-104": {
+    "movementType": "Stretch",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "lumbar-203": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar",
+      "hip",
+      "shoulder"
+    ],
+    "motions": [
+      "hip_extension",
+      "shoulder_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "thor-103": {
+    "movementType": "Stretch",
+    "joints": [
+      "thoracic",
+      "shoulder"
+    ],
+    "motions": [
+      "thoracic_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "core-101": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar"
+    ],
     "motions": [],
+    "isometric": true,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "core-102": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar"
+    ],
+    "motions": [],
+    "isometric": true,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "hip-bridge-with-heels-on-swiss-ball-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "core-side-plank-on-elbow-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "elbow",
+      "lumbar"
+    ],
+    "motions": [],
+    "isometric": true,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "lumbar-childs-pose-stretch-01": {
+    "movementType": "Stretch",
+    "joints": [
+      "lumbar",
+      "hip",
+      "knee",
+      "shoulder"
+    ],
+    "motions": [
+      "lumbar_flexion",
+      "hip_flexion",
+      "knee_flexion",
+      "shoulder_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "core-mountain-climbers-slow-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "lumbar",
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "hip_flexion",
+      "knee_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "core-plank-on-knees-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar"
+    ],
+    "motions": [],
+    "isometric": true,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "core-standard-plank-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar"
+    ],
+    "motions": [],
+    "isometric": true,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "core-bird-dog-on-foam-roll-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar",
+      "hip",
+      "shoulder"
+    ],
+    "motions": [
+      "hip_extension",
+      "shoulder_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "core-half-kneeling-diagonal-lift-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar",
+      "thoracic",
+      "shoulder"
+    ],
+    "motions": [
+      "lumbar_rotation",
+      "thoracic_rotation",
+      "shoulder_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "core-swiss-ball-march-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar",
+      "hip"
+    ],
+    "motions": [
+      "hip_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "hip-single-leg-bridge-leg-supported-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "foot-intrinsic-strengthening-exercises-short-foot": {
+    "movementType": "Resisted",
+    "joints": [
+      "foot"
+    ],
+    "motions": [
+      "arch_doming"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "medicine-ball-drops": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "hip-hike-holds": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_abduction"
+    ],
+    "isometric": true,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "hip-hike-reps": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "pallof-press": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar"
+    ],
+    "motions": [],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "cable-column-rotation": {
+    "movementType": "Resisted",
+    "joints": [
+      "thoracic",
+      "lumbar"
+    ],
+    "motions": [
+      "thoracic_rotation",
+      "lumbar_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "gentle-hip-circles": {
+    "movementType": "AROM",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "open"
+  },
+  "cable-resisted-4-way-hip-strengthening": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_abduction",
+      "hip_extension",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "open"
+  },
+  "quadruped-hip-extension-on-bench": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "open"
+  },
+  "kb-pass-through": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "lumbar",
+      "shoulder"
+    ],
+    "motions": [
+      "hip_flexion",
+      "shoulder_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "1-2-kneeling-halos": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow",
+      "lumbar"
+    ],
+    "motions": [
+      "shoulder_flexion",
+      "shoulder_er",
+      "elbow_flexion",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "runner-s-stretch": {
+    "movementType": "Stretch",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_extension",
+      "hip_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "world-s-greatest-stretch": {
+    "movementType": "Stretch",
+    "joints": [
+      "hip",
+      "thoracic"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "thoracic_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "shoulder-taps": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow",
+      "lumbar"
+    ],
+    "motions": [],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "push-ups": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "shoulder_horizontal_adduction",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "hamstring-ball-curls": {
+    "movementType": "Resisted",
+    "joints": [
+      "knee"
+    ],
+    "motions": [
+      "knee_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "tall-kneeling-halos": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow",
+      "lumbar"
+    ],
+    "motions": [
+      "shoulder_flexion",
+      "shoulder_er",
+      "elbow_flexion",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "standing-hamstring-curl": {
+    "movementType": "Resisted",
+    "joints": [
+      "knee"
+    ],
+    "motions": [
+      "knee_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "open"
+  },
+  "hip-clamshell-with-resistance-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_abduction",
+      "hip_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hip-hip-abduction-with-resistance-loop-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_abduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "open"
+  },
+  "hip-hip-extension-with-resistance-loop-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "open"
+  },
+  "standing-hip-extension": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "open"
+  },
+  "standing-hip-flexion": {
+    "movementType": "AROM",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "open"
+  },
+  "trx-rows": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "shoulder_extension",
+      "scapular_retraction",
+      "elbow_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "closed"
+  },
+  "trx-ys": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_flexion",
+      "shoulder_abduction",
+      "scapular_retraction"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "closed"
+  },
+  "barbell-inverted-row": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "shoulder_extension",
+      "scapular_retraction",
+      "elbow_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "closed"
+  },
+  "cable-decels": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "knee-103": {
+    "movementType": "PROM",
+    "joints": [
+      "knee"
+    ],
+    "motions": [
+      "patellar_glide"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "knee-105": {
+    "movementType": "AAROM",
+    "joints": [
+      "knee",
+      "hip"
+    ],
+    "motions": [
+      "knee_flexion",
+      "hip_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hip-105": {
+    "movementType": "Stretch",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "lumbar-202": {
+    "movementType": "Stretch",
+    "joints": [
+      "lumbar",
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "lumbar_flexion",
+      "hip_flexion",
+      "knee_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "lumbar-204": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar",
+      "hip",
+      "shoulder",
+      "knee"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "shoulder_flexion",
+      "shoulder_extension",
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "lumbar-205": {
+    "movementType": "AROM",
+    "joints": [
+      "lumbar"
+    ],
+    "motions": [
+      "lumbar_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "thor-101": {
+    "movementType": "Stretch",
+    "joints": [
+      "thoracic",
+      "shoulder"
+    ],
+    "motions": [
+      "thoracic_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "thor-102": {
+    "movementType": "Stretch",
+    "joints": [
+      "thoracic"
+    ],
+    "motions": [
+      "thoracic_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "cerv-301": {
+    "movementType": "AROM",
+    "joints": [
+      "cervical"
+    ],
+    "motions": [
+      "cervical_retraction"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "cerv-302": {
+    "movementType": "Stretch",
+    "joints": [
+      "cervical"
+    ],
+    "motions": [
+      "cervical_sidebending"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "cerv-303": {
+    "movementType": "Stretch",
+    "joints": [
+      "cervical"
+    ],
+    "motions": [
+      "cervical_flexion",
+      "cervical_rotation",
+      "cervical_sidebending"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "cerv-304": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "scapular_retraction",
+      "scapular_depression"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "shld-401": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_horizontal_abduction",
+      "scapular_retraction"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "shld-402": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_er"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "shld-403": {
+    "movementType": "Stretch",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_ir"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "shld-404": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_flexion",
+      "scapular_protraction"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "elbow-101": {
+    "movementType": "Stretch",
+    "joints": [
+      "wrist"
+    ],
+    "motions": [
+      "wrist_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "elbow-103": {
+    "movementType": "Resisted",
+    "joints": [
+      "elbow",
+      "wrist"
+    ],
+    "motions": [
+      "forearm_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "ankle-101": {
+    "movementType": "Stretch",
+    "joints": [
+      "ankle"
+    ],
+    "motions": [
+      "ankle_dorsiflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "ankle-102": {
+    "movementType": "Stretch",
+    "joints": [
+      "ankle"
+    ],
+    "motions": [
+      "ankle_dorsiflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "ankle-104": {
+    "movementType": "Resisted",
+    "joints": [
+      "ankle"
+    ],
+    "motions": [
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "balance-102": {
+    "movementType": "Resisted",
+    "joints": [
+      "cervical",
+      "ankle",
+      "hip"
+    ],
+    "motions": [
+      "cervical_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "balance-103": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "ankle"
+    ],
+    "motions": [
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "knee-mini-squat-with-counter-support-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "knee-seated-hamstring-stretch-01": {
+    "movementType": "Stretch",
+    "joints": [
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "hip_flexion",
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hip-supine-gluteal-sets-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_extension"
+    ],
+    "isometric": true,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "knee-seated-table-hamstring-stretch-01": {
+    "movementType": "Stretch",
+    "joints": [
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "hip_flexion",
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "knee-squat-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "knee-forward-step-up-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "hip-side-stepping-with-resistance-at-ankles-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "hip-side-stepping-with-resistance-at-feet-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "knee-seated-inferior-patellar-glide-01": {
+    "movementType": "PROM",
+    "joints": [
+      "knee"
+    ],
+    "motions": [
+      "patellar_glide"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "lumbar-hooklying-single-knee-to-chest-stretch-01": {
+    "movementType": "Stretch",
+    "joints": [
+      "lumbar",
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "lumbar_flexion",
+      "hip_flexion",
+      "knee_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "knee-lunge-matrix-on-slider-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "knee-lateral-lunge-with-slider-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "knee-lunge-on-slider-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "knee-lunge-matrix-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "hip-long-sitting-isometric-hip-adduction-and-extension-with-ball-at-knees-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_adduction",
+      "hip_extension"
+    ],
+    "isometric": true,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hip-supine-piriformis-stretch-foot-on-ground-01": {
+    "movementType": "Stretch",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "core-standing-diagonal-chops-medicine-ball-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar",
+      "thoracic",
+      "shoulder"
+    ],
+    "motions": [
+      "lumbar_rotation",
+      "lumbar_flexion",
+      "thoracic_rotation",
+      "shoulder_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "hip-sidelying-tfl-stretch-01": {
+    "movementType": "Stretch",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_adduction",
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "knee-supine-isometric-hamstring-set-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "knee"
+    ],
+    "motions": [
+      "knee_flexion"
+    ],
+    "isometric": true,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "core-half-kneeling-diagonal-chops-medicine-ball-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar",
+      "thoracic",
+      "shoulder"
+    ],
+    "motions": [
+      "lumbar_rotation",
+      "lumbar_flexion",
+      "thoracic_rotation",
+      "shoulder_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "lumbar-full-superman-on-table-01": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar",
+      "hip",
+      "shoulder"
+    ],
+    "motions": [
+      "lumbar_extension",
+      "hip_extension",
+      "shoulder_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "cerv-seated-cervical-sidebending-arom-01": {
+    "movementType": "AROM",
+    "joints": [
+      "cervical"
+    ],
+    "motions": [
+      "cervical_sidebending"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "standing-pendulum": {
+    "movementType": "PROM",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_flexion",
+      "shoulder_extension",
+      "shoulder_abduction",
+      "shoulder_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "supine-passive-external-rotation": {
+    "movementType": "PROM",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_er"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "band-internal-rotation-at-0": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_ir"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "short-foot": {
+    "movementType": "Resisted",
+    "joints": [
+      "foot"
+    ],
+    "motions": [
+      "arch_doming"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "toe-spreading": {
+    "movementType": "AROM",
+    "joints": [
+      "foot"
+    ],
+    "motions": [
+      "toe_abduction"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "toe-curling": {
+    "movementType": "AROM",
+    "joints": [
+      "foot"
+    ],
+    "motions": [
+      "toe_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "toe-lifts": {
+    "movementType": "AROM",
+    "joints": [
+      "foot"
+    ],
+    "motions": [
+      "toe_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "towel-scrunch": {
+    "movementType": "Resisted",
+    "joints": [
+      "foot"
+    ],
+    "motions": [
+      "toe_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "great-toe-rom": {
+    "movementType": "AROM",
+    "joints": [
+      "foot"
+    ],
+    "motions": [
+      "toe_extension",
+      "toe_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "double-leg-shuttle-press": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "closed"
+  },
+  "star-drill-on-wedge": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "knee_flexion",
+      "ankle_dorsiflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "tibial-rotation": {
+    "movementType": "AROM",
+    "joints": [
+      "knee"
+    ],
+    "motions": [
+      "tibial_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "split-squat-w-wedge": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "tm-walking": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "retro-walking": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "sled-pulls": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "star-drill-on-unstable-surface": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "knee_flexion",
+      "ankle_dorsiflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "sl-romanian-deadlift-reaches": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "tandem-walking": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "db-rdls": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "toe-raises": {
+    "movementType": "Resisted",
+    "joints": [
+      "ankle"
+    ],
+    "motions": [
+      "ankle_dorsiflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "tib-bar": {
+    "movementType": "Resisted",
+    "joints": [
+      "ankle"
+    ],
+    "motions": [
+      "ankle_dorsiflexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "agility-ladder": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "mini-hops": {
+    "movementType": "Resisted",
+    "joints": [
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "ankle_plantarflexion",
+      "ankle_dorsiflexion",
+      "knee_flexion",
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "multiplanar-hops": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "3-way-hurdle-hop": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "hop-over-hurdle-in-sagittal-plane": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "hop-over-hurdle": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "lateral-shuffles": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "reactive-cutting": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "pro-agility": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "cutting-footwork-drill": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "cone-cutting": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "exxentric-squat": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "bulgarian-split": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "sled-pushes": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "sprinting-drills": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "physioball-knee-flexion": {
+    "movementType": "AAROM",
+    "joints": [
+      "knee",
+      "hip"
+    ],
+    "motions": [
+      "knee_flexion",
+      "hip_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "wall-slides": {
+    "movementType": "AAROM",
+    "joints": [
+      "knee",
+      "hip"
+    ],
+    "motions": [
+      "knee_flexion",
+      "hip_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "nu-step-and-bike": {
+    "movementType": "AROM",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "closed"
+  },
+  "gait-training-with-crutches": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "leg-press-into-physioball": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "closed"
+  },
+  "low-hurdle": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "high-hurdle": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "sidelying-shuttle-press": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "closed"
+  },
+  "dip-bar-assisted-slantboard-squat": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "kickstand-squat-on-wall": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "split-squat-isometric-holds": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "knee_extension",
+      "hip_extension"
+    ],
+    "isometric": true,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "slantboard-step-downs": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "forward-step-downs": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "kb-swings": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "rotational-deadlifts": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "lumbar"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "lumbar_rotation",
+      "hip_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "prone-lying": {
+    "movementType": "Stretch",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "bike-no-recumbent-bike": {
+    "movementType": "AROM",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "closed",
+    "name": "Upright Stationary Bike"
+  },
+  "hooklying-abd-add-holds": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip"
+    ],
+    "motions": [
+      "hip_abduction"
+    ],
+    "isometric": true,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "3-way-balance-reaches": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "knee_flexion",
+      "ankle_dorsiflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "sumo-squat": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "leg-press-machine": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "closed"
+  },
+  "arm-hangs-outside-of-the-sling": {
+    "movementType": "PROM",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "elbow_flexion",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "shoulder-doorway-isometrics-25-50": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_flexion",
+      "shoulder_extension",
+      "shoulder_er",
+      "shoulder_ir"
+    ],
+    "isometric": true,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "cross-symmetry-walk-outs": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_horizontal_abduction",
+      "scapular_retraction"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "scapular-rowing-off-of-table": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "shoulder_extension",
+      "scapular_retraction",
+      "elbow_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "band-resisted-seated-row": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "shoulder_extension",
+      "scapular_retraction",
+      "elbow_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "prone-row": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "shoulder_extension",
+      "scapular_retraction",
+      "elbow_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "wall-end-range-isometrics": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_flexion"
+    ],
+    "isometric": true,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "shoulder-press": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "shoulder_flexion",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "bent-over-rows": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "shoulder_extension",
+      "scapular_retraction",
+      "elbow_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "d2-pattern": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_flexion",
+      "shoulder_abduction",
+      "shoulder_er"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "lat-pulldown": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "shoulder_adduction",
+      "scapular_depression",
+      "elbow_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "chest-press": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "shoulder_horizontal_adduction",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "push-press": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow",
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "shoulder_flexion",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "shoulder-isometrics-in-neutral": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_flexion",
+      "shoulder_extension",
+      "shoulder_er",
+      "shoulder_ir"
+    ],
+    "isometric": true,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "arom-of-wrist-and-hand": {
+    "movementType": "AROM",
+    "joints": [
+      "wrist",
+      "hand"
+    ],
+    "motions": [
+      "wrist_flexion",
+      "wrist_extension",
+      "finger_flexion",
+      "finger_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "gait-training-with-rw": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "incline-treadmill-walking": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "eccentric-shuttle-press": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "closed"
+  },
+  "lateral-step-downs": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "modified-curl-up-mcgill": {
+    "movementType": "Resisted",
+    "joints": [
+      "thoracic",
+      "lumbar"
+    ],
+    "motions": [
+      "thoracic_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "star-drill": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "knee_flexion",
+      "ankle_dorsiflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "toe-walks": {
+    "movementType": "Resisted",
+    "joints": [
+      "ankle"
+    ],
+    "motions": [
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "split-squat": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "sled-pulls-sled-pushes": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "nu-step": {
+    "movementType": "AROM",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "closed"
+  },
+  "trx-cossack-squat": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion",
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "wall-sits": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "knee_extension",
+      "hip_extension"
+    ],
+    "isometric": true,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "arom-of-the-elbow": {
+    "movementType": "AROM",
+    "joints": [
+      "elbow"
+    ],
+    "motions": [
+      "elbow_flexion",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "lumbar-prone-press-up-on-elbows-01": {
+    "movementType": "Stretch",
+    "joints": [
+      "lumbar"
+    ],
+    "motions": [
+      "lumbar_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "marching-on-foam": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "hand-dip-blocking": {
+    "movementType": "AROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "finger_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-pip-blocking": {
+    "movementType": "AROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "finger_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-fds-isolation": {
+    "movementType": "AROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "finger_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-thumb-ip-blocking": {
+    "movementType": "AROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "thumb_flexion",
+      "thumb_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-thumb-abduction-arom": {
+    "movementType": "AROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "thumb_abduction",
+      "thumb_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-tabletop-lumbrical": {
+    "movementType": "AROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "finger_flexion",
+      "finger_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-finger-lifts-table": {
+    "movementType": "AROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "finger_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-passive-composite-flexion": {
+    "movementType": "PROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "finger_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-passive-pip-extension": {
+    "movementType": "PROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "finger_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-web-space-stretch": {
+    "movementType": "Stretch",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "thumb_abduction"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-place-and-hold-fist": {
+    "movementType": "Resisted",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "finger_flexion"
+    ],
+    "isometric": true,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-key-pinch-putty": {
+    "movementType": "Resisted",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "thumb_adduction",
+      "finger_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-tripod-pinch-putty": {
+    "movementType": "Resisted",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "thumb_opposition",
+      "finger_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-finger-adduction-putty": {
+    "movementType": "Resisted",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "finger_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-thumb-c-stability": {
+    "movementType": "Resisted",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "thumb_abduction",
+      "finger_abduction"
+    ],
+    "isometric": true,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-clothespin-pinch": {
+    "movementType": "Resisted",
+    "joints": [
+      "hand",
+      "wrist"
+    ],
+    "motions": [
+      "thumb_opposition",
+      "finger_flexion",
+      "finger_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-pick-up-small-objects": {
+    "movementType": "AROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "thumb_opposition",
+      "finger_flexion",
+      "finger_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-coin-translation": {
+    "movementType": "AROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "finger_flexion",
+      "finger_extension",
+      "thumb_opposition"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-card-turning": {
+    "movementType": "AROM",
+    "joints": [
+      "hand",
+      "wrist",
+      "elbow"
+    ],
+    "motions": [
+      "forearm_rotation",
+      "thumb_opposition",
+      "finger_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-fasteners-practice": {
+    "movementType": "AROM",
+    "joints": [
+      "hand",
+      "wrist"
+    ],
+    "motions": [
+      "thumb_opposition",
+      "finger_flexion",
+      "finger_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-nuts-bolts": {
+    "movementType": "AROM",
+    "joints": [
+      "hand",
+      "wrist"
+    ],
+    "motions": [
+      "thumb_opposition",
+      "finger_flexion",
+      "finger_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-texture-desensitization": {
+    "movementType": "PROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "none"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-sensory-reeducation": {
+    "movementType": "AROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "finger_flexion",
+      "thumb_opposition"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-overhead-fist-pump": {
+    "movementType": "AROM",
+    "joints": [
+      "hand",
+      "elbow",
+      "shoulder"
+    ],
+    "motions": [
+      "finger_flexion",
+      "finger_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-scar-massage": {
+    "movementType": "PROM",
+    "joints": [
+      "hand"
+    ],
+    "motions": [
+      "none"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "hand-mirror-therapy": {
+    "movementType": "AROM",
+    "joints": [
+      "hand",
+      "wrist"
+    ],
+    "motions": [
+      "finger_flexion",
+      "finger_extension",
+      "wrist_flexion",
+      "wrist_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "wrist-flexion-extension-arom": {
+    "movementType": "AROM",
+    "joints": [
+      "wrist"
+    ],
+    "motions": [
+      "wrist_flexion",
+      "wrist_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "wrist-dart-throwers-motion": {
+    "movementType": "AROM",
+    "joints": [
+      "wrist"
+    ],
+    "motions": [
+      "wrist_extension",
+      "wrist_flexion",
+      "wrist_deviation"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "wrist-isometric-extension": {
+    "movementType": "Resisted",
+    "joints": [
+      "wrist"
+    ],
+    "motions": [
+      "wrist_extension"
+    ],
+    "isometric": true,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "wrist-isometric-flexion": {
+    "movementType": "Resisted",
+    "joints": [
+      "wrist"
+    ],
+    "motions": [
+      "wrist_flexion"
+    ],
+    "isometric": true,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "forearm-assisted-rotation-hammer": {
+    "movementType": "Stretch",
+    "joints": [
+      "elbow",
+      "wrist"
+    ],
+    "motions": [
+      "forearm_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "wrist-weight-shift-table": {
+    "movementType": "Resisted",
+    "joints": [
+      "wrist",
+      "elbow",
+      "shoulder"
+    ],
+    "motions": [
+      "wrist_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "elbow-extension-stretch-towel": {
+    "movementType": "PROM",
+    "joints": [
+      "elbow"
+    ],
+    "motions": [
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "elbow-flexion-stretch-assisted": {
+    "movementType": "PROM",
+    "joints": [
+      "elbow"
+    ],
+    "motions": [
+      "elbow_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "median-nerve-glide-hand": {
+    "movementType": "AROM",
+    "joints": [
+      "wrist",
+      "hand"
+    ],
+    "motions": [
+      "wrist_extension",
+      "finger_extension",
+      "thumb_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "radial-nerve-glide": {
+    "movementType": "AROM",
+    "joints": [
+      "shoulder",
+      "elbow",
+      "wrist",
+      "cervical"
+    ],
+    "motions": [
+      "elbow_extension",
+      "wrist_flexion",
+      "shoulder_ir"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "shoulder-supine-flexion-arom": {
+    "movementType": "AROM",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "shoulder_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "wall-push-up": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "shoulder_horizontal_adduction",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "counter-push-up": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "shoulder_horizontal_adduction",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "quadruped-serratus-push": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder"
+    ],
+    "motions": [
+      "scapular_protraction",
+      "scapular_retraction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "chair-press-up": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow",
+      "wrist"
+    ],
+    "motions": [
+      "elbow_extension",
+      "scapular_depression"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "ue-line-touches": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow",
+      "lumbar"
+    ],
+    "motions": [
+      "shoulder_horizontal_adduction",
+      "shoulder_horizontal_abduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "diaphragmatic-breathing": {
+    "movementType": "AROM",
+    "joints": [
+      "thoracic",
+      "lumbar"
+    ],
+    "motions": [
+      "none"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "lumbar-standing-side-glide": {
+    "movementType": "AAROM",
+    "joints": [
+      "lumbar"
+    ],
+    "motions": [
+      "lumbar_sidebending"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "prone-femoral-nerve-glide": {
+    "movementType": "AROM",
+    "joints": [
+      "knee",
+      "hip"
+    ],
+    "motions": [
+      "knee_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "thor-prone-extension-lift": {
+    "movementType": "Resisted",
+    "joints": [
+      "thoracic",
+      "shoulder"
+    ],
+    "motions": [
+      "thoracic_extension",
+      "scapular_retraction"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "log-roll-bed-mobility": {
+    "movementType": "AROM",
+    "joints": [
+      "lumbar",
+      "hip",
+      "shoulder"
+    ],
+    "motions": [
+      "hip_flexion",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "couch-stretch": {
+    "movementType": "Stretch",
+    "joints": [
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "hip_extension",
+      "knee_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "spanish-squat-hold": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee"
+    ],
+    "motions": [
+      "knee_extension",
+      "hip_extension"
+    ],
+    "isometric": true,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "knee-to-wall-ankle-mobility": {
+    "movementType": "AROM",
+    "joints": [
+      "ankle",
+      "knee"
+    ],
+    "motions": [
+      "ankle_dorsiflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "bent-knee-calf-raise": {
+    "movementType": "Resisted",
+    "joints": [
+      "ankle"
+    ],
+    "motions": [
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "plantar-fascia-heel-raise": {
+    "movementType": "Resisted",
+    "joints": [
+      "ankle",
+      "foot"
+    ],
+    "motions": [
+      "ankle_plantarflexion",
+      "toe_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "shuttle-double-leg-jump": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_extension",
+      "knee_extension",
+      "ankle_plantarflexion",
+      "hip_flexion",
+      "knee_flexion",
+      "ankle_dorsiflexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": true,
+    "chain": "closed"
+  },
+  "staggered-stance-weight-shift": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "ankle_dorsiflexion",
+      "hip_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "four-square-stepping": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "hip_abduction",
+      "hip_adduction"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "stair-training": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "floor-to-stand-transfer": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "shoulder"
+    ],
+    "motions": [
+      "hip_extension",
+      "knee_extension",
+      "hip_flexion",
+      "knee_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "walking-program": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "walking-dual-task": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "work-floor-to-waist-lift": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "lumbar",
+      "shoulder"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "work-waist-to-shoulder-lift": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow",
+      "lumbar"
+    ],
+    "motions": [
+      "shoulder_flexion",
+      "elbow_flexion",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "work-pivot-lift": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "lumbar"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "hip_rotation",
+      "knee_flexion",
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "work-box-carry": {
+    "movementType": "Resisted",
+    "joints": [
+      "lumbar",
+      "hip",
+      "knee",
+      "shoulder",
+      "elbow"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "work-overhead-tolerance": {
+    "movementType": "Resisted",
+    "joints": [
+      "shoulder",
+      "elbow",
+      "wrist",
+      "hand"
+    ],
+    "motions": [
+      "shoulder_flexion",
+      "elbow_extension"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "work-low-level-tolerance": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "work-ladder-climb": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle",
+      "shoulder"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": false,
+    "chain": "closed"
+  },
+  "work-tool-simulation": {
+    "movementType": "Resisted",
+    "joints": [
+      "hand",
+      "wrist",
+      "elbow"
+    ],
+    "motions": [
+      "forearm_rotation",
+      "finger_flexion"
+    ],
+    "isometric": false,
+    "weightBearing": false,
+    "impact": false,
+    "chain": "open"
+  },
+  "carioca": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_abduction",
+      "hip_adduction",
+      "hip_rotation"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "running-build-ups": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_flexion",
+      "hip_extension",
+      "knee_flexion",
+      "knee_extension",
+      "ankle_dorsiflexion",
+      "ankle_plantarflexion"
+    ],
+    "isometric": false,
+    "weightBearing": true,
+    "impact": true,
+    "chain": "closed"
+  },
+  "reactive-multidirectional-step": {
+    "movementType": "Resisted",
+    "joints": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "motions": [
+      "hip_abduction",
+      "hip_flexion",
+      "knee_flexion",
+      "ankle_dorsiflexion"
+    ],
     "isometric": false,
     "weightBearing": true,
     "impact": false,

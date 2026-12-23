@@ -367,6 +367,10 @@
       if (!re.test(t)) return;
       if (word === "rotation") { keys.push(joint + "_er", joint + "_ir", joint + "_rotation"); return; }
       keys.push(joint + "_" + word);
+      // The December 2026 audit tags pull-aparts, T raises, and push-ups with horizontal
+      // abduction or adduction. A plain abduction or adduction restriction still covers them
+      // (conservative: this can only block more, never less).
+      if (word === "abduction" || word === "adduction") keys.push(joint + "_horizontal_" + word);
     });
     return keys;
   }

@@ -20,6 +20,11 @@ const byName = name => {
   if (!ex) throw new Error("catalog missing " + name);
   return ex;
 };
+const byId = id => {
+  const ex = catalog.find(e => e.id === id);
+  if (!ex) throw new Error("catalog missing " + id);
+  return ex;
+};
 const evaluateText = (text, ex, side) => {
   const a = H.analyzeProtocolText(text);
   return H.evaluateExercise(ex, a.rules, { surgicalSide: a.side, surgicalJoint: a.surgery && a.surgery.joint }, side);
@@ -74,7 +79,7 @@ test("'RCR PROM only' blocks active shoulder flexion, allows PROM/pendulum", () 
   assert.strictEqual(evaluateText(text, byName("Wand Shoulder Flexion")).status, "block");
   assert.strictEqual(evaluateText(text, byName("Standing Scaption (Full Can)")).status, "block");
   assert.strictEqual(evaluateText(text, byName("Standing Pendulum")).status, "ok");
-  assert.strictEqual(evaluateText(text, byName("Supine Passive External Rotation")).status, "ok");
+  assert.strictEqual(evaluateText(text, byId("supine-passive-external-rotation")).status, "ok");
   assert.strictEqual(evaluateText(text, byName("Ankle Pumps")).status, "ok");
 });
 
@@ -132,7 +137,7 @@ test("Qualified restrictions warn instead of over-blocking (registry false posit
   const rcr = "Rotator cuff repair. No resisted elbow flex, shoulder flex, or supination horizontal adduction.";
   assert.notStrictEqual(evaluateText(rcr, byName("Band External Rotation at 0° with Towel Roll")).status, "block");
   // Duration-qualified avoidance is a caution.
-  assert.strictEqual(evaluateText("Avoid standing and walking for a prolonged period.", byName("Standing Heel Raise (Double to Single Leg)")).status, "warn");
+  assert.strictEqual(evaluateText("Avoid standing and walking for a prolonged period.", byId("ankle-104")).status, "warn");
   // Mid-sentence "without" describes a progression; leading "without" still prohibits.
   assert.notStrictEqual(evaluateText("Begin in CAM boot > shoe with wedge > shoe without wedges.", byName("Squat")).status, "block");
   assert.strictEqual(evaluateText("Without squats for 6 weeks.", byName("Squat")).status, "block");
@@ -151,7 +156,8 @@ test("Qualified restrictions warn instead of over-blocking (registry false posit
 test("Every exercise has a structured movementType and joint list", () => {
   catalog.forEach(e => {
     assert.ok(H.MOVEMENT_TYPES.includes(e.movementType), e.id + " movementType");
-    assert.ok(Array.isArray(e.joints) && e.joints.length, e.id + " joints");
+    // Eye-only drills (pursuit, saccades, convergence) move no joint, per the December 2026 clinical audit.
+    assert.ok(Array.isArray(e.joints) && (e.joints.length || e.exerciseType === "Vestibular"), e.id + " joints");
     assert.strictEqual(e.type, ["Stretch", "PROM"].includes(e.movementType) ? "stretch" : "strength", e.id + " type");
   });
   assert.strictEqual(byName("Standing Pendulum").movementType, "PROM");
@@ -403,6 +409,28 @@ test("Shared codes: only well-formed codes reach the online database", async () 
   assert.ok(!C.CODE_RE.test("PW-AB") && !C.CODE_RE.test("ab12cd") && !C.CODE_RE.test("PW-AB12CD34X"));
   assert.ok(/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(C.CONFIG.url));
   assert.ok(/^sb_publishable_/.test(C.CONFIG.key), "only the public key belongs in the repo");
+});
+
+test("Abduction and adduction restrictions still cover horizontal abduction and adduction", () => {
+  // Pull-aparts and push-ups are tagged with horizontal motions after the December 2026 audit.
+  const pullApart = byId("shld-401");
+  const pushUp = byId("push-ups");
+  assert.ok(pullApart.motions.includes("shoulder_horizontal_abduction"));
+  assert.ok(pushUp.motions.includes("shoulder_horizontal_adduction"));
+  assert.strictEqual(evaluateText("No resisted shoulder abduction.", pullApart).status, "block");
+  assert.strictEqual(evaluateText("No resisted horizontal adduction of the shoulder.", pushUp).status, "block");
+  assert.strictEqual(evaluateText("No resisted shoulder abduction.", byId("elbow-bicep-curl-dumbbell")).status, "ok");
+});
+
+test("Retired duplicates stay in the file, hidden, and point to an active exercise", () => {
+  const retired = catalog.filter(e => e.retired);
+  assert.strictEqual(retired.length, 31);
+  const ids = new Set(catalog.map(e => e.id));
+  retired.forEach(e => {
+    const keep = catalog.find(x => x.id === e.replaced_by);
+    assert.ok(keep && !keep.retired, e.id + " replaced_by " + e.replaced_by);
+  });
+  registry.forEach(p => (p.exercise_ids || []).forEach(id => assert.ok(!catalog.find(e => e.id === id).retired, p.id + " uses retired " + id)));
 });
 
 test("Goal lists split by line, or by sentence for a paragraph", () => {

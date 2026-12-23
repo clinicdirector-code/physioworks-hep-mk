@@ -876,7 +876,9 @@
   <script src="scripts/reasoning-ui.js"></script>
   <script>
     // --- 1. Exercise Catalog State & Loader ---
-    let catalogData = [];
+    let catalogData = [];      // active exercises: library, search, dictation, Round Out
+    let allExerciseData = [];  // every record, including retired ones, for lookups by id
+    let retiredToActive = {};  // retired id -> the exercise that replaced it (December 2026 audit)
 
     let protocolRegistry = [];
     let clinicTemplates = [];
@@ -1452,7 +1454,11 @@
       try {
         const response = await fetch('./exercises.json', { cache: 'no-store' });
         if (!response.ok) throw new Error("Network response was not ok");
-        catalogData = await response.json();
+        allExerciseData = await response.json();
+        // Retired duplicates stay in the file so old links, saved programs, and templates still open.
+        retiredToActive = {};
+        allExerciseData.forEach(e => { if (e.retired && e.replaced_by) retiredToActive[e.id] = e.replaced_by; });
+        catalogData = allExerciseData.filter(e => !e.retired);
       } catch (err) {
         console.warn("Using bundled fallback catalog.");
         catalogData = [
@@ -1611,7 +1617,7 @@
       const p = HEPSafety.decodeCompactProgram(compact);
       const presets = clinicalDirectivePresets || [];
       const directives = (p.directiveIds || []).map(id => presets.find(x => x.id === id)).filter(Boolean).map(x => directiveString(x)).concat(p.customDirectives || []);
-      const byId = new Map(catalogData.map(e => [e.id, e]));
+      const byId = new Map((allExerciseData.length ? allExerciseData : catalogData).map(e => [e.id, e]));
       const exercises = (p.exercises || []).map((item, i) => {
         const t = byId.get(item.id) || {};
         return {
@@ -2373,6 +2379,7 @@
                 ${window.PWPhases ? PWPhases.badge(ex.phase) : ""}
                 <h3 class="text-[15px] font-semibold tracking-[-0.012em] text-pw-ink leading-snug"><button type="button" class="text-left hover:text-blue-700 hover:underline underline-offset-2" onclick="openExerciseDetail('${ex.id}')" title="View this exercise">${escapeHtml(ex.name)}</button></h3>
                 ${typeBadge}
+                ${ex.precautions ? `<span class="pw-tag pw-tag-warn text-[10px]" title="${escapeHtml(ex.precautions)}">Check precautions</span>` : ""}
                 ${ex.starter ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STARTER</span>` : ''}
                 ${safetyBadge}
               </div>
@@ -2429,7 +2436,7 @@
 
     // --- 4c. Exercise detail view ---
     function openExerciseDetail(exerciseId) {
-      const ex = catalogData.find(e => e.id === exerciseId);
+      const ex = catalogData.find(e => e.id === exerciseId) || allExerciseData.find(e => e.id === exerciseId);
       if (!ex) return;
       let modal = document.getElementById("exerciseDetailModal");
       if (!modal) {
@@ -2459,6 +2466,7 @@
           <div class="px-5 pt-4 grid ${ownedDrawingFrames(ex).length > 1 ? "grid-cols-2" : "grid-cols-1"} gap-2">${exerciseFigureTags(ex, "w-full max-h-[320px] rounded-lg border border-[#E4E8F1]", 4 / 3)}</div>
           <div class="px-5 py-4 space-y-3">
             ${safety.status !== "ok" ? `<p class="text-[12.5px] ${safety.status === "block" ? "text-red-800 font-semibold" : "text-amber-800"}">${safety.status === "block" ? "Blocked" : "Caution"}: ${escapeHtml(reasons.map(reasonText).join(" "))}</p>` : ""}
+            ${ex.precautions ? `<div class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2"><p class="panel-label mb-0.5" style="color:#92400E">Precautions (clinician only, not on the handout)</p><p class="text-[12.5px] text-amber-900 leading-relaxed">${escapeHtml(ex.precautions)}</p></div>` : ""}
             <div>
               <p class="panel-label mb-1">Instructions</p>
               <ul class="list-disc pl-5 space-y-1 text-[13.5px] text-pw-ink leading-relaxed">${(ex.cues || []).map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
@@ -2683,6 +2691,8 @@
 
     // --- 5. Active Program Management ---
     function addToProgram(exerciseId, sideOverride = "Bilateral", dosePresetId = null, renderNow = true, opts = {}) {
+      // An old template or link may name a retired duplicate: use the exercise that replaced it.
+      if (retiredToActive[exerciseId]) exerciseId = retiredToActive[exerciseId];
       const template = catalogData.find(e => e.id === exerciseId);
       if (!template) return null;
       // Safety gate: every add path (catalog, protocol, dictation, templates) passes through here.
@@ -2930,7 +2940,7 @@
 
     function applySavedExercise(saved, skipped) {
       const side = saved.side || "Bilateral";
-      const inCatalog = saved.id && saved.id !== "custom" && catalogData.some(e => e.id === saved.id);
+      const inCatalog = saved.id && saved.id !== "custom" && (catalogData.some(e => e.id === saved.id) || !!retiredToActive[saved.id]);
       let item = inCatalog ? addToProgram(saved.id, side, null, false, { skipped, override: saved.override }) : null;
       if (inCatalog && !item) return null;
       if (!item) {

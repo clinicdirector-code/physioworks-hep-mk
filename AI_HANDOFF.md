@@ -18,6 +18,18 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Completed Today
 
+### 2026-12-23 (clinical audit applied, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
+
+- **Staff clinical audit applied** (Exercise Library Clinical Audit, December 22, 2026). All 2,101 field changes matched the current library before applying. 574 exercises changed (139 stage moves, motions, joints, weight-bearing, chain, impact, isometric, types, doses, frequencies, 18 names, 27 cue sets, aliases, tags). Profile fields go through `scripts/catalog_overrides_2026_12.json` so `classify_catalog.js --check` stays clean; one pinned name in the classifier (Upright Stationary Bike) is overridden there.
+- **New exercises:** 69 from the staff audit (hand therapy and OT, wrist and elbow, push-up progression, spine, lower body, balance, work rehab, running) and Reactive Multidirectional Step from the AI review. Library 608 to 647 active. Stage totals 151, 176, 137, 103, 29, 40, 11.
+- **Retired:** 31 duplicates stay in `exercises.json` with `retired: true` and `replaced_by`. The builder hides them (library, search, dictation, Round Out) but `addToProgram` maps a retired id to its replacement, and `allExerciseData` keeps them for lookups. Protocols were remapped (53 references).
+- **Precautions:** new clinician-only `precautions` field on 164 exercises (staff Section D, new exercises, three AI safety notes). Shown in the detail view and as a "Check precautions" tag on library cards. Not on handouts or the patient page.
+- **Safety engine (`hep-safety.js`, needs Karl's 1-tap):** abduction and adduction restrictions now also match `*_horizontal_abduction` and `*_horizontal_adduction`, which the audit introduced. Conservative; tests added.
+- **Not applied:** `needsReview` on changed records (it would hide them from Round Out and add cautions), hold_sec to seconds (S5), schema proposals S1 to S10 beyond the new motion values and precautions.
+- **Decisions for the clinician:** `docs/audit-decisions-2026-12.md` (11 staff vs AI disagreements, staff open questions, app decisions).
+- **Translations:** 353 new or changed strings in es, ru, uk. **Drawings:** 70 new prompts in `docs/asset_batches/batch_22_dec_2026_clinical_audit.md`; brief, gaps, and queue updated (387 active exercises need drawings).
+- **Checks:** `tests/run.js` 36/36. Browser suite 12/13 (QR library blocked by the sandbox). The AI workbook was a first-pass triage (74 rows); the audit brief PDF holds instructions only.
+
 ### 2026-12-23 (pre-testing review, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
 
 - **Drawing brief.** New `docs/grok-drawing-brief.md`: 325 drawings (6 redraws, 319 new) in priority order (redraws, protocol or Starter 50 exercises, phases 1 to 3, phases 4 to 7) with style rules, file names, delivery steps, and which batch file holds each prompt.
@@ -194,6 +206,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 - **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` or `phase_max` that is wrong.
 - **UptimeRobot keep-alive:** clinician to create the monitor (address in `docs/database_plan.md`). Shared codes verified live; Karl's 1-tap before this reaches `main`.
+- **Audit decisions:** answer `docs/audit-decisions-2026-12.md` (staff vs AI disagreements and open questions).
 - **Clinician review of exercise types:** check the Type column in `docs/exercise_phases.md`; only 19 exercises are tagged eccentric, by design (eccentric focus only).
 - **Clinician review of patient goals:** `criteria_patient` in `protocols.json` rewrites Dr. Carson's criteria for patients; a clinician should confirm the wording matches each test.
 - **324 drawings needed** (319 new exercises, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md`, `batch_20_dec_2026_review_2.md`, and `batch_21_dec_2026_phase7.md`.
