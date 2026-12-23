@@ -214,7 +214,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 - **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` or `phase_max` that is wrong.
 - **UptimeRobot keep-alive:** clinician to create the monitor (address in `docs/database_plan.md`). Shared codes verified live; Karl's 1-tap before this reaches `main`.
-- **Audit decisions:** answered 2026-12-23. Remaining: whether the bikes should be open chain despite the ACL phase 1 block.
+- **Audit decisions:** answered 2026-12-23, including keeping the bikes closed chain.
 - **Clinician review of exercise types:** check the Type column in `docs/exercise_phases.md`; only 19 exercises are tagged eccentric, by design (eccentric focus only).
 - **Clinician review of patient goals:** `criteria_patient` in `protocols.json` rewrites Dr. Carson's criteria for patients; a clinician should confirm the wording matches each test.
 - **324 drawings needed** (319 new exercises, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md`, `batch_20_dec_2026_review_2.md`, and `batch_21_dec_2026_phase7.md`.

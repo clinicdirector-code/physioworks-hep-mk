@@ -25,7 +25,7 @@ Reviewed by the clinic director (PT). Applied unless marked otherwise.
 | Piriformis stretch, foot on ground | Both versions are fine | No change |
 | Accelerated Jumps | Retire into Squat Jump | No change (already retired) |
 | Back Extension Holds and Back Extensions | Open chain | Chain set to open |
-| NuStep and stationary bikes | Open chain; beginner exercises | NuStep moved to phase 1. **Kept closed chain:** as open chain, the safety check refused the bike in ACL phase 1 ("Avoid active knee extension 40-0"). Closed chain gives a caution there instead. Say so if you want open chain and accept the override |
+| NuStep and stationary bikes | Open chain; beginner exercises | NuStep moved to phase 1. **Kept closed chain:** as open chain, the safety check refused the bike in ACL phase 1 ("Avoid active knee extension 40-0"). Closed chain gives a caution there instead. Confirmed by the clinic director: keep closed chain |
 | Phase filter | Show the phase and everything easier, with an option for only that phase | Done: a phase shows that phase or easier; an "Only this phase" box shows only exercises that start there |
 | Needs review | Its own field with a reason | New `reviewNote` field, shown as a "Needs review" tag and in the detail view; "Needs review" filter under More filters |
 | K (Keep it up) | No new exercises | No change |
