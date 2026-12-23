@@ -6,7 +6,7 @@ Sources: the staff clinical audit (Exercise Library Clinical Audit, December 22,
 
 | Change | Count |
 |---|---|
-| Exercises changed (stage, motions, joints, weight-bearing, chain, impact, isometric, type, dose, frequency, names, cues, aliases, tags) | 574 |
+| Exercises changed (stage, motions, joints, weight-bearing, chain, impact, isometric, type, dose, frequency, names, cues, aliases, tags) | 574 (three single-field changes held, see section 0) |
 | Stage moves | 139 (122 earlier, 17 later) |
 | New exercises from the staff audit (hand therapy, OT, wrist and elbow, push-up progression, spine, lower body, balance, work rehab, running) | 69 |
 | New exercise from the AI review (Reactive Multidirectional Step; the only AI proposal that was not a duplicate) | 1 |
@@ -17,6 +17,16 @@ Sources: the staff clinical audit (Exercise Library Clinical Audit, December 22,
 Library: 608 to 647 active exercises. Stage totals now: 1: 151, 2: 176, 3: 137, 4: 103, 5: 29, 6: 40, 7: 11.
 
 Retired exercises stay in `exercises.json` with `"retired": true` and `"replaced_by"`, so old patient links, saved programs, and templates still open. Adding a retired exercise from an old template adds its replacement.
+
+## 0. Staff audit changes that conflict with Dr. Carson's protocols (held, decide first)
+
+With these three staff changes, the safety engine refused to add the exercise when a clinician loads the protocol phase that lists it. They are held at their old values so the protocols load whole. The staff tags are anatomically accurate; the problem is that the engine reads one yes or no field and a list of motions without knowing the range or which leg.
+
+| Exercise | Staff change (held) | Protocol it breaks | Options |
+|---|---|---|---|
+| Standing Pendulum | Add shoulder extension, abduction, adduction to the motions | Rotator Cuff Repair phases 1 and 2 ("No extension or horizontal abduction") | Keep held (pendulum filed as flexion only), or apply and accept that pendulums need an override in RCR |
+| Shoulder Doorway Isometrics (25 to 50% Effort) | Replace the generic shoulder_isometric tag with flexion, extension, ER and IR | Rotator Cuff Repair phase 2 ("No resisted ... shoulder flex" and "No extension") | Keep held, apply and accept the block, or change which isometric directions that RCR phase uses |
+| Standing Hamstring Curl | Weight-bearing true (done standing) | MPFL Reconstruction and Tibial Plateau Fracture phase 1 ("NWB w/ crutches") | Keep held (the surgical leg swings free while the patient stands on the other leg), or apply and accept the block. A limb-specific weight-bearing field (S4) would settle it. |
 
 ## 1. Where the staff audit and the AI review disagree
 

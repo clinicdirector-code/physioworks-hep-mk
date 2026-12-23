@@ -5804,7 +5804,7 @@
       "knee_flexion"
     ],
     "isometric": false,
-    "weightBearing": true,
+    "weightBearing": false,
     "impact": false,
     "chain": "open"
   },
@@ -6639,10 +6639,7 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_flexion",
-      "shoulder_extension",
-      "shoulder_abduction",
-      "shoulder_adduction"
+      "shoulder_flexion"
     ],
     "isometric": false,
     "weightBearing": false,
@@ -7690,10 +7687,7 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_flexion",
-      "shoulder_extension",
-      "shoulder_er",
-      "shoulder_ir"
+      "shoulder_isometric"
     ],
     "isometric": true,
     "weightBearing": false,
