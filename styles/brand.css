@@ -179,6 +179,7 @@ body {
   }
   .pw-tag-block { background: #B91C1C; color: #FFFFFF; }
   .pw-tag-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+  .pw-tag-review { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; }
   .pw-tag-info { background: var(--pw-blue-50); color: var(--pw-blue); border: 1px solid var(--pw-blue-100); }
 
   /* Icon buttons (close, reorder, remove) */

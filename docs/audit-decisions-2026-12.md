@@ -2,6 +2,37 @@
 
 Sources: the staff clinical audit (Exercise Library Clinical Audit, December 22, 2026), the AI review workbook (PT/OT Exercise Library Audit Workbook), and the audit brief both followed (Comprehensive PT/OT Exercise Library Clinical Audit and Development). The staff audit was applied as the primary source. Every one of its 2,101 field changes matched the current library exactly before it was applied.
 
+## Clinician decisions (December 23, 2026)
+
+Reviewed by the clinic director (PT). Applied unless marked otherwise.
+
+| Item | Decision | What changed |
+|---|---|---|
+| Push-Ups | Advanced strength training | Stays in phase 4 (Expand the Load), above Wall Push-Up (2) and Counter Push-Up (3) |
+| Pull-Ups | Final level | Phase 7 |
+| Standing Pendulum | Fine: circles and swings, not true end-range motion | Stays tagged as flexion only, so RCR phases 1 and 2 keep it |
+| Shoulder Doorway Isometrics | Do all directions when isometrics start; skip any direction a protocol restricts | Tagged flexion, extension, ER and IR (staff values). Safety check now gives a caution naming the direction to skip instead of a block. Phase stays 2 (Dr. Carson) |
+| Standing Hamstring Curl | Fine under a weight-bearing restriction if done standing on the other leg; otherwise use another hamstring exercise | Weight-bearing true (staff). Safety check now cautions "only if the patient stands on the other leg" for standing exercises whose working leg is free (open chain), instead of blocking |
+| Straight Leg Raise | Stage 1 | No change |
+| Terminal Knee Extension (Band) | Closed chain | No change |
+| Split Squat Isometric Holds | Expand the Load | Phase 4 |
+| Eccentric Shuttle Press | Easier, like a Total Gym | Phase 2 |
+| Single-Leg Hop for Distance | Stage 7 | No change |
+| Plyometric Push-Up | Stage 6 | No change |
+| Rows 7 to 11 (putty, rice bucket, heavy band neck, Epley and Semont, near-far pursuit) | Staff version is fine | No change. Heavy band neck, Self-Epley, and Semont carry a Needs review note |
+| Bird Dog on Foam Roll | Hands and knees on the roll; an advanced bird dog | New instructions; phase 4 |
+| Cross Symmetry Walk Outs | Arms stay still while stepping | New instructions |
+| Piriformis stretch, foot on ground | Both versions are fine | No change |
+| Accelerated Jumps | Retire into Squat Jump | No change (already retired) |
+| Back Extension Holds and Back Extensions | Open chain | Chain set to open |
+| NuStep and stationary bikes | Open chain; beginner exercises | NuStep moved to phase 1. **Kept closed chain:** as open chain, the safety check refused the bike in ACL phase 1 ("Avoid active knee extension 40-0"). Closed chain gives a caution there instead. Say so if you want open chain and accept the override |
+| Phase filter | Show the phase and everything easier, with an option for only that phase | Done: a phase shows that phase or easier; an "Only this phase" box shows only exercises that start there |
+| Needs review | Its own field with a reason | New `reviewNote` field, shown as a "Needs review" tag and in the detail view; "Needs review" filter under More filters |
+| K (Keep it up) | No new exercises | No change |
+| Exercise types | Add Functional | New Functional type on 12 exercises: the 8 work rehab tasks, stair practice, getting up from the floor, log roll to sit, and buttons and zippers |
+| Clinician precautions | Clinician only | No change |
+| Safety engine changes | Signed off by the clinic director (PT) | Horizontal abduction and adduction matching; free-leg standing caution; partial isometric caution. Karl still approves the merge into his repository (AGENTS.md) |
+
 ## What was applied
 
 | Change | Count |

@@ -889,6 +889,7 @@
     // --- 2. Reactive State ---
     let currentFilter = 'all';
     let currentPhaseFilter = 0; // 0 = every phase
+    let phaseOnly = false;      // true: only exercises that start in the chosen phase
     let currentTypeFilter = ""; // "" = every type
     const currentFocusFilters = new Set(); // all selected must match
     let focusFiltersOpen = false;
@@ -1757,6 +1758,7 @@
       { key: "plyo", label: "Plyometric and agility", title: "Hops, jumps, throws, cutting, and sprint work", test: e => e.exerciseType === "Plyometric and agility" },
       { key: "gait", label: "Gait and cardio", title: "Walking, assistive devices, bike, and treadmill", test: e => e.exerciseType === "Gait and cardio" },
       { key: "vestibular", label: "Vestibular", title: "Gaze, eye movement, habituation, and repositioning", test: e => e.exerciseType === "Vestibular" },
+      { key: "functional", label: "Functional", title: "Task practice: lifting, carrying, stairs, transfers, dressing, work tasks", test: e => e.exerciseType === "Functional" },
       { key: "isometric", label: "Isometric", group: "contraction", title: "Strengthening holds with no joint movement", test: e => e.contraction === "isometric" },
       { key: "concentric", label: "Concentric", group: "contraction", title: "Strengthening where the muscle shortens to lift (standard lift and lower)", test: e => e.contraction === "concentric" },
       { key: "eccentric", label: "Eccentric", group: "contraction", title: "Eccentric focus: slow lowering, step-downs, landing, and deceleration", test: e => e.contraction === "eccentric" }
@@ -1770,7 +1772,8 @@
       { key: "wb", label: "Weight-bearing", test: e => !!e.weightBearing },
       { key: "openchain", label: "Open chain", test: e => e.chain === "open" },
       { key: "closedchain", label: "Closed chain", test: e => e.chain === "closed" },
-      { key: "impact", label: "Impact", test: e => !!e.impact }
+      { key: "impact", label: "Impact", test: e => !!e.impact },
+      { key: "review", label: "Needs review", test: e => !!e.reviewNote }
     ];
 
     // "Resistance · Eccentric", "Active ROM", "Plyometric and agility · Eccentric"
@@ -1990,7 +1993,14 @@
       if (!wrap || !window.PWPhases) return;
       const chips = [`<button type="button" onclick="setPhaseFilter(0)" aria-pressed="${currentPhaseFilter === 0}" class="phase-filter phase-filter-all${currentPhaseFilter === 0 ? " active" : ""}">All phases</button>`]
         .concat(PWPhases.PHASES.map(p => `<button type="button" onclick="setPhaseFilter(${p.n})" aria-pressed="${currentPhaseFilter === p.n}" title="${escapeHtml(PWPhases.title(p.n))}" style="--ph:${p.color}" class="phase-filter${currentPhaseFilter === p.n ? " active" : ""}"><span class="pw-phase-num" style="--ph:${p.color}">${p.n}</span>${escapeHtml(p.short)}</button>`));
-      wrap.innerHTML = `<span class="pw-eyebrow mr-1">Phase</span>` + chips.join("");
+      wrap.innerHTML = `<span class="pw-eyebrow mr-1">Phase</span>` + chips.join("")
+        + (currentPhaseFilter ? `<label class="inline-flex items-center gap-1.5 ml-1 text-[12px] font-semibold text-pw-ink-2"><input type="checkbox" class="pw-check" ${phaseOnly ? "checked" : ""} onchange="setPhaseOnly(this.checked)"> Only this phase</label>` : "");
+    }
+
+    function setPhaseOnly(on) {
+      phaseOnly = !!on;
+      renderPhaseFilter();
+      renderCatalog();
     }
 
     function setPhaseFilter(n) {
@@ -2292,7 +2302,9 @@
 
       let hiddenBlocked = 0;
       const filtered = catalogData.filter(item => {
-        if (currentPhaseFilter && !exerciseFitsPhase(item, currentPhaseFilter)) return false;
+        // An exercise is filed at its earliest phase and stays available after that:
+        // a phase shows that phase and everything easier, or only that phase when the box is ticked.
+        if (currentPhaseFilter && (phaseOnly ? Number(item.phase) !== currentPhaseFilter : !(Number(item.phase) <= currentPhaseFilter))) return false;
         if (!exerciseMatchesTypeFilters(item)) return false;
         const matchesCategory = (currentFilter === 'all') ||
                                 (currentFilter === 'starter' && item.starter) ||
@@ -2317,7 +2329,7 @@
       if (countLabel) {
         const scoped = currentSearchTerm || currentFilter !== "all" || currentPhaseFilter || currentTypeFilter || currentFocusFilters.size;
         countLabel.textContent = currentPhaseFilter
-          ? `${filtered.length} fit phase ${currentPhaseFilter} · ${startHere} start there`
+          ? (phaseOnly ? `${filtered.length} start in phase ${currentPhaseFilter}` : `${filtered.length} at phase ${currentPhaseFilter} or easier · ${startHere} start there`)
           : scoped
             ? `${filtered.length} of ${catalogData.length} exercises`
             : `${catalogData.length - hiddenBlocked} exercises`;
@@ -2380,6 +2392,7 @@
                 <h3 class="text-[15px] font-semibold tracking-[-0.012em] text-pw-ink leading-snug"><button type="button" class="text-left hover:text-blue-700 hover:underline underline-offset-2" onclick="openExerciseDetail('${ex.id}')" title="View this exercise">${escapeHtml(ex.name)}</button></h3>
                 ${typeBadge}
                 ${ex.precautions ? `<span class="pw-tag pw-tag-warn text-[10px]" title="${escapeHtml(ex.precautions)}">Check precautions</span>` : ""}
+                ${ex.reviewNote ? `<span class="pw-tag pw-tag-review text-[10px]" title="${escapeHtml(ex.reviewNote)}">Needs review</span>` : ""}
                 ${ex.starter ? `<span class="frost-chip text-[10px] font-semibold px-1.5 py-0.5">STARTER</span>` : ''}
                 ${safetyBadge}
               </div>
@@ -2466,6 +2479,7 @@
           <div class="px-5 pt-4 grid ${ownedDrawingFrames(ex).length > 1 ? "grid-cols-2" : "grid-cols-1"} gap-2">${exerciseFigureTags(ex, "w-full max-h-[320px] rounded-lg border border-[#E4E8F1]", 4 / 3)}</div>
           <div class="px-5 py-4 space-y-3">
             ${safety.status !== "ok" ? `<p class="text-[12.5px] ${safety.status === "block" ? "text-red-800 font-semibold" : "text-amber-800"}">${safety.status === "block" ? "Blocked" : "Caution"}: ${escapeHtml(reasons.map(reasonText).join(" "))}</p>` : ""}
+            ${ex.reviewNote ? `<div class="rounded-lg border border-violet-200 bg-violet-50 px-3 py-2"><p class="panel-label mb-0.5" style="color:#5B21B6">Needs review</p><p class="text-[12.5px] text-violet-900 leading-relaxed">${escapeHtml(ex.reviewNote)}</p></div>` : ""}
             ${ex.precautions ? `<div class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2"><p class="panel-label mb-0.5" style="color:#92400E">Precautions (clinician only, not on the handout)</p><p class="text-[12.5px] text-amber-900 leading-relaxed">${escapeHtml(ex.precautions)}</p></div>` : ""}
             <div>
               <p class="panel-label mb-1">Instructions</p>

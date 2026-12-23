@@ -24,7 +24,7 @@ Every exercise in `exercises.json` has `phase` (the first COMEBACK phase it fits
 
 Please mark any you would place differently. Change `phase`, `phase_max`, `exerciseType`, or `contraction` in `exercises.json`; nothing else needs to change.
 
-## Starts in phase 1: Calm and protect (151)
+## Starts in phase 1: Calm and protect (152)
 
 | Exercise | Body areas | Type | Fits phases | Set from |
 |---|---|---|---|---|
@@ -93,6 +93,7 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Heel Slide | Knee | Assisted ROM | 1 to 3 | Dr. Carson |
 | Long Arc Quad | Knee | Active ROM | 1 to 6 | Dr. Carson |
 | Long-Sitting Heel Slide with Towel | Knee | Assisted ROM | 1 to 2 | new |
+| NuStep | Knee, Hip, Ankle | Gait and cardio | 1 to 4 | Dr. Carson |
 | Physioball Knee Flexion | Knee | Assisted ROM | 1 to 2 | Dr. Carson |
 | Prone Knee Extension Hang | Knee | Passive ROM | 1 to 3 | Dr. Carson |
 | Quad Set with Towel Roll | Knee | Resistance · Isometric | 1 to 3 | Dr. Carson |
@@ -114,7 +115,7 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Child's Pose Stretch | Low back | Stretch | 1 to 4 | judgment |
 | Child's Pose with Side Bend | Low back | Stretch | 1 to 4 | new |
 | Hooklying Single Knee to Chest Stretch | Low back | Stretch | 1 to 4 | judgment |
-| Log Roll to Sit | Low back, Hip | Active ROM | 1 to 3 | staff audit (new) |
+| Log Roll to Sit | Low back, Hip | Functional | 1 to 3 | staff audit (new) |
 | Pelvic Tilt | Low back | Active ROM | 1 to 3 | judgment |
 | Prone Press-Up (McKenzie Extension) | Low back | Assisted ROM | 1 to 4 | judgment |
 | Prone Press-Up on Elbows | Low back | Stretch | 1 to 4 | judgment |
@@ -276,11 +277,11 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Supine Piriformis Stretch, Knee to Opposite Shoulder | Hip | Stretch | 2 to 5 | new |
 | Walking Program | Hip, Knee, Ankle, Whole body | Gait and cardio | 2 to 4 | staff audit (new) |
 | Double-Leg Shuttle Press | Knee | Resistance · Concentric | 2 to 4 | new |
+| Eccentric Shuttle Press | Knee | Resistance · Eccentric | 2 to 7 | staff audit |
 | Feet Together On Foam | Knee, Ankle, Balance | Balance | 2 to 5 | staff audit |
 | Knee Bend Stretch on Step | Knee | Assisted ROM | 2 to 3 | Dr. Carson |
 | Low Hurdle Step-Overs | Knee, Hip | Gait and cardio | 2 to 4 | Dr. Carson |
 | Mini Squat with Counter Support | Knee, Hip, Ankle | Resistance · Concentric | 2 to 5 | staff audit |
-| NuStep | Knee, Hip, Ankle | Gait and cardio | 2 to 4 | Dr. Carson |
 | Prone Hamstring Curl | Knee | Resistance · Concentric | 2 to 5 | staff audit |
 | Prone Quad Stretch | Knee | Stretch | 2 to 5 | Dr. Carson |
 | Quadruped Rock Backs | Knee, Hip | Active ROM | 2 to 5 | Dr. Carson |
@@ -290,7 +291,7 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Seated Table Hamstring Stretch | Knee | Stretch | 2 to 5 | judgment |
 | Sit to Stand | Knee, Hip, Ankle | Resistance · Concentric | 2 to 4 | new |
 | Squat with Chair Touch | Knee, Hip, Ankle | Resistance · Concentric | 2 to 4 | new |
-| Stair Climbing Practice | Knee, Hip, Ankle, Balance | Gait and cardio | 2 to 4 | staff audit (new) |
+| Stair Climbing Practice | Knee, Hip, Ankle, Balance | Functional | 2 to 4 | staff audit (new) |
 | Standing Hamstring Activation | Knee | Resistance · Isometric | 2 to 6 | staff audit |
 | Standing Hamstring Curl | Knee | Resistance · Concentric | 2 to 3 | staff audit |
 | Standing Hamstring Stretch on Step | Knee | Stretch | 2 to 5 | new |
@@ -361,7 +362,7 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Supine to Long Sitting Habituation | Vestibular, Balance | Vestibular | 2 to 4 | new |
 | VOR Cancellation, Seated | Vestibular, Balance | Vestibular | 2 to 4 | new |
 
-## Starts in phase 3: Move well (137)
+## Starts in phase 3: Move well (134)
 
 | Exercise | Body areas | Type | Fits phases | Set from |
 |---|---|---|---|---|
@@ -381,13 +382,12 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | 3-Way Balance Reach | Balance, Ankle | Balance | 3 to 5 | new |
 | Forward T Balance | Balance, Hip, Knee, Ankle | Balance | 3 to 6 | staff audit |
 | Four-Square Stepping | Balance, Hip, Knee, Ankle | Balance | 3 to 5 | staff audit (new) |
-| Getting Up from the Floor | Balance, Hip, Knee, Whole body | Resistance · Concentric | 3 to 5 | staff audit (new) |
+| Getting Up from the Floor | Balance, Hip, Knee, Whole body | Functional | 3 to 5 | staff audit (new) |
 | Semi-Tandem Corner Balance, Eyes Closed | Balance, Ankle, Hip | Balance | 3 to 5 | new |
 | Tandem Romberg Stance with Head Turns | Balance, Ankle | Balance | 3 to 5 | Dr. Carson |
 | Tandem Stance on Foam | Balance, Ankle, Hip | Balance | 3 to 5 | new |
 | Tandem Stance, Eyes Closed | Balance, Ankle, Hip | Balance | 3 to 5 | new |
 | Walking While Counting | Balance, Hip, Ankle | Gait and cardio | 3 to 5 | staff audit (new) |
-| Bird Dog on Foam Roll | Core, Balance, Low back | Resistance · Concentric | 3 to 5 | judgment |
 | Cable Column Rotation | Core, Low back | Resistance · Concentric | 3 to 4 | staff audit |
 | Half-Kneeling Diagonal Chops with Medicine Ball | Core, Knee, Ankle, Low back | Resistance · Concentric | 3 to 5 | judgment |
 | Half-Kneeling Diagonal Lift with Resistance | Core, Low back | Resistance · Concentric | 3 to 5 | judgment |
@@ -405,11 +405,11 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Radial and Ulnar Deviation with Hammer | Elbow/Wrist | Resistance · Concentric | 3 to 5 | new |
 | Wrist Curl (Flexion) with Dumbbell | Elbow/Wrist | Resistance · Concentric | 3 to 5 | new |
 | Wrist Extension with Dumbbell | Elbow/Wrist | Resistance · Concentric | 3 to 5 | new |
-| Buttons, Zippers and Ties Practice | Hand | Active ROM | 3 to 5 | staff audit (new) |
+| Buttons, Zippers and Ties Practice | Hand | Functional | 3 to 5 | staff audit (new) |
 | Clothespin Pinch and Place | Hand, Elbow/Wrist | Resistance · Concentric | 3 to 5 | staff audit (new) |
 | Coin Palm to Fingertip | Hand | Active ROM | 3 to 5 | staff audit (new) |
 | Nuts and Bolts Assembly | Hand, Elbow/Wrist | Active ROM | 3 to 5 | staff audit (new) |
-| Tool Turning Practice | Hand, Elbow/Wrist | Resistance · Concentric | 3 to 5 | staff audit (new) |
+| Tool Turning Practice | Hand, Elbow/Wrist | Functional | 3 to 5 | staff audit (new) |
 | Back Extension Holds (45 Degree Bench) | Hip | Resistance · Isometric | 3 to 5 | Dr. Carson |
 | Back Extensions (45 Degree Bench) | Hip | Resistance · Concentric | 3 to 5 | Dr. Carson |
 | Backward Monster Walks | Hip | Resistance · Concentric | 3 to 5 | new |
@@ -437,11 +437,10 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Standing Hip Adduction with Band | Hip | Resistance · Concentric | 3 to 5 | new |
 | Sumo Squat | Hip, Knee, Ankle | Resistance · Concentric | 3 to 6 | staff audit |
 | World’s Greatest Stretch | Hip | Stretch | 3 to 7 | staff audit |
-| Eccentric Shuttle Press | Knee | Resistance · Eccentric | 3 to 7 | staff audit |
 | Forward Step Up | Knee, Hip, Ankle | Resistance · Concentric | 3 to 6 | Dr. Carson |
 | High Hurdle Step-Overs | Knee, Hip, Ankle | Gait and cardio | 3 to 4 | staff audit |
 | Incline Treadmill Walking | Knee, Ankle | Gait and cardio | 3 to 6 | staff audit |
-| Kneeling and Crouching Tolerance | Knee, Hip, Whole body | Resistance · Concentric | 3 to 5 | staff audit (new) |
+| Kneeling and Crouching Tolerance | Knee, Hip, Whole body | Functional | 3 to 5 | staff audit (new) |
 | Lateral Step Downs | Knee, Hip, Ankle | Resistance · Eccentric | 3 to 7 | staff audit |
 | Leg Press Machine | Knee | Resistance · Concentric | 3 to 7 | staff audit |
 | Long Arc Quad with Ankle Weight | Knee | Resistance · Concentric | 3 to 5 | new |
@@ -451,7 +450,6 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Single-Leg Shuttle Press | Knee | Resistance · Concentric | 3 to 5 | Dr. Carson |
 | Spanish Squat Hold | Knee, Hip | Resistance · Isometric | 3 to 5 | staff audit (new) |
 | Split Squat | Knee, Hip, Ankle | Resistance · Concentric | 3 to 7 | staff audit |
-| Split Squat Isometric Holds | Knee, Hip, Ankle | Resistance · Isometric | 3 to 7 | staff audit |
 | Split Squat with Wedge | Knee, Hip, Ankle | Resistance · Concentric | 3 to 5 | Dr. Carson |
 | Squat | Knee, Hip, Ankle | Resistance · Concentric | 3 to 6 | Dr. Carson |
 | Standing Hamstring Curl with Ankle Weight | Knee | Resistance · Concentric | 3 to 5 | new |
@@ -474,7 +472,7 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Cross Symmetry Walk Outs | Shoulder | Resistance · Concentric | 3 to 4 | staff audit |
 | I, Y, T Wall Slides | Shoulder | Resistance · Concentric | 3 to 5 | Dr. Carson |
 | Kneeling Chest and Lat Stretch on Chair | Shoulder | Stretch | 3 to 6 | new |
-| Overhead Reach Tolerance | Shoulder, Neck | Resistance · Concentric | 3 to 5 | staff audit (new) |
+| Overhead Reach Tolerance | Shoulder, Neck | Functional | 3 to 5 | staff audit (new) |
 | Prone Row on Incline Bench | Shoulder | Resistance · Concentric | 3 to 5 | Dr. Carson |
 | Prone T Raise (Horizontal Abduction) | Shoulder | Resistance · Concentric | 3 to 5 | new |
 | Prone W Raise | Shoulder | Resistance · Concentric | 3 to 5 | new |
@@ -503,7 +501,7 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Walking with Head Nods | Vestibular, Balance | Vestibular | 3 to 5 | new |
 | Walking with Head Turns | Vestibular, Balance | Vestibular | 3 to 5 | new |
 
-## Starts in phase 4: Expand the load (103)
+## Starts in phase 4: Expand the load (104)
 
 | Exercise | Body areas | Type | Fits phases | Set from |
 |---|---|---|---|---|
@@ -521,13 +519,14 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Tandem Stance on Foam, Eyes Closed | Balance, Ankle, Hip | Balance | 4 to 6 | new |
 | Ab Wheel Rollout from Knees | Core, Low back | Resistance · Concentric | 4 to 7 | staff audit |
 | Bear Crawl | Core, Hip, Knee, Low back, Shoulder, Whole body | Resistance · Concentric | 4 to 7 | staff audit |
+| Bird Dog on Foam Roll | Core, Balance, Low back | Resistance · Concentric | 4 to 5 | judgment |
 | Farmer Walks | Core, Hip, Knee, Ankle, Low back | Resistance · Concentric | 4 to 6 | Dr. Carson |
-| Front Box Carry | Core, Low back, Whole body | Resistance · Concentric | 4 to 6 | staff audit (new) |
+| Front Box Carry | Core, Low back, Whole body | Functional | 4 to 6 | staff audit (new) |
 | Half-Kneeling Halos | Core, Low back, Shoulder | Resistance · Concentric | 4 to 6 | Dr. Carson |
 | Hanging Knee Raise | Core, Low back | Resistance · Concentric | 4 to 7 | staff audit |
 | Kettlebell Pass-Through | Core, Low back | Resistance · Concentric | 4 to 6 | Dr. Carson |
 | Landmine Rotation | Core, Hip, Low back | Resistance · Concentric | 4 to 7 | staff audit |
-| Lift and Turn with Feet | Core, Low back, Hip | Resistance · Concentric | 4 to 6 | staff audit (new) |
+| Lift and Turn with Feet | Core, Low back, Hip | Functional | 4 to 6 | staff audit (new) |
 | Loaded Carry Medley | Core, Hip, Knee, Ankle, Low back, Whole body | Resistance · Concentric | 4 to 7 | staff audit |
 | Pallof Press with Rotation | Core, Low back | Resistance · Concentric | 4 to 6 | new |
 | Plank with Arm Reach | Core, Low back, Shoulder | Resistance · Concentric | 4 to 6 | new |
@@ -577,9 +576,10 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Sled Pulls | Knee | Resistance · Concentric | 4 to 6 | Dr. Carson |
 | Sled Pushes | Knee | Resistance · Concentric | 4 to 7 | staff audit |
 | Sled Pushes and Pulls | Knee | Resistance · Concentric | 4 to 6 | Dr. Carson |
-| Step Ladder Climbing | Knee, Hip, Ankle, Shoulder, Balance | Resistance · Concentric | 4 to 6 | staff audit (new) |
+| Split Squat Isometric Holds | Knee, Hip, Ankle | Resistance · Isometric | 4 to 7 | staff audit |
+| Step Ladder Climbing | Knee, Hip, Ankle, Shoulder, Balance | Functional | 4 to 6 | staff audit (new) |
 | Weighted Step-Up | Knee, Hip, Ankle | Resistance · Concentric | 4 to 6 | new |
-| Floor to Waist Box Lift | Low back, Hip, Knee, Whole body | Resistance · Concentric | 4 to 6 | staff audit (new) |
+| Floor to Waist Box Lift | Low back, Hip, Knee, Whole body | Functional | 4 to 6 | staff audit (new) |
 | Standing Side Bend with Dumbbell | Low back | Resistance · Concentric | 4 to 6 | new |
 | Trap Bar Deadlift | Low back, Hip, Knee | Resistance · Concentric | 4 to 7 | staff audit |
 | Band Neck Isometric Walkouts | Neck | Resistance · Isometric | 4 to 6 | new |
@@ -595,7 +595,6 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Lat Pulldown | Shoulder | Resistance · Concentric | 4 to 6 | Dr. Carson |
 | Overhead Carry | Shoulder, Hip, Knee, Ankle, Whole body | Resistance · Concentric | 4 to 7 | staff audit |
 | Prone Y, T, I, W | Shoulder | Resistance · Concentric | 4 to 6 | Dr. Carson |
-| Pull-Ups | Shoulder | Resistance · Concentric | 4 to 7 | staff audit |
 | Push Ups | Shoulder | Resistance · Concentric | 4 to 7 | staff audit |
 | Reactive Band External Rotation Hold | Shoulder | Resistance · Isometric | 4 to 6 | new |
 | Reactive Band Internal Rotation Hold | Shoulder | Resistance · Isometric | 4 to 6 | new |
@@ -604,7 +603,7 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Standing Band External Rotation at 90 Degrees | Shoulder | Resistance · Concentric | 4 to 6 | new |
 | TRX Rows | Shoulder | Resistance · Concentric | 4 to 6 | Dr. Carson |
 | TRX Ys | Shoulder | Resistance · Concentric | 4 to 7 | staff audit |
-| Waist to Shoulder Shelf Lift | Shoulder, Core, Whole body | Resistance · Concentric | 4 to 6 | staff audit (new) |
+| Waist to Shoulder Shelf Lift | Shoulder, Core, Whole body | Functional | 4 to 6 | staff audit (new) |
 | Backward Walking Gaze Stabilization | Vestibular, Balance | Vestibular | 4 to 6 | new |
 | Ball Toss with Eye Tracking While Walking | Vestibular, Balance | Vestibular | 4 to 6 | new |
 | Narrow Stance, Eyes Closed, with Head Nods | Vestibular, Balance | Vestibular | 4 to 6 | new |
@@ -690,7 +689,7 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Head Turns While Jogging | Vestibular, Balance | Vestibular | 6 to 7 | staff audit |
 | Turn and Catch | Vestibular, Balance | Vestibular | 6 to 7 | staff audit |
 
-## Starts in phase 7: Compete (11)
+## Starts in phase 7: Compete (12)
 
 | Exercise | Body areas | Type | Fits phases | Set from |
 |---|---|---|---|---|
@@ -705,3 +704,4 @@ Please mark any you would place differently. Change `phase`, `phase_max`, `exerc
 | Triple Hop for Distance | Knee, Hip, Ankle, Balance | Plyometric and agility | 7 | new |
 | Interval Throwing Program | Shoulder | Plyometric and agility | 7 | new |
 | Overhead Sport Swing Progression | Shoulder | Resistance · Concentric | 7 | new |
+| Pull-Ups | Shoulder | Resistance · Concentric | 7 | staff audit |

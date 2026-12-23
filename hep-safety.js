@@ -588,7 +588,14 @@
           if (overlap === null || !rule.joint) { add("warn", rule, "Motion restriction with an unstated joint; confirm."); break; }
           if (!overlap) break;
           if (rule.kind === "no_resisted_motion" && type !== "Resisted") break;
-          if (motionHit && (rule.motions || []).length) add(rule.severity, rule, (rule.motions || []).join("/").replace(/_/g, " ") + " is restricted.");
+          if (motionHit && (rule.motions || []).length) {
+            // A multi-direction isometric (for example doorway isometrics) can still be done in the
+            // directions the restriction does not name: caution, and say which direction to skip.
+            const named = rule.motions.filter(m => profile.motions.includes(m));
+            const others = profile.motions.filter(m => m.startsWith(rule.joint + "_") && !rule.motions.includes(m));
+            if (profile.isometric && others.length) add("warn", rule, "Isometric in several directions: skip " + named.join("/").replace(/_/g, " ") + ".");
+            else add(rule.severity, rule, (rule.motions || []).join("/").replace(/_/g, " ") + " is restricted.");
+          }
           else if (motionUnknown) add("warn", rule, "Motion for this exercise is unclear; confirm it avoids the restricted motion.");
           break;
         }
@@ -603,7 +610,12 @@
           if (overlap && (motionHit || motionUnknown)) add("warn", rule, "ROM limit applies" + (rule.limit != null ? " (" + rule.limit + "°)" : "") + "; keep within the limit.");
           break;
         case "nwb":
-          if (profile.weightBearing && (overlap || rule.joint === "lower")) add("block", rule, "Weight-bearing exercise while non-weight bearing.");
+          if (profile.weightBearing && (overlap || rule.joint === "lower")) {
+            // Open chain + weight-bearing (standing hip and hamstring work): the working leg swings free
+            // and the other leg holds the weight, so it can be done standing on the non-surgical leg.
+            if (profile.chain === "open") add("warn", rule, "Standing exercise with the working leg free: only if the patient stands on the other leg, with support.");
+            else add("block", rule, "Weight-bearing exercise while non-weight bearing.");
+          }
           break;
         case "limited_wb":
           if (profile.weightBearing && (overlap || rule.joint === "lower")) add("warn", rule, "Weight-bearing exercise under a limited weight-bearing order.");

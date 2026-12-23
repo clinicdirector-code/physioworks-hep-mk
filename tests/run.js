@@ -393,7 +393,7 @@ test("Every protocol phase with criteria has plain-language patient goals, trans
 });
 
 test("Every exercise has one exercise type, and every strengthening exercise has a contraction", () => {
-  const TYPES = ["Passive ROM", "Assisted ROM", "Active ROM", "Stretch", "Resistance", "Balance", "Plyometric and agility", "Gait and cardio", "Vestibular"];
+  const TYPES = ["Passive ROM", "Assisted ROM", "Active ROM", "Stretch", "Resistance", "Balance", "Plyometric and agility", "Gait and cardio", "Vestibular", "Functional"];
   catalog.forEach(e => {
     assert.ok(TYPES.includes(e.exerciseType), e.id + " has type " + e.exerciseType);
     if (e.exerciseType === "Resistance") assert.ok(["isometric", "concentric", "eccentric"].includes(e.contraction), e.id + " has no contraction");
@@ -420,6 +420,18 @@ test("Abduction and adduction restrictions still cover horizontal abduction and 
   assert.strictEqual(evaluateText("No resisted shoulder abduction.", pullApart).status, "block");
   assert.strictEqual(evaluateText("No resisted horizontal adduction of the shoulder.", pushUp).status, "block");
   assert.strictEqual(evaluateText("No resisted shoulder abduction.", byId("elbow-bicep-curl-dumbbell")).status, "ok");
+});
+
+test("Free-leg standing work and partial isometrics get a caution, not a block", () => {
+  const nwb = "NWB w/ crutches for 6 weeks.";
+  assert.strictEqual(evaluateText(nwb, byId("standing-hamstring-curl")).status, "warn");
+  assert.strictEqual(evaluateText(nwb, byId("knee-squat-01")).status, "block");
+  const rcr = "No resisted elbow flex, shoulder flex, or supination horizontal adduction";
+  const doorway = byId("shoulder-doorway-isometrics-25-50");
+  assert.ok(doorway.isometric && doorway.motions.length > 1);
+  const v = evaluateText(rcr, doorway);
+  assert.strictEqual(v.status, "warn");
+  assert.ok(v.reasons.some(r => /skip shoulder flexion/.test(r.why || r.text || "")), "names the direction to skip");
 });
 
 test("Retired duplicates stay in the file, hidden, and point to an active exercise", () => {

@@ -3028,6 +3028,12 @@ PWI18N.register("es", {
 "Reactive Multidirectional Step": "Paso reactivo en varias direcciones",
 "Stand near a counter with your feet comfortably apart": "Párese cerca de una encimera con los pies cómodamente separados",
 "When a partner calls a direction, take one quick step that way and return to the starting position": "Cuando un compañero diga una dirección, dé un paso rápido hacia ese lado y vuelva a la posición inicial",
-"Keep your steps controlled and use the counter if you need it": "Mantenga los pasos controlados y use la encimera si la necesita"
+"Keep your steps controlled and use the counter if you need it": "Mantenga los pasos controlados y use la encimera si la necesita",
+"Get on your hands and knees with your hands and knees on the foam roll, so you have to balance": "Colóquese en cuatro puntos con las manos y las rodillas sobre el rodillo de espuma, de modo que tenga que mantener el equilibrio",
+"Reach one arm forward and the opposite leg back until they are level with your trunk": "Estire un brazo hacia adelante y la pierna contraria hacia atrás hasta que queden a la altura del tronco",
+"Move slowly, keep your hips level, and do not let your low back sag": "Muévase despacio, mantenga la cadera nivelada y no deje que la parte baja de la espalda se hunda",
+"Hold a band handle in each hand with the bands crossing in front of you, arms in the position your therapist shows": "Sostenga una manija de banda en cada mano con las bandas cruzadas delante de usted, con los brazos en la posición que le muestre su terapeuta",
+"Keep your arms still and step back slowly to add tension": "Mantenga los brazos quietos y dé pasos hacia atrás despacio para aumentar la tensión",
+"Step forward again with control. Keep your shoulders down and your back straight": "Vuelva a dar pasos hacia adelante con control. Mantenga los hombros abajo y la espalda recta"
 }
 });

@@ -3030,6 +3030,12 @@ PWI18N.register("uk", {
 "Reactive Multidirectional Step": "Реактивний крок у різних напрямках",
 "Stand near a counter with your feet comfortably apart": "Станьте біля стільниці, стопи зручно розставлені",
 "When a partner calls a direction, take one quick step that way and return to the starting position": "Коли партнер називає напрямок, зробіть один швидкий крок туди й поверніться у вихідне положення",
-"Keep your steps controlled and use the counter if you need it": "Кроки контрольовані, тримайтеся за стільницю, якщо потрібно"
+"Keep your steps controlled and use the counter if you need it": "Кроки контрольовані, тримайтеся за стільницю, якщо потрібно",
+"Get on your hands and knees with your hands and knees on the foam roll, so you have to balance": "Станьте рачки так, щоб руки й коліна були на пінному валику і треба було утримувати рівновагу",
+"Reach one arm forward and the opposite leg back until they are level with your trunk": "Витягніть одну руку вперед, а протилежну ногу назад до рівня тулуба",
+"Move slowly, keep your hips level, and do not let your low back sag": "Рухайтеся повільно, тримайте таз рівно й не давайте попереку провисати",
+"Hold a band handle in each hand with the bands crossing in front of you, arms in the position your therapist shows": "Тримайте по ручці стрічки в кожній руці, стрічки перехрещені перед вами, руки в положенні, яке покаже терапевт",
+"Keep your arms still and step back slowly to add tension": "Руки нерухомі, повільно крокуйте назад, щоб збільшити натяг",
+"Step forward again with control. Keep your shoulders down and your back straight": "Під контролем ступіть назад уперед. Плечі опущені, спина пряма"
 }
 });

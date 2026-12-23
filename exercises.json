@@ -5580,7 +5580,7 @@
     ],
     "type": "strength",
     "starter": false,
-    "phase": 3,
+    "phase": 4,
     "phase_max": 5,
     "default_dosing": {
       "sets": 3,
@@ -5589,9 +5589,9 @@
       "frequency": "3x/week"
     },
     "cues": [
-      "Rest the shins or hands on the roll as directed and find a tall spine",
-      "Reach the opposite arm and leg until they are level with the trunk",
-      "Move slowly and do not let the low back sag"
+      "Get on your hands and knees with your hands and knees on the foam roll, so you have to balance",
+      "Reach one arm forward and the opposite leg back until they are level with your trunk",
+      "Move slowly, keep your hips level, and do not let your low back sag"
     ],
     "photos": [
       "assets/core-bird-dog-on-foam-roll-01.webp",
@@ -10903,7 +10903,7 @@
     ],
     "type": "strength",
     "starter": false,
-    "phase": 3,
+    "phase": 4,
     "phase_max": 7,
     "default_dosing": {
       "sets": 3,
@@ -14398,7 +14398,10 @@
       "shoulder"
     ],
     "motions": [
-      "shoulder_isometric"
+      "shoulder_flexion",
+      "shoulder_extension",
+      "shoulder_er",
+      "shoulder_ir"
     ],
     "isometric": true,
     "weightBearing": false,
@@ -14424,9 +14427,9 @@
       "frequency": "3x/week"
     },
     "cues": [
-      "Hold a band handle in each hand with the bands crossing in front of you",
-      "Step back to add tension, then open your arms out to the sides",
-      "Return slowly and keep your shoulders down and your back straight"
+      "Hold a band handle in each hand with the bands crossing in front of you, arms in the position your therapist shows",
+      "Keep your arms still and step back slowly to add tension",
+      "Step forward again with control. Keep your shoulders down and your back straight"
     ],
     "photos": [
       "assets/cross-symmetry-walk-outs.webp",
@@ -16621,7 +16624,7 @@
     ],
     "type": "strength",
     "starter": false,
-    "phase": 3,
+    "phase": 2,
     "phase_max": 7,
     "default_dosing": {
       "sets": 3,
@@ -17448,7 +17451,7 @@
     ],
     "type": "strength",
     "starter": false,
-    "phase": 2,
+    "phase": 1,
     "phase_max": 4,
     "default_dosing": {
       "sets": 1,
@@ -17817,7 +17820,7 @@
       "knee_flexion"
     ],
     "isometric": false,
-    "weightBearing": false,
+    "weightBearing": true,
     "impact": false,
     "chain": "open",
     "needsReview": false
@@ -29162,6 +29165,7 @@
       "bodyweight"
     ],
     "precautions": "Screen for cervical instability, vertebral artery signs and spinal cord symptoms before use. Clinician-directed only: confirm the affected ear and canal and give the written handout before assigning (staff and AI review).",
+    "reviewNote": "The ear side and canal are not recorded. Assign only with the written handout after a clinic trial.",
     "exerciseType": "Vestibular",
     "movementType": "PROM",
     "joints": [
@@ -29222,6 +29226,7 @@
       "bodyweight"
     ],
     "precautions": "Screen for cervical instability, vertebral artery signs and spinal cord symptoms before use. Clinician-directed only: confirm the affected ear and canal and give the written handout before assigning (staff and AI review).",
+    "reviewNote": "The ear side and canal are not recorded. Assign only with the written handout after a clinic trial.",
     "exerciseType": "Vestibular",
     "movementType": "PROM",
     "joints": [
@@ -33810,7 +33815,7 @@
     ],
     "type": "strength",
     "starter": false,
-    "phase": 4,
+    "phase": 7,
     "phase_max": 7,
     "default_dosing": {
       "sets": 4,
@@ -34435,6 +34440,7 @@
       "neck pain"
     ],
     "precautions": "Clinician-supervised. Not a generic home exercise: set a light load and clear stop rules, or use low-load neck isometrics instead (AI review).",
+    "reviewNote": "AI review: may not be safe as a general home exercise. Confirm the load, supervision, and stop rules.",
     "exerciseType": "Resistance",
     "contraction": "concentric",
     "movementType": "Resisted",
@@ -37038,9 +37044,10 @@
       "mobility",
       "non-weight-bearing",
       "bench or table",
-      "dexterity"
+      "dexterity",
+      "functional"
     ],
-    "exerciseType": "Active ROM",
+    "exerciseType": "Functional",
     "movementType": "AROM",
     "joints": [
       "hand",
@@ -38531,7 +38538,7 @@
       "post-op",
       "functional"
     ],
-    "exerciseType": "Active ROM",
+    "exerciseType": "Functional",
     "movementType": "AROM",
     "joints": [
       "lumbar",
@@ -39055,7 +39062,7 @@
       "functional",
       "step"
     ],
-    "exerciseType": "Gait and cardio",
+    "exerciseType": "Functional",
     "movementType": "Resisted",
     "joints": [
       "hip",
@@ -39110,7 +39117,6 @@
     ],
     "tags": [
       "strength",
-      "concentric",
       "weight-bearing",
       "closed chain",
       "fall prevention",
@@ -39118,8 +39124,7 @@
       "functional"
     ],
     "precautions": "First few times with a therapist present.",
-    "exerciseType": "Resistance",
-    "contraction": "concentric",
+    "exerciseType": "Functional",
     "movementType": "Resisted",
     "joints": [
       "hip",
@@ -39293,7 +39298,6 @@
     ],
     "tags": [
       "strength",
-      "concentric",
       "weight-bearing",
       "closed chain",
       "box",
@@ -39302,8 +39306,7 @@
       "work rehab"
     ],
     "precautions": "Use the load from the job demands or the FCE, not a default.",
-    "exerciseType": "Resistance",
-    "contraction": "concentric",
+    "exerciseType": "Functional",
     "movementType": "Resisted",
     "joints": [
       "hip",
@@ -39356,7 +39359,6 @@
     ],
     "tags": [
       "strength",
-      "concentric",
       "non-weight-bearing",
       "open chain",
       "box",
@@ -39365,8 +39367,7 @@
       "work rehab"
     ],
     "precautions": "Rotator cuff repair: only after strengthening is cleared.",
-    "exerciseType": "Resistance",
-    "contraction": "concentric",
+    "exerciseType": "Functional",
     "movementType": "Resisted",
     "joints": [
       "shoulder",
@@ -39417,7 +39418,6 @@
     ],
     "tags": [
       "strength",
-      "concentric",
       "weight-bearing",
       "closed chain",
       "box",
@@ -39426,8 +39426,7 @@
       "functional",
       "work rehab"
     ],
-    "exerciseType": "Resistance",
-    "contraction": "concentric",
+    "exerciseType": "Functional",
     "movementType": "Resisted",
     "joints": [
       "hip",
@@ -39480,7 +39479,6 @@
     ],
     "tags": [
       "strength",
-      "concentric",
       "weight-bearing",
       "closed chain",
       "box",
@@ -39489,8 +39487,7 @@
       "work rehab"
     ],
     "precautions": "Match distance and load to the job.",
-    "exerciseType": "Resistance",
-    "contraction": "concentric",
+    "exerciseType": "Functional",
     "movementType": "Resisted",
     "joints": [
       "lumbar",
@@ -39543,15 +39540,13 @@
     ],
     "tags": [
       "strength",
-      "concentric",
       "non-weight-bearing",
       "open chain",
       "standing",
       "functional",
       "work rehab"
     ],
-    "exerciseType": "Resistance",
-    "contraction": "concentric",
+    "exerciseType": "Functional",
     "movementType": "Resisted",
     "joints": [
       "shoulder",
@@ -39602,7 +39597,6 @@
     ],
     "tags": [
       "strength",
-      "concentric",
       "weight-bearing",
       "closed chain",
       "kneeling",
@@ -39610,8 +39604,7 @@
       "work rehab"
     ],
     "precautions": "Knee replacement: confirm kneeling is allowed.",
-    "exerciseType": "Resistance",
-    "contraction": "concentric",
+    "exerciseType": "Functional",
     "movementType": "Resisted",
     "joints": [
       "hip",
@@ -39665,7 +39658,6 @@
     ],
     "tags": [
       "strength",
-      "concentric",
       "weight-bearing",
       "closed chain",
       "step",
@@ -39673,8 +39665,7 @@
       "work rehab"
     ],
     "precautions": "In the clinic only, with a therapist guarding.",
-    "exerciseType": "Resistance",
-    "contraction": "concentric",
+    "exerciseType": "Functional",
     "movementType": "Resisted",
     "joints": [
       "hip",
@@ -39728,7 +39719,6 @@
     ],
     "tags": [
       "strength",
-      "concentric",
       "non-weight-bearing",
       "open chain",
       "grip strength",
@@ -39736,8 +39726,7 @@
       "work rehab"
     ],
     "precautions": "Tendon repair or fracture: only after resistance is cleared.",
-    "exerciseType": "Resistance",
-    "contraction": "concentric",
+    "exerciseType": "Functional",
     "movementType": "Resisted",
     "joints": [
       "hand",

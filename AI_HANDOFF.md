@@ -18,6 +18,13 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Completed Today
 
+### 2026-12-23 (clinician decisions on the audit, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
+
+- **Decisions recorded** at the top of `docs/audit-decisions-2026-12.md`. Pull-Ups phase 7; Push-Ups stays 4; Split Squat Isometric Holds 4; Eccentric Shuttle Press 2; NuStep 1; Bird Dog on Foam Roll new cues and phase 4; Cross Symmetry Walk Outs new cues (arms still); back extensions open chain. Bikes stay closed chain (open chain made the engine block the bike in ACL phase 1).
+- **Safety engine (`hep-safety.js`), signed off by the clinic director (PT); Karl approves the merge:** (1) a non-weight-bearing order gives a caution, not a block, for weight-bearing open-chain exercises (standing work with the working leg free; 13 exercises), and (2) a multi-direction isometric gets a caution naming the direction to skip when a restriction names only some of its directions. Standing Hamstring Curl is weight-bearing again and Doorway Isometrics carry all four directions; protocol conflicts 0 blocked, 50 caution.
+- **Builder:** phase filter now shows that phase and easier, with an "Only this phase" box (phase_max no longer filters the library). New `reviewNote` field with a "Needs review" tag, detail-view note, and filter (3 exercises). New Functional exercise type (12 exercises).
+- **Checks:** `tests/run.js` 37/37 (new: free-leg caution, partial isometric caution). Browser suite 12/13 (QR library blocked by the sandbox).
+
 ### 2026-12-23 (clinical audit applied, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
 
 - **Staff clinical audit applied** (Exercise Library Clinical Audit, December 22, 2026). All 2,101 field changes matched the current library before applying. 574 exercises changed (139 stage moves, motions, joints, weight-bearing, chain, impact, isometric, types, doses, frequencies, 18 names, 27 cue sets, aliases, tags). Profile fields go through `scripts/catalog_overrides_2026_12.json` so `classify_catalog.js --check` stays clean; one pinned name in the classifier (Upright Stationary Bike) is overridden there.
@@ -207,7 +214,7 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 - **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` or `phase_max` that is wrong.
 - **UptimeRobot keep-alive:** clinician to create the monitor (address in `docs/database_plan.md`). Shared codes verified live; Karl's 1-tap before this reaches `main`.
-- **Audit decisions:** answer `docs/audit-decisions-2026-12.md` (staff vs AI disagreements and open questions).
+- **Audit decisions:** answered 2026-12-23. Remaining: whether the bikes should be open chain despite the ACL phase 1 block.
 - **Clinician review of exercise types:** check the Type column in `docs/exercise_phases.md`; only 19 exercises are tagged eccentric, by design (eccentric focus only).
 - **Clinician review of patient goals:** `criteria_patient` in `protocols.json` rewrites Dr. Carson's criteria for patients; a clinician should confirm the wording matches each test.
 - **324 drawings needed** (319 new exercises, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md`, `batch_20_dec_2026_review_2.md`, and `batch_21_dec_2026_phase7.md`.

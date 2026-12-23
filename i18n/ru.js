@@ -3030,6 +3030,12 @@ PWI18N.register("ru", {
 "Reactive Multidirectional Step": "Реактивный шаг в разных направлениях",
 "Stand near a counter with your feet comfortably apart": "Встаньте у столешницы, стопы удобно расставлены",
 "When a partner calls a direction, take one quick step that way and return to the starting position": "Когда партнёр называет направление, сделайте один быстрый шаг туда и вернитесь в исходное положение",
-"Keep your steps controlled and use the counter if you need it": "Шаги контролируемые, держитесь за столешницу, если нужно"
+"Keep your steps controlled and use the counter if you need it": "Шаги контролируемые, держитесь за столешницу, если нужно",
+"Get on your hands and knees with your hands and knees on the foam roll, so you have to balance": "Встаньте на четвереньки так, чтобы руки и колени были на пенном ролике и нужно было удерживать равновесие",
+"Reach one arm forward and the opposite leg back until they are level with your trunk": "Вытяните одну руку вперёд, а противоположную ногу назад до уровня туловища",
+"Move slowly, keep your hips level, and do not let your low back sag": "Двигайтесь медленно, держите таз ровно и не давайте пояснице провисать",
+"Hold a band handle in each hand with the bands crossing in front of you, arms in the position your therapist shows": "Держите по ручке ленты в каждой руке, ленты перекрещены перед вами, руки в положении, которое покажет терапевт",
+"Keep your arms still and step back slowly to add tension": "Руки неподвижны, медленно шагайте назад, чтобы увеличить натяжение",
+"Step forward again with control. Keep your shoulders down and your back straight": "Под контролем шагните обратно вперёд. Плечи опущены, спина прямая"
 }
 });
