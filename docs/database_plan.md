@@ -47,6 +47,10 @@ Running the file again is safe. Never share the `service_role` key or the databa
 
 The builder's "Flag for review" button and Review list store notes in a `review_flags` table. Run `docs/supabase_review_flags.sql` once in the SQL Editor, the same way as the first file. It also adds the three exercises the December 2026 audit left for review. Until it is run, Review list says it is not set up yet.
 
+### Weekly review email
+
+`docs/weekly-review-email.gs` is a Google Apps Script that runs in the clinic's Google account. Every Monday morning it emails clinic.director@physioworks.clinic the open review flags (new ones listed) and a link to the table. Setup steps are at the top of the file.
+
 ### Keeping the free project awake
 
 Free Supabase projects pause after about a week with no activity. Until the clinic uses it daily, an outside monitor can call the database on a schedule. This address runs one small lookup and returns `null` (tested 2026-12-15, HTTP 200):
