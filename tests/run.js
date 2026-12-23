@@ -445,6 +445,14 @@ test("Retired duplicates stay in the file, hidden, and point to an active exerci
   registry.forEach(p => (p.exercise_ids || []).forEach(id => assert.ok(!catalog.find(e => e.id === id).retired, p.id + " uses retired " + id)));
 });
 
+test("Review flags: the cloud module exposes add, list, and status calls, and the SQL file defines them", () => {
+  const C = require("../scripts/cloud-sync.js");
+  ["addFlag", "listFlags", "setFlagStatus"].forEach(fn => assert.strictEqual(typeof C[fn], "function", fn));
+  const sql = fs.readFileSync(path.join(ROOT, "docs", "supabase_review_flags.sql"), "utf8");
+  ["add_review_flag", "list_review_flags", "set_review_flag_status", "enable row level security"].forEach(w => assert.ok(sql.includes(w), w));
+  assert.ok(!catalog.some(e => "reviewNote" in e), "review notes live in the database, not exercises.json");
+});
+
 test("Goal lists split by line, or by sentence for a paragraph", () => {
   const PR = require("../scripts/progression.js");
   const lines = PR.goalLines("Before you start jogging:\nYou can hop.\n\nYou can squat.");

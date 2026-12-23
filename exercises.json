@@ -29165,7 +29165,6 @@
       "bodyweight"
     ],
     "precautions": "Screen for cervical instability, vertebral artery signs and spinal cord symptoms before use. Clinician-directed only: confirm the affected ear and canal and give the written handout before assigning (staff and AI review).",
-    "reviewNote": "The ear side and canal are not recorded. Assign only with the written handout after a clinic trial.",
     "exerciseType": "Vestibular",
     "movementType": "PROM",
     "joints": [
@@ -29226,7 +29225,6 @@
       "bodyweight"
     ],
     "precautions": "Screen for cervical instability, vertebral artery signs and spinal cord symptoms before use. Clinician-directed only: confirm the affected ear and canal and give the written handout before assigning (staff and AI review).",
-    "reviewNote": "The ear side and canal are not recorded. Assign only with the written handout after a clinic trial.",
     "exerciseType": "Vestibular",
     "movementType": "PROM",
     "joints": [
@@ -34440,7 +34438,6 @@
       "neck pain"
     ],
     "precautions": "Clinician-supervised. Not a generic home exercise: set a light load and clear stop rules, or use low-load neck isometrics instead (AI review).",
-    "reviewNote": "AI review: may not be safe as a general home exercise. Confirm the load, supervision, and stop rules.",
     "exerciseType": "Resistance",
     "contraction": "concentric",
     "movementType": "Resisted",

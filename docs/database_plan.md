@@ -43,6 +43,10 @@ Built on the fork branch. The Supabase project exists, and its URL and publishab
 
 Running the file again is safe. Never share the `service_role` key or the database password.
 
+### Review list table (second SQL step)
+
+The builder's "Flag for review" button and Review list store notes in a `review_flags` table. Run `docs/supabase_review_flags.sql` once in the SQL Editor, the same way as the first file. It also adds the three exercises the December 2026 audit left for review. Until it is run, Review list says it is not set up yet.
+
 ### Keeping the free project awake
 
 Free Supabase projects pause after about a week with no activity. Until the clinic uses it daily, an outside monitor can call the database on a schedule. This address runs one small lookup and returns `null` (tested 2026-12-15, HTTP 200):

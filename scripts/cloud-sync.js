@@ -85,5 +85,24 @@
     return rpc("get_program", { p_code: code }).then(function (v) { return typeof v === "string" ? v : ""; });
   }
 
-  return { save: save, load: load, enabled: enabled, CONFIG: CONFIG, CODE_RE: CODE_RE };
+  // --- Review flags (docs/supabase_review_flags.sql): clinician notes about exercises, never patients ---
+  function addFlag(flag) {
+    if (!enabled()) return Promise.reject(new Error("offline"));
+    return rpc("add_review_flag", {
+      p_exercise_id: flag.exerciseId || "", p_exercise_name: flag.exerciseName || "",
+      p_note: String(flag.note || "").slice(0, 2000), p_reporter: String(flag.reporter || "").slice(0, 60)
+    });
+  }
+
+  function listFlags(includeDone) {
+    if (!enabled()) return Promise.reject(new Error("offline"));
+    return rpc("list_review_flags", { p_include_done: !!includeDone }).then(function (rows) { return Array.isArray(rows) ? rows : []; });
+  }
+
+  function setFlagStatus(id, status) {
+    if (!enabled()) return Promise.reject(new Error("offline"));
+    return rpc("set_review_flag_status", { p_id: Number(id), p_status: status === "done" ? "done" : "open" });
+  }
+
+  return { save: save, load: load, enabled: enabled, addFlag: addFlag, listFlags: listFlags, setFlagStatus: setFlagStatus, CONFIG: CONFIG, CODE_RE: CODE_RE };
 });

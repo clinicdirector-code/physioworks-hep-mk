@@ -58,11 +58,10 @@ Every agent that works in `physioworks-hep` (Grok Bot, Gemini, Cursor) follows t
 - Secrets live in environment variables or a secret store, never in the repo or in `AI_HANDOFF.md`.
 - If a secret is found, report the file path only and recommend rotating it. Never paste the value.
 
-## Needs review flags (clinic director, Dec 23 2026)
+## Review list (clinic director, Dec 23 2026)
 
-- An exercise that needs a clinician decision gets a `reviewNote` in `exercises.json`: one or two sentences on what is unsure and why. The builder shows it as a "Needs review" tag, in the exercise detail view, and under More filters, then Needs review.
-- Whenever you add or find a `reviewNote`, open a GitHub issue in the repository where the change lands, titled `Needs review: <exercise name>`. Say why, what decision is needed, and where it is, and mention `@clinicdirector-code` so the clinic director gets an email.
-- Sign-off: remove or update the `reviewNote` in a pull request that references the issue, then close the issue.
+- Anything that needs a clinician decision about an exercise goes in the app's review list: "Flag for review" in the exercise detail view, or "Add a general note" in Review list. Notes are stored in Supabase (`docs/supabase_review_flags.sql`). Do not open GitHub issues for these; the clinic director works through the list in batches.
+- Notes are about exercises, never patients. The app strips identifiers before saving.
 
 ## PhysioWorks HEP Engine guardrails
 

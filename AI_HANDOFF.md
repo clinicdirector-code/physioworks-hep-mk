@@ -18,6 +18,12 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 
 ## Completed Today
 
+### 2026-12-23 (review list, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
+
+- **In-app review list instead of GitHub issues** (clinic director's call). "Flag for review" in every exercise's detail view, "Review list" in the header with an open count, "Add a general note", "Mark done" or "Reopen", "Show done", and "Download CSV". Notes are scrubbed for patient identifiers before saving. Open flags drive the "Needs review" tag, detail-view note, and filter. The `reviewNote` field was removed from `exercises.json`; its three notes are seeded by the SQL.
+- **Supabase:** new `docs/supabase_review_flags.sql` (`review_flags` table, RLS on with no policies, `add_review_flag`, `list_review_flags`, `set_review_flag_status`, 300 per hour guard). **Pending: the clinic director must run it in the SQL Editor.** Tested against a stand-in; not yet live.
+- **AGENTS.md:** review notes go in the app's review list, not GitHub issues (the earlier issue rule was reverted before merge).
+
 ### 2026-12-23 (clinician decisions on the audit, same branch, [fork PR #1](https://github.com/clinicdirector-code/physioworks-hep-mk/pull/1))
 
 - **Decisions recorded** at the top of `docs/audit-decisions-2026-12.md`. Pull-Ups phase 7; Push-Ups stays 4; Split Squat Isometric Holds 4; Eccentric Shuttle Press 2; NuStep 1; Bird Dog on Foam Roll new cues and phase 4; Cross Symmetry Walk Outs new cues (arms still); back extensions open chain. Bikes stay closed chain (open chain made the engine block the bike in ACL phase 1).
@@ -215,7 +221,6 @@ Shared state for every agent in `AGENTS.md`. Newest entry first in each section.
 - **Clinician review of phases:** check `docs/exercise_phases.md` and change any `phase` or `phase_max` that is wrong.
 - **UptimeRobot keep-alive:** clinician to create the monitor (address in `docs/database_plan.md`). Shared codes verified live; Karl's 1-tap before this reaches `main`.
 - **Audit decisions:** answered 2026-12-23, including keeping the bikes closed chain.
-- **Needs review issues:** the clinic director wants an email for each `reviewNote`. AGENTS.md now says to open an issue mentioning @clinicdirector-code. Three exist (heavy-band-neck-4-way, self-epley, liberatory-maneuver) with no issue yet: this session could not open issues on karllange/physioworks-hep (no permission) and issues are turned off on the fork. Issue texts are ready; open them on whichever repo has issues on.
 - **Clinician review of exercise types:** check the Type column in `docs/exercise_phases.md`; only 19 exercises are tagged eccentric, by design (eccentric focus only).
 - **Clinician review of patient goals:** `criteria_patient` in `protocols.json` rewrites Dr. Carson's criteria for patients; a clinician should confirm the wording matches each test.
 - **324 drawings needed** (319 new exercises, 5 redraws) plus the Finger Spread redraw: prompts in `docs/asset_batches/batch_19_dec_2026_review.md`, `batch_20_dec_2026_review_2.md`, and `batch_21_dec_2026_phase7.md`.
